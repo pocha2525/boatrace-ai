@@ -11,6 +11,7 @@ The saved project does not need a ChatGPT message to collect official entries/ex
 3. The morning list is one provisional list. Published candidates receive either a shared final forecast or a concise skip message. Extra standalone reasoning forecasts are not sent. The live shared forecast remains at most once daily and two picks; four is an authorized research ceiling, not automatic evidence of profit.
 4. Results are collected every cycle, with a durable fair retry queue. Old unavailable races cannot permanently monopolize the queue. An empty relay result can be checked directly once; missing outcomes stay pending.
 5. `live_stats.py` updates today's actual-notification totals from saved official results, without inventing missing days or replacing manual four-pick history.
+   `judged_history.py` also refreshes `judged_all.csv` during the same cycle, using saved decisions and results for today and yesterday. The sheet's decision-history tab no longer waits for the next morning report. Missing results remain pending, and a morning candidate without a recorded final decision is labelled explicitly. Identical display data is not rewritten.
 6. `fast_analysis.py` maintains a small fixed comparison set and reuses settled decisions, allocations and outcomes. Identical inputs do not rewrite the audit. This reads saved data; it does not train models or alter production selection.
 7. Logs are pushed before the existing spreadsheet sync hook. The existing five-minute spreadsheet timer remains a second opportunity to render the same saved data.
 
