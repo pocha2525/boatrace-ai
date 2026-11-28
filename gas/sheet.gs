@@ -127,6 +127,36 @@ function brShortReason_(s) {
   return s;
 }
 
+// 朝に公表した同じ日・同じ場・同じRだけ。候補以外を結果ページへ混ぜない。
+function brCandidateNotices_(morning, notices) {
+  if (!morning || morning.length < 2) return null;
+  const gm = brCol_(morning);
+  const head = notices ? notices[0].slice() :
+    ['notify_id', 'hd', 'jcd', 'venue', 'rno', 'deadline', 'status', 'morning', 'picks', 'odds', 'evs', 'reason'];
+  if (head.indexOf('morning') < 0) head.push('morning');
+  const key = (g, r) => g(r, 'hd') + '|' + Number(g(r, 'jcd')) + '|' + Number(g(r, 'rno'));
+  const latest = {};
+  if (notices) {
+    const gn = brCol_(notices);
+    notices.slice(1).forEach(r => { latest[key(gn, r)] = r; });
+  }
+  const selected = [head];
+  morning.slice(1).forEach(r => {
+    const k = key(gm, r);
+    let row = latest[k] && latest[k].slice();
+    if (!row) {
+      const pending = {notify_id: k, hd: gm(r, 'hd'), jcd: gm(r, 'jcd'),
+        venue: gm(r, 'venue'), rno: gm(r, 'rno'), deadline: gm(r, 'deadline'),
+        status: '最終判断未記録', reason: '朝の暫定候補のみ。最終判断は未記録'};
+      row = head.map(c => pending[c] || '');
+    }
+    row[head.indexOf('morning')] = '○';
+    selected.push(row);
+  });
+  selected.brSource = notices ? notices.brSource : morning.brSource;
+  return selected;
+}
+
 // 今日の判定：新しい順、1レース1行。本命と2番手を両方表示。終わったレースは結果つき
 // bets：その日の成績記録（実際に買った買い目）
 function brFormatNotify_(rows, results, bets) {
@@ -169,7 +199,7 @@ function brFormatNotify_(rows, results, bets) {
     const tri = x ? x[0] : 'レース後に反映';
     let mark = '';
     if (x) {
-      if (!/^\d-\d-\d$/.test(tri)) mark = '-';
+      if (!p[0] || !/^\d-\d-\d$/.test(tri)) mark = '-';
       else if (tri === p[0]) mark = '本命◎';
       else if (tri === p[1]) mark = '2番手◎';
       else mark = '×';
@@ -242,17 +272,33 @@ function brFormatBets_(rows) {
   return out;
 }
 
-// 朝の候補
-function brFormatMorning_(rows) {
+// 朝の候補だけ。朝の暫定2点と最終判断・公式結果を区別して表示する。
+function brFormatMorning_(rows, notices, results) {
   if (!rows || rows.length < 2) return null;
   const g = brCol_(rows);
   const pct = s => s ? Math.round(Number(s) * 100) + '%' : '';
-  const out = [['日付', '締切', 'レース', '本命', '確率', '2番手', '確率']];
+  const latest = {}, outcomes = {};
+  const key = (g, r) => Number(g(r, 'jcd')) + '-' + Number(g(r, 'rno'));
+  if (notices) {
+    const gn = brCol_(notices);
+    notices.slice(1).forEach(r => { latest[key(gn, r)] = gn(r, 'status'); });
+  }
+  if (results) {
+    const gr = brCol_(results);
+    results.slice(1).forEach(r => { outcomes[key(gr, r)] = [gr(r, 'tri'), gr(r, 'tri_pay')]; });
+  }
+  const out = [['日付', '締切', 'レース', '朝の本命', '確率', '朝の2番手', '確率',
+                '最終判断', '結果', '朝候補の当たり', '配当']];
   rows.slice(1, 301).forEach(r => {
     const p = g(r, 'picks').split(' ');
     const q = g(r, 'probs').split(' ');
+    const k = key(g, r), x = outcomes[k], st = latest[k];
+    const decision = st === '受付成功' ? '買い' : st === '条件未達' ? '見送り' : st || '最終判断未記録';
+    const mark = !x || !/^\d-\d-\d$/.test(x[0]) ? '-' :
+      x[0] === p[0] ? '朝の本命◎' : x[0] === p[1] ? '朝の2番手◎' : '×';
     out.push([brMd_(g(r, 'hd')), g(r, 'deadline'), g(r, 'venue') + g(r, 'rno') + 'R',
-              p[0] || '', pct(q[0]), p[1] || '', pct(q[1])]);
+              p[0] || '', pct(q[0]), p[1] || '', pct(q[1]), decision,
+              x ? x[0] : '結果未取得', mark, x && x[1] ? x[1] + '円' : '']);
   });
   return out;
 }
@@ -341,16 +387,20 @@ function brSyncMain_() {
       return sh;
     }
     status.push([name, checked, meta ? meta.time : '不明',
-      prior ? '取得不可・前回表示を保持' : '取得不可・未表示', meta ? meta.filename : '',
+      note || (prior ? '取得不可・前回表示を保持' : '取得不可・未表示'), meta ? meta.filename : '',
       prior ? Math.max(0, prior.getLastRow() - 1) : 0]);
     return prior;
   }
   // 今日が未作成なら最近3日前まで。見つからなくても前回表示は残す。
-  const nd = brLatest_('notify_', today);
+  const md = brLatest_('morning_', today);
+  const latestNotify = brLatest_('notify_', today);
+  const nd = md && latestNotify && md.day === latestNotify.day ?
+    {day: md.day, rows: brCandidateNotices_(md.rows, latestNotify.rows)} : null;
+  let results = null;
   let notify = null;
-  let notifyNote = '';
+  let notifyNote = md && !nd ? '最新日の取得不可・前回表示を保持' : '';
   if (nd) {
-    const results = brFetchCsv_('results_' + nd.day + '.csv');
+    results = brFetchCsv_('results_' + nd.day + '.csv');
     const bets = brFetchCsv_(nd.day + '.csv');
     // 結果等が一時的に読めなくても、既存の確定情報を消さない。
     const old = ss.getSheetByName('今日の判定');
@@ -377,8 +427,22 @@ function brSyncMain_() {
     if (!results || !bets) notifyNote = '判定取得成功・結果/買い目の一部未取得';
   }
   syncTab('今日の判定', nd && nd.rows, notify, notifyNote);
-  const md = brLatest_('morning_', today);
-  syncTab('今日の朝の候補', md && md.rows, md && brFormatMorning_(md.rows));
+  const morningResults = md ? (nd ? results : brFetchCsv_('results_' + md.day + '.csv')) : null;
+  const morning = md && brFormatMorning_(md.rows, nd && nd.rows, morningResults);
+  const priorMorning = ss.getSheetByName('今日の朝の候補');
+  if (morning && priorMorning && (!morningResults || !nd)) {
+    const previous = {};
+    priorMorning.getDataRange().getValues().slice(1).forEach(r => { previous[r[0] + '|' + r[2]] = r; });
+    morning.slice(1).forEach(r => {
+      const prior = previous[r[0] + '|' + r[2]];
+      if (!prior) return;
+      if (!nd && prior[7]) r[7] = prior[7];
+      if (!morningResults && prior[8] && prior[8] !== '結果未取得') {
+        r[8] = prior[8]; r[9] = prior[9]; r[10] = prior[10];
+      }
+    });
+  }
+  syncTab('今日の朝の候補', md && md.rows, morning);
   const bets = brFetchCsv_('all_bets.csv');
   syncTab('全部の買い目', bets, brFormatBets_(bets));
   const judged = brFetchCsv_('judged_all.csv');
