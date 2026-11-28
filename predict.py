@@ -92,25 +92,41 @@ def today_venues(hd):
     return sorted({int(x) for x in re.findall(r'jcd=(\d{2})', r.text)})
 
 
-def deadlines(jcd, hd):
-    """その会場の1R〜12Rの締切予定時刻を返す。"""
-    html = page('racelist', jcd, 1, hd)
+def parse_deadlines(html, hd):
+    """出走表の「締切予定時刻」の行から 1R〜12R の締切を読む。
+
+    行が無い・12個そろわない・時刻順になっていない・間隔が不自然（10分未満や60分超）ときは
+    {} を返す（その回はその場を判定しない。次の起動でもう一度読む）。
+    荒天中止などでページが変わったとき、ページ内の別の時刻を締切と取り違えないため。
+    """
+    if not html or '締切予定時刻' not in html:
+        return {}
     s = BeautifulSoup(html, 'html.parser')
     times = []
     for tr in s.select('tr'):
         txt = tr.get_text(' ', strip=True)
-        if '締切予定時刻' in txt:
-            times = re.findall(r'\d{1,2}:\d{2}', txt)
+        if txt.startswith('締切予定時刻') or '締切予定時刻' in txt:
+            times = re.findall(r'\b(\d{1,2}):(\d{2})\b', txt)
             break
-    if len(times) < 12:
-        html = page('raceindex', jcd, 1, hd)
-        times = re.findall(r'>\s*(\d{1,2}:\d{2})\s*<', html)
-    out = {}
+    if len(times) != 12:
+        return {}
     base = datetime.datetime.strptime(hd, '%Y%m%d').replace(tzinfo=JST)
-    for i, t in enumerate(times[:12]):
-        h, m = map(int, t.split(':'))
+    out = {}
+    for i, (h, m) in enumerate(times):
+        h, m = int(h), int(m)
+        if not (0 <= h <= 23 and 0 <= m <= 59):
+            return {}
         out[i + 1] = base.replace(hour=h, minute=m)
+    for r in range(2, 13):
+        gap = (out[r] - out[r - 1]).total_seconds() / 60
+        if not 10 <= gap <= 60:
+            return {}
     return out
+
+
+def deadlines(jcd, hd):
+    """その会場の1R〜12Rの締切予定時刻を返す（確かめられないときは {}）。"""
+    return parse_deadlines(page('racelist', jcd, 1, hd), hd)
 
 
 def race_info(jcd, rno, hd):
