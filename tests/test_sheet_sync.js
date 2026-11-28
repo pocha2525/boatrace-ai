@@ -216,4 +216,57 @@ run('setup replaces only the existing sync trigger with five-minute cadence', ()
   assert.equal(h.triggers.filter(t => t.getHandlerFunction() === 'kick').length, 1);
   assert.equal(h.triggers.find(t => t.handler === 'brSyncBoatraceStats').minutes, 5);
 });
+run('candidate decision page excludes every race absent from the published morning list', () => {
+  const h = harness(); seed(h);
+  h.files.set('notify_20261128.csv', h.files.get('notify_20261128.csv') +
+    '\nb,20261128,1,桐生,2,13:00,12:50:00,条件未達,1-2-4 1-3-4,8 12,0.8 0.7,条件未達');
+  h.context.brSyncBoatraceStats();
+  const rows = values(h, '今日の判定');
+  assert.equal(rows.length, 2); assert.equal(rows[1][2], '桐生1R');
+  assert.equal(rows[1][11], '1-2-3'); assert.equal(rows[1][4], '○');
+});
+run('morning picks and their hit are separate from the revised final decision', () => {
+  const h = harness(); seed(h);
+  h.files.set('notify_20261128.csv', h.files.get('notify_20261128.csv').replace('1-2-3 1-3-2', '1-2-4 1-3-4'));
+  h.context.brSyncBoatraceStats();
+  const morning = values(h, '今日の朝の候補')[1], final = values(h, '今日の判定')[1];
+  assert.equal(morning[3], '1-2-3'); assert.equal(morning[8], '1-2-3');
+  assert.equal(morning[9], '朝の本命◎'); assert.equal(morning[10], '1000円');
+  assert.equal(final[5], '1-2-4'); assert.equal(final[12], '×（的中）');
+  // A known purchased ticket hit is retained independently from the final displayed model ranking.
+});
+run('missing final decision stays explicit and is never an invented losing forecast', () => {
+  const h = harness(); seed(h);
+  h.files.set('morning_20261128.csv', h.files.get('morning_20261128.csv') +
+    '\n20261128,1,桐生,2,13:00,1-2-4 1-3-4,0.2 0.15');
+  h.files.set('results_20261128.csv', h.files.get('results_20261128.csv') + '\n1,2,1-2-4,800');
+  h.context.brSyncBoatraceStats();
+  const pending = values(h, '今日の判定').find(r => r[2] === '桐生2R');
+  assert.equal(pending[3], '最終判断未記録'); assert.equal(pending[5], '');
+  assert.equal(pending[11], '1-2-4'); assert.equal(pending[12], '-');
+  const morning = values(h, '今日の朝の候補').find(r => r[2] === '桐生2R');
+  assert.equal(morning[9], '朝の本命◎');
+});
+run('candidate results survive temporary auxiliary source failure on both pages', () => {
+  const h = harness(); seed(h); h.context.brSyncBoatraceStats();
+  const final = JSON.stringify(values(h, '今日の判定'));
+  const morning = JSON.stringify(values(h, '今日の朝の候補'));
+  h.files.delete('results_20261128.csv'); h.files.delete('20261128.csv');
+  h.tick(300000); h.context.brSyncBoatraceStats();
+  assert.equal(JSON.stringify(values(h, '今日の判定')), final);
+  assert.equal(JSON.stringify(values(h, '今日の朝の候補')), morning);
+});
+run('November 28 saved replay shows exactly six candidates, not all 146 decisions', () => {
+  const h = harness(); seed(h);
+  for (const f of ['morning_20261128.csv', 'notify_20261128.csv', 'results_20261128.csv', '20261128.csv']) {
+    h.files.set(f, fs.readFileSync(path.join(__dirname, '../logs', f), 'utf8'));
+  }
+  h.context.brSyncBoatraceStats();
+  const rows = values(h, '今日の判定');
+  assert.equal(rows.length, 7); assert.equal(values(h, '今日の朝の候補').length, 7);
+  assert.deepEqual(rows.slice(1).map(r => r[2]).sort(),
+    ['徳山4R', '徳山12R', '宮島7R', '若松7R', '大村7R', '蒲郡10R'].sort());
+  assert.ok(rows.slice(1).every(r => r[4] === '○'));
+  assert.ok(!rows.some(r => r[2] === '唐津6R'));
+});
 console.log('All sheet sync tests passed.');
