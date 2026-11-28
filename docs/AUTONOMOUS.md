@@ -23,6 +23,8 @@ The saved project does not need a ChatGPT message to collect official entries/ex
 
 Known legacy history headers can be read without crashing reports. Spreadsheet display writes are limited and only changed tabs are refreshed. Missing upstream CSVs must leave existing displayed data intact.
 
+The sheet's `今日の判定` is limited to the races in the same day's published morning list, including explicit pending final decisions. `今日の朝の候補` keeps the morning's provisional picks and appends their results and final decision status. Morning hit marks do not count as final purchases. Other races remain in `判定の記録（結果つき）`; the five-minute timers and notification policy are unchanged.
+
 External publication, Apps Script trigger jitter, network availability and GitHub queue delay can still prevent a timely signal. A late signal remains cancelled rather than sent after closing. These operational limits are not repaired by changing a historical forecast.
 
 ## Model and analysis policy
