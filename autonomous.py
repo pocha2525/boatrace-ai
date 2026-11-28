@@ -121,6 +121,8 @@ def operate(repo, mode, now=None, executor=None):
     # This audit reads saved values only and caches unchanged settled records.
     if ran:
         try:
+            import judged_history
+            state['judged_history'] = judged_history.run(repo/'logs', now.strftime('%Y%m%d'))
             import live_stats
             state['live_stats'] = live_stats.run(repo/'logs', now.strftime('%Y%m%d'))
             import fast_analysis
