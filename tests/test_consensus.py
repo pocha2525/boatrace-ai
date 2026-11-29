@@ -98,12 +98,32 @@ def test_four_pick_ceiling_is_available_for_audit_without_changing_live_default(
         consensus.select(rows, record(), max_bets=5)
 
 
-def test_live_requires_two_without_padding_or_changing_audits():
-    rows = [(1.01, '1-2-3', .15, 6.8), (.99, '1-3-2', .14, 7)]
+def test_live_anchor_adds_a_supported_cover_below_anchor_floors():
+    rows = [(1.01, '1-2-3', .15, 6.8), (.99, '1-3-2', .10, 9.9)]
     original = list(rows)
     assert len(consensus.select(rows, record())) == 1
-    assert consensus.select_live(rows, record()) == []
-    assert rows == original
-    rows[1] = (1.02, '1-3-2', .14, 7.3)
     assert [x[1] for x in consensus.select_live(rows, record())] == ['1-2-3', '1-3-2']
+    assert rows == original
     assert consensus.select_live(rows, None) == []
+    assert consensus.select_live([(.99, '1-2-3', .15, 6.6)], record()) == []
+    assert consensus.select_live([rows[0]], record()) == []
+
+
+def test_cover_must_have_recorded_support_and_valid_odds():
+    rows = [(1.1, '1-2-3', .15, 8), (2, '1-5-6', .14, 20),
+            (float('nan'), '1-3-2', .10, float('nan')), (.7, '1-2-4', .08, 9)]
+    assert [x[1] for x in consensus.select_live(rows, record())] == ['1-2-3', '1-2-4']
+
+
+def test_cover_can_be_outside_top_four_without_changing_anchor_selection():
+    rows = [(1.1, '1-2-3', .15, 8), (2, '1-5-6', .14, 20),
+            (2, '1-6-5', .13, 20), (2, '1-4-6', .12, 20), (.7, '1-3-2', .10, 7)]
+    assert [x[1] for x in consensus.select_live(rows, record())] == ['1-2-3', '1-3-2']
+
+
+def test_live_policy_receipt_still_consumes_the_same_daily_slot(tmp_path):
+    path = tmp_path/'notify_20261128.csv'
+    with path.open('w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['policy', 'status'])
+        w.writeheader(); w.writerow(dict(policy=consensus.LIVE_VERSION, status=predict.SENT_OK))
+    assert consensus.day_used(tmp_path, '20261128')
