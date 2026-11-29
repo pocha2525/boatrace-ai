@@ -566,7 +566,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
     except (OSError, ValueError, TypeError) as e:
         print('オッズ検証記録を保存できない', type(e).__name__)
     res = combos(pr, om)  # 当たりやすい順
-    bets = consensus.select(res, recorded_reasoning)
+    bets = consensus.select_live(res, recorded_reasoning)
     daily_used = consensus.day_used(LOGS, hd)
     if daily_used:
         bets = []
@@ -588,7 +588,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
 
     head = rank_text('1着', 'w')
     if not bets:
-        why = '本日の統合通知は送信済み・結果不明' if daily_used else 'AIと判断ルールの共通買い目が確率12%・EV1.0以上を満たさない'
+        why = '本日の統合通知は送信済み・結果不明' if daily_used else '確率12%・EV1.0以上を満たすAI＋判断ルールの共通買い目が2点そろわない'
         st = send_skip_notice(name, rno, dl, nid, why, res) if cand else ''
         write_notify(hd, dict(rec, status=ST_SKIP, reason=why, notice=st))
         write_log(hd, [no_bet])
@@ -608,11 +608,11 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
                probs=' '.join(f'{x[2]:.4f}' for x in bets),
                odds=' '.join(str(x[3]) for x in bets),
                evs=' '.join(f'{x[0]:.2f}' for x in bets))
-    lines = [f'締切 {dl:%H:%M}', entry_text(), 'AI＋判断ルールの共通予想:']
+    lines = [f'締切 {dl:%H:%M}', entry_text(), '方式：AI＋判断ルールの統合予想（2点）', '本命・押さえともAI確率12%以上／取得時EV1.0以上:']
     for ev, k, q, o in bets:
-        lines.append(f'{k}  {o}倍  AI確率{q * 100:.1f}%  AI推定EV{ev:.2f}')
+        lines.append(f'{"本命" if k == bets[0][1] else "押さえ"} {k}  {o}倍  AI確率{q * 100:.1f}%  AI推定EV{ev:.2f}')
     lines += consensus.evidence(recorded_reasoning)
-    lines += ['予想通知は1日1回・最大2点です。', f'通知ID: {nid}']
+    lines += ['予想通知は1日1回・2点セットです。1点のみなら見送ります。', f'通知ID: {nid}']
 
     # 送る直前にもう一度確かめる
     r_send = remain(dl)
@@ -624,7 +624,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
         print(f'{name} {rno}R 通知中止：締切まで{r_send:.2f}分')
         return
     t0 = now_jst()
-    out = send_notify(f'統合予想 {name} {rno}R', '\n'.join(lines), notification_id=consensus.daily_id(hd), deadline=dl,
+    out = send_notify(f'統合予想【2点】 {name} {rno}R', '\n'.join(lines), notification_id=consensus.daily_id(hd), deadline=dl,
                       receipt={'notify': rec, 'bets': [dict(base, pick=k, prob=round(q, 4),
                                odds=float(o), ev=round(ev, 2)) for ev, k, q, o in bets]})
     t1 = now_jst()
