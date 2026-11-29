@@ -35,13 +35,13 @@
     },
     "analysis-20261129": {
       "status": "ok",
-      "finished_at": "2026-11-29T20:24:52.661315+09:00",
+      "finished_at": "2026-11-29T20:29:44.785006+09:00",
       "consecutive_failures": 0
     },
     "predict-20261129": {
       "status": "ok",
-      "started_at": "2026-11-29T20:23:17.098406+09:00",
-      "finished_at": "2026-11-29T20:24:52.463126+09:00",
+      "started_at": "2026-11-29T20:28:07.947016+09:00",
+      "finished_at": "2026-11-29T20:29:44.519356+09:00",
       "consecutive_failures": 0,
       "metrics": {
         "venues": 15,
@@ -60,7 +60,7 @@
       }
     }
   },
-  "updated_at": "2026-11-29T20:24:52.463147+09:00",
+  "updated_at": "2026-11-29T20:29:44.519380+09:00",
   "live_stats": {
     "status": "ok",
     "day": "20261129",
@@ -73,24 +73,24 @@
   "analysis": {
     "version": "daily-fast-analysis-v1",
     "hd": "20261129",
-    "inputs_id": "48f507e5b08e40bff30c90846a1071635d45cdb0a091164f75bd5112db5afe80",
+    "inputs_id": "cd9a8948001bf82354c9a65e145a8b620ee1bce0134a6ddd2a082f1bc6f44e99",
     "same_input": false,
-    "created_at": "2026-11-29T11:24:52.641140+00:00",
-    "market_rows": 168,
-    "first_market_races": 168,
-    "verified_baseline_races": 168,
-    "verified_candidate_races": 168,
-    "verified_rule_races": 161,
+    "created_at": "2026-11-29T11:29:44.756458+00:00",
+    "market_rows": 169,
+    "first_market_races": 169,
+    "verified_baseline_races": 169,
+    "verified_candidate_races": 169,
+    "verified_rule_races": 162,
     "profile_count": 51,
-    "latest_observed": "2026-11-29T20:24:41.361061+09:00",
+    "latest_observed": "2026-11-29T20:29:35.148448+09:00",
     "new_input_count": 2,
     "new_market_count": 1,
     "new_outcome_count": 1,
-    "reused_count": 8512,
-    "selection_reused_count": 8517,
+    "reused_count": 8563,
+    "selection_reused_count": 8568,
     "new_selection_count": 51,
     "new_settlement_count": 10,
-    "elapsed_seconds": 0.160491,
+    "elapsed_seconds": 0.213205,
     "audit_sha256": "558505ac48cdc1fd676a44c3f679cd37eb50264a4555485ff0614ebbfd27cfdb",
     "rule_sha256": "54b83a65dd39e2f34d853fc3a46463f955fea44faff98d55c6d2cebbe7f67aed",
     "model_manifest_hash": "1f1041a16b6ae7ce3606535ab9477abdbb97b9a685680590e5f6bca39523b451",
@@ -99,7 +99,7 @@
     "scope": "Daily exploratory audit only. No forecast generation, fitting, adoption or notification. Historical policy/allocations may be post hoc."
   },
   "last_run": {
-    "at": "2026-11-29T20:24:52.661356+09:00",
+    "at": "2026-11-29T20:29:44.785053+09:00",
     "ran": [
       "predict"
     ],
@@ -113,6 +113,6 @@
       "20261128",
       "20261129"
     ],
-    "rows": 905
+    "rows": 906
   }
 }
