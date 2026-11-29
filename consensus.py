@@ -30,6 +30,12 @@ def select(ranked, record, max_bets=MAX_BETS):
             x[2] >= MIN_PROB and x[0] >= MIN_EV][:max_bets]
 
 
+def select_live(ranked, record):
+    """Deliver exactly two eligible shared picks; audits retain 1–4 comparisons."""
+    picks = select(ranked, record)
+    return picks if len(picks) == MAX_BETS else []
+
+
 def daily_id(hd):
     return f'{VERSION}-{hd}'
 
