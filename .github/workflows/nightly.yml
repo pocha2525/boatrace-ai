@@ -13,8 +13,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  # 毎朝の分は1つずつ。Claude が動かす比較（push）は前の回を待たずにすぐ動く
-  group: nightly-${{ github.event_name == 'push' && github.sha || 'auto' }}
+  # All writers share one lock; do not start a long nightly run during racing hours.
+  group: repo-write
+  cancel-in-progress: false
 jobs:
   nightly:
     runs-on: ubuntu-latest
@@ -29,6 +30,8 @@ jobs:
       CM_BUDGET: ${{ github.event_name == 'push' && '0' || '800' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
