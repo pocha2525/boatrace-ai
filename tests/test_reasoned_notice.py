@@ -80,7 +80,7 @@ def test_buy_and_skip_use_one_existing_delivery_with_verified_record(monkeypatch
     monkeypatch.setattr(predict, 'write_notify', lambda hd, row: notices.append(row))
     monkeypatch.setattr(predict, 'write_log', lambda hd, rows: logged.extend(rows))
     predict.run_race([], {'_model_ids': ['baseline']}, 18, 5, '20261128', close, now, cand=candidate)
-    if qualified_count == 2:
+    if qualified_count >= 1:
         assert len(sent) == 1
         assert sent[0][0].startswith('統合予想【2点】 ')
         assert 'AI＋判断ルールの統合予想（2点）' in sent[0][1]
@@ -88,7 +88,7 @@ def test_buy_and_skip_use_one_existing_delivery_with_verified_record(monkeypatch
         assert sent[0][2]['notification_id'] == 'consensus-v1-20261128'
         assert [r['pick'] for r in sent[0][2]['receipt']['bets']] == ['1-2-5', '1-2-4']
         assert [r['pick'] for r in logged] == ['1-2-5', '1-2-4']
-        assert notices[0]['policy'] == 'consensus-v1'
+        assert notices[0]['policy'] == 'consensus-anchor-cover-v1'
     else:
         assert len(sent) == int(candidate)
         if candidate:
@@ -96,7 +96,7 @@ def test_buy_and_skip_use_one_existing_delivery_with_verified_record(monkeypatch
             assert '検証4点' not in sent[0][1] and '1-2-5' not in sent[0][1]
             assert sent[0][2]['notification_id'] == '20261128-18-05'
         assert notices[0]['status'] == predict.ST_SKIP
-        assert '2点そろわない' in notices[0]['reason']
+        assert '根拠のある押さえ' in notices[0]['reason']
         assert logged[0]['pick'] == ''
 
 
