@@ -45,9 +45,9 @@ def test_missing_or_non_finite_odds_are_not_fabricated():
     assert 'nan' not in body and '%' not in body
 
 
-@pytest.mark.parametrize('buy', [True, False])
+@pytest.mark.parametrize('qualified_count', [0, 1, 2])
 @pytest.mark.parametrize('candidate', [True, False])
-def test_buy_and_skip_use_one_existing_delivery_with_verified_record(monkeypatch, tmp_path, buy, candidate):
+def test_buy_and_skip_use_one_existing_delivery_with_verified_record(monkeypatch, tmp_path, qualified_count, candidate):
     now = datetime.datetime.fromisoformat('2026-11-28T10:00:01+09:00')
     close = now+datetime.timedelta(minutes=5)
     record = saved()
@@ -72,7 +72,7 @@ def test_buy_and_skip_use_one_existing_delivery_with_verified_record(monkeypatch
     monkeypatch.setattr(predict, 'predict', prediction)
     monkeypatch.setattr(predict, 'tri_probs', lambda _: probability)
     monkeypatch.setattr(predict, 'odds_map', lambda *args: odds)
-    monkeypatch.setattr(predict, 'combos', lambda *args: [(1.2 if buy else .8, '1-2-5', .2 if buy else .08, 6)])
+    monkeypatch.setattr(predict, 'combos', lambda *args: [(1.2 if i < qualified_count else .8, k, .2-i*.01, 6) for i, k in enumerate(['1-2-5', '1-2-4'])])
     monkeypatch.setattr(predict, 'save_sample', lambda *args: None)
     monkeypatch.setattr(predict, 'entry_text', lambda: '進入1-2-3-4-5-6')
     monkeypatch.setattr(predict, 'rank_text', lambda *args: '順位の表示')
@@ -80,14 +80,14 @@ def test_buy_and_skip_use_one_existing_delivery_with_verified_record(monkeypatch
     monkeypatch.setattr(predict, 'write_notify', lambda hd, row: notices.append(row))
     monkeypatch.setattr(predict, 'write_log', lambda hd, rows: logged.extend(rows))
     predict.run_race([], {'_model_ids': ['baseline']}, 18, 5, '20261128', close, now, cand=candidate)
-    if buy:
+    if qualified_count == 2:
         assert len(sent) == 1
-        assert sent[0][0].startswith('統合予想 ')
-        assert 'AI＋判断ルールの共通予想' in sent[0][1]
+        assert sent[0][0].startswith('統合予想【2点】 ')
+        assert 'AI＋判断ルールの統合予想（2点）' in sent[0][1]
         assert '検証4点' not in sent[0][1] and '1-5-2' not in sent[0][1]
         assert sent[0][2]['notification_id'] == 'consensus-v1-20261128'
-        assert [r['pick'] for r in sent[0][2]['receipt']['bets']] == ['1-2-5']
-        assert [r['pick'] for r in logged] == ['1-2-5']
+        assert [r['pick'] for r in sent[0][2]['receipt']['bets']] == ['1-2-5', '1-2-4']
+        assert [r['pick'] for r in logged] == ['1-2-5', '1-2-4']
         assert notices[0]['policy'] == 'consensus-v1'
     else:
         assert len(sent) == int(candidate)
@@ -96,6 +96,7 @@ def test_buy_and_skip_use_one_existing_delivery_with_verified_record(monkeypatch
             assert '検証4点' not in sent[0][1] and '1-2-5' not in sent[0][1]
             assert sent[0][2]['notification_id'] == '20261128-18-05'
         assert notices[0]['status'] == predict.ST_SKIP
+        assert '2点そろわない' in notices[0]['reason']
         assert logged[0]['pick'] == ''
 
 
