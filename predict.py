@@ -534,7 +534,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
     except Exception as e:
         print('見本を保存できない', e)
     base = {'hd': hd, 'jcd': jcd, 'venue': name, 'rno': rno,
-            'deadline': f'{dl:%H:%M}', 'run_at': f'{now:%H:%M}', 'policy': consensus.VERSION}
+            'deadline': f'{dl:%H:%M}', 'run_at': f'{now:%H:%M}', 'policy': consensus.LIVE_VERSION}
     mark = '○' if cand else ''
     if pr is None:
         why = LAST.get('skip') or '情報が取れない'
@@ -583,12 +583,12 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
                probs=' '.join(f'{q:.4f}' for ev, k, q, o in shown),
                odds=' '.join(str(o) for ev, k, q, o in shown),
                evs=' '.join(f'{ev:.2f}' for ev, k, q, o in shown),
-               morning=mark, notice='', policy=consensus.VERSION)
+               morning=mark, notice='', policy=consensus.LIVE_VERSION)
     no_bet = dict(base, pick='', prob='', odds='', ev='')
 
     head = rank_text('1着', 'w')
     if not bets:
-        why = '本日の統合通知は送信済み・結果不明' if daily_used else '確率12%・EV1.0以上を満たすAI＋判断ルールの共通買い目が2点そろわない'
+        why = '本日の統合通知は送信済み・結果不明' if daily_used else '本命の共通基準（確率12%・EV1.0以上）または根拠のある押さえがそろわない'
         st = send_skip_notice(name, rno, dl, nid, why, res) if cand else ''
         write_notify(hd, dict(rec, status=ST_SKIP, reason=why, notice=st))
         write_log(hd, [no_bet])
@@ -608,11 +608,11 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
                probs=' '.join(f'{x[2]:.4f}' for x in bets),
                odds=' '.join(str(x[3]) for x in bets),
                evs=' '.join(f'{x[0]:.2f}' for x in bets))
-    lines = [f'締切 {dl:%H:%M}', entry_text(), '方式：AI＋判断ルールの統合予想（2点）', '本命・押さえともAI確率12%以上／取得時EV1.0以上:']
+    lines = [f'締切 {dl:%H:%M}', entry_text(), '方式：AI＋判断ルールの統合予想（2点）', '本命：AI上位4点と判断ルールが一致、AI確率12%以上／取得時EV1.0以上。押さえ：判断ルールの別候補をAI確率順で選定（本命基準未達も含む）。']
     for ev, k, q, o in bets:
         lines.append(f'{"本命" if k == bets[0][1] else "押さえ"} {k}  {o}倍  AI確率{q * 100:.1f}%  AI推定EV{ev:.2f}')
     lines += consensus.evidence(recorded_reasoning)
-    lines += ['予想通知は1日1回・2点セットです。1点のみなら見送ります。', f'通知ID: {nid}']
+    lines += ['予想通知は1日1回・2点セットです。本命に根拠のある押さえを1点追加します。', f'通知ID: {nid}']
 
     # 送る直前にもう一度確かめる
     r_send = remain(dl)
