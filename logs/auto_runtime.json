@@ -35,13 +35,13 @@
     },
     "analysis-20261129": {
       "status": "ok",
-      "finished_at": "2026-11-29T20:54:15.906745+09:00",
+      "finished_at": "2026-11-29T20:59:10.481494+09:00",
       "consecutive_failures": 0
     },
     "predict-20261129": {
       "status": "ok",
-      "started_at": "2026-11-29T20:53:10.613524+09:00",
-      "finished_at": "2026-11-29T20:54:15.704375+09:00",
+      "started_at": "2026-11-29T20:58:06.919271+09:00",
+      "finished_at": "2026-11-29T20:59:10.259944+09:00",
       "consecutive_failures": 0,
       "metrics": {
         "venues": 15,
@@ -60,7 +60,7 @@
       }
     }
   },
-  "updated_at": "2026-11-29T20:54:15.704394+09:00",
+  "updated_at": "2026-11-29T20:59:10.259966+09:00",
   "live_stats": {
     "status": "ok",
     "day": "20261129",
@@ -73,9 +73,9 @@
   "analysis": {
     "version": "daily-fast-analysis-v1",
     "hd": "20261129",
-    "inputs_id": "666dea9dd9e1ea1aa0ed5d3ee87fe55f9249730d0024d8009718ac9cbd093a82",
+    "inputs_id": "a78157b37e71ba4de1d4e0c9ca031f7f8b5275c921a691dd009fc0ca15c208f8",
     "same_input": false,
-    "created_at": "2026-11-29T11:54:15.885839+00:00",
+    "created_at": "2026-11-29T11:59:10.459774+00:00",
     "market_rows": 171,
     "first_market_races": 171,
     "verified_baseline_races": 171,
@@ -90,7 +90,7 @@
     "selection_reused_count": 8721,
     "new_selection_count": 0,
     "new_settlement_count": 5,
-    "elapsed_seconds": 0.161809,
+    "elapsed_seconds": 0.176912,
     "audit_sha256": "558505ac48cdc1fd676a44c3f679cd37eb50264a4555485ff0614ebbfd27cfdb",
     "rule_sha256": "54b83a65dd39e2f34d853fc3a46463f955fea44faff98d55c6d2cebbe7f67aed",
     "model_manifest_hash": "1f1041a16b6ae7ce3606535ab9477abdbb97b9a685680590e5f6bca39523b451",
@@ -99,7 +99,7 @@
     "scope": "Daily exploratory audit only. No forecast generation, fitting, adoption or notification. Historical policy/allocations may be post hoc."
   },
   "last_run": {
-    "at": "2026-11-29T20:54:15.906835+09:00",
+    "at": "2026-11-29T20:59:10.481530+09:00",
     "ran": [
       "predict"
     ],
