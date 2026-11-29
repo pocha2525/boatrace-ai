@@ -9,6 +9,7 @@ from common import SENT_OK, SENT_UNKNOWN
 from reasoned_notice import labels
 
 VERSION = 'consensus-v1'
+LIVE_VERSION = 'consensus-anchor-cover-v1'
 MIN_PROB = .12
 MIN_EV = 1.0
 MAX_BETS = 2  # Live limit; increase only after prospective return validation.
@@ -31,9 +32,23 @@ def select(ranked, record, max_bets=MAX_BETS):
 
 
 def select_live(ranked, record):
-    """Deliver exactly two eligible shared picks; audits retain 1–4 comparisons."""
-    picks = select(ranked, record)
-    return picks if len(picks) == MAX_BETS else []
+    """One qualified anchor plus the strongest other recorded rule pick.
+
+    Cover is ranked by model probability, not EV, and need not meet the
+    anchor's probability/EV floors. Missing support or odds still means skip.
+    """
+    anchors = select(ranked, record)
+    if not anchors:
+        return []
+    anchor = anchors[0]
+    supported = set(record['picks'])
+    covers = [x for x in ranked if x[1] != anchor[1] and x[1] in supported
+              and all(math.isfinite(float(v)) for v in (x[0], x[2], x[3]))
+              and 0 < x[2] <= 1 and x[3] > 0]
+    if not covers:
+        return []
+    cover = sorted(covers, key=lambda x: -x[2])[0]
+    return [anchor, cover]
 
 
 def daily_id(hd):
@@ -46,7 +61,7 @@ def day_used(logs, hd):
     path = os.path.join(logs, f'notify_{hd}.csv')
     if os.path.exists(path):
         with open(path, encoding='utf8', newline='') as f:
-            if any(r.get('policy') == VERSION and r.get('status') in
+            if any(r.get('policy') in (VERSION, LIVE_VERSION) and r.get('status') in
                    (SENT_OK, SENT_UNKNOWN, '送信予約') for r in csv.DictReader(f)):
                 return True
     for path in glob.glob(os.path.join(logs, 'delivery', '*.json')):
@@ -64,7 +79,7 @@ def evidence(record):
     head = str(record.get('head', ''))
     groups = record.get('group_evidence', {})
     strengths = [g for g, values in groups.items() if values.get(head, 0) >= .6]
-    lines = ['根拠：AIと能力・今節・展示などの判断ルール、双方の候補に含まれる買い目です。']
+    lines = ['根拠：本命はAI上位候補と判断ルールが一致。押さえは判断ルールに根拠がある別候補をAI確率順に比較しています。']
     if strengths:
         lines.append('1着候補の比較上位：' + labels(strengths[:3]))
     try:
