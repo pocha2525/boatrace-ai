@@ -96,3 +96,14 @@ def test_four_pick_ceiling_is_available_for_audit_without_changing_live_default(
     assert len(consensus.select(rows, record(), max_bets=4)) == 4
     with pytest.raises(ValueError):
         consensus.select(rows, record(), max_bets=5)
+
+
+def test_live_requires_two_without_padding_or_changing_audits():
+    rows = [(1.01, '1-2-3', .15, 6.8), (.99, '1-3-2', .14, 7)]
+    original = list(rows)
+    assert len(consensus.select(rows, record())) == 1
+    assert consensus.select_live(rows, record()) == []
+    assert rows == original
+    rows[1] = (1.02, '1-3-2', .14, 7.3)
+    assert [x[1] for x in consensus.select_live(rows, record())] == ['1-2-3', '1-3-2']
+    assert consensus.select_live(rows, None) == []
