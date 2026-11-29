@@ -1,0 +1,2 @@
+notify_id,hd,jcd,venue,rno,deadline,run_start,decided_at,remain_decided,send_start,send_end,remain_send,status,http,ntfy_id,error,picks,probs,odds,evs,reason,morning,notice,policy
+20261130-14-01,20261130,14,鳴門,1,08:35,08:23:10,08:24:28,10.52,08:24:28,08:24:30,10.52,受付成功,200,IpBOdQrXbOt8,,1-2-4 1-2-3,0.1511 0.1199,6.7 3.6,1.01 0.43,ntfyが受付（スマホ到着は未確認）,○,,consensus-anchor-cover-v1
