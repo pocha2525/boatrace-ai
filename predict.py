@@ -404,6 +404,9 @@ def done_races(hd):
     n = read_log(notify_path(hd))
     if n is not None:
         n = n[n['status'].isin(FINAL)]
+        if 'notice' in n.columns:
+            # 朝の候補の見送りの知らせが送信失敗した行は、まだ終わっていない（次の回に送り直す）
+            n = n[n['notice'].fillna('') != SENT_FAIL]
         done |= {(int(j), int(r)) for j, r in zip(n['jcd'], n['rno'])}
     return done
 
@@ -479,12 +482,12 @@ def skip_reason(res, om):
 def send_skip_notice(name, rno, dl, nid, reason, res, reasoned=None, odds=None):
     """Notify only a published morning candidate; never append extra forecasts."""
     if remain(dl) < SAFE_MIN:
-        return ST_CANCEL
+        return dict(status=ST_CANCEL, http='', error='deadline')
     lines = [f'締切 {dl:%H:%M}', f'理由: {reason}',
              '朝の候補を見送ります。統合予想の買い目追加はありません。',
              f'通知ID: {nid}']
     return send_notify(f'見送り {name} {rno}R', '\n'.join(lines),
-                       notification_id=nid, deadline=dl)['status']
+                       notification_id=nid, deadline=dl)
 
 
 @locked_log
@@ -567,9 +570,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
         print('オッズ検証記録を保存できない', type(e).__name__)
     res = combos(pr, om)  # 当たりやすい順
     bets = consensus.select_live(res, recorded_reasoning)
-    daily_used = consensus.day_used(LOGS, hd)
-    if daily_used:
-        bets = []
+    # 2026-11-29 ユーザー指示：買い通知は1日1回の上限をやめ、条件を満たしたレースは毎回通知する
 
     # 検証用の記録の共通部分（買い・見送りに関係なく、確率の上位2つを残す。
     # 買った買い目は成績記録 logs/日付.csv に入る）
@@ -588,9 +589,17 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
 
     head = rank_text('1着', 'w')
     if not bets:
-        why = '本日の統合通知は送信済み・結果不明' if daily_used else '本命の共通基準（確率12%・EV1.0以上）または根拠のある押さえがそろわない'
-        st = send_skip_notice(name, rno, dl, nid, why, res) if cand else ''
-        write_notify(hd, dict(rec, status=ST_SKIP, reason=why, notice=st))
+        why = '本命の共通基準（確率12%・EV1.0以上）または根拠のある押さえがそろわない'
+        st, err = '', ''
+        if cand:
+            sk = send_skip_notice(name, rno, dl, nid, why, res)
+            st, err = sk['status'], sk.get('error', '')
+        write_notify(hd, dict(rec, status=ST_SKIP, reason=why, notice=st,
+                              http='' if not cand else sk.get('http', ''), error=err))
+        if st == SENT_FAIL:
+            # 朝の候補の見送りの知らせが送れなかった：成績の記録には書かず、次の回に送り直す
+            print(f'{name} {rno}R 見送りの知らせが送信失敗（次の回に再試行）', err)
+            return
         write_log(hd, [no_bet])
         print(f'{name} {rno}R 見送り（{why} / {head}）')
         return
@@ -612,7 +621,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
     for ev, k, q, o in bets:
         lines.append(f'{"本命" if k == bets[0][1] else "押さえ"} {k}  {o}倍  AI確率{q * 100:.1f}%  AI推定EV{ev:.2f}')
     lines += consensus.evidence(recorded_reasoning)
-    lines += ['予想通知は1日1回・2点セットです。本命に根拠のある押さえを1点追加します。', f'通知ID: {nid}']
+    lines += ['予想通知は条件を満たしたレースごとに送ります（2点セット）。本命に根拠のある押さえを1点追加します。', f'通知ID: {nid}']
 
     # 送る直前にもう一度確かめる
     r_send = remain(dl)
@@ -624,7 +633,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
         print(f'{name} {rno}R 通知中止：締切まで{r_send:.2f}分')
         return
     t0 = now_jst()
-    out = send_notify(f'統合予想【2点】 {name} {rno}R', '\n'.join(lines), notification_id=consensus.daily_id(hd), deadline=dl,
+    out = send_notify(f'統合予想【2点】 {name} {rno}R', '\n'.join(lines), notification_id=consensus.race_id(hd, jcd, rno), deadline=dl,
                       receipt={'notify': rec, 'bets': [dict(base, pick=k, prob=round(q, 4),
                                odds=float(o), ev=round(ev, 2)) for ev, k, q, o in bets]})
     t1 = now_jst()

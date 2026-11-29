@@ -55,6 +55,11 @@ def daily_id(hd):
     return f'{VERSION}-{hd}'
 
 
+def race_id(hd, jcd, rno):
+    """買い通知の重複防止キー（レースごと）。条件を満たしたレースは何度でも通知する。"""
+    return f'{VERSION}-{hd}-{int(jcd):02d}-{int(rno):02d}'
+
+
 def day_used(logs, hd):
     """Include durable pending/unknown receipts, even if final CSV save failed."""
     import csv

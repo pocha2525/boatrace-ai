@@ -85,7 +85,7 @@ def test_buy_and_skip_use_one_existing_delivery_with_verified_record(monkeypatch
         assert sent[0][0].startswith('統合予想【2点】 ')
         assert 'AI＋判断ルールの統合予想（2点）' in sent[0][1]
         assert '検証4点' not in sent[0][1] and '1-5-2' not in sent[0][1]
-        assert sent[0][2]['notification_id'] == 'consensus-v1-20261128'
+        assert sent[0][2]['notification_id'] == 'consensus-v1-20261128-18-05'
         assert [r['pick'] for r in sent[0][2]['receipt']['bets']] == ['1-2-5', '1-2-4']
         assert [r['pick'] for r in logged] == ['1-2-5', '1-2-4']
         assert notices[0]['policy'] == 'consensus-anchor-cover-v1'
