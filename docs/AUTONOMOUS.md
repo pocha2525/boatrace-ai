@@ -43,3 +43,12 @@ A one-day result cannot establish profitability or a day-level confidence interv
 - Existing market/features/notify/results CSV and JSONL files remain the source records.
 
 Tests cover duplicate cycles, retry persistence, timezone/date boundaries, pending/refunds, result fairness/direct fallback, immutable settled data, candidate/skip/final delivery, and offline audit speed/caching. No test sends a real notification or fits a model.
+
+## チャッピー4点・資金配分つき通知（2026-12-01 ユーザー指示）
+
+- 統合予想とは別系統。chappy.py。predict.yml の CHAPPY_ENABLED=1 のときだけ動く（止めるときは '0'）。
+- 判断ルール（reasoned-four）の記録済み4点を、その回の締切前オッズで確認し、1レース CHAPPY_BUDGET（400円）を「払戻そろえ」（1÷オッズ、100円単位、最大剰余）で配る。
+- タイトル「【チャッピー】4点 会場R」。1レース1回（キー chappy4-v1-日付-場-R）。送信失敗だけ締切2分前まで同じ文面で再送。
+- 範囲 CHAPPY_SCOPE：all（判断ルールが4点を出した全レース）／ratio（想定払戻の最小が予算×CHAPPY_MIN_RATIO 以上）。
+- 記録：logs/chappy_notify_日付.csv、logs/chappy_bets_日付.csv、logs/chappy_daily.csv（均等買いと並べて比較）。daily.csv には混ぜない。
+- 検証中の配り方で、回収の改善は未確認（11/28〜11/30 の後追いでは 均等95.8%／払戻そろえ107.8%、差の95%範囲 -7.2〜+33.3%）。

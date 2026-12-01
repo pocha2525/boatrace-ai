@@ -569,6 +569,13 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
     except (OSError, ValueError, TypeError) as e:
         print('オッズ検証記録を保存できない', type(e).__name__)
     res = combos(pr, om)  # 当たりやすい順
+    # 「チャッピー」4点・資金配分つき通知（別系統。統合予想の判定・通知には影響しない）
+    try:
+        import chappy
+        chappy.run(LOGS, hd, jcd, rno, name, dl, now, odds_observed, recorded_reasoning, om,
+                   send_notify, remain, SAFE_MIN)
+    except Exception as e:
+        print('チャッピー通知を処理できない', type(e).__name__)
     bets = consensus.select_live(res, recorded_reasoning)
     # 2026-11-29 ユーザー指示：買い通知は1日1回の上限をやめ、条件を満たしたレースは毎回通知する
 
@@ -813,6 +820,14 @@ def main():
             errors += 1
             print('エラー', jcd, rno, type(e).__name__)
 
+    # 「チャッピー」通知の送信失敗を、締切2分前まで同じ文面で送り直す
+    try:
+        import chappy
+        chappy.retry_failed(LOGS, hd, {(j, r): d for m, j, r, d in upcoming},
+                            send_notify, remain, SAFE_MIN)
+    except Exception as e:
+        print('チャッピー通知の再送を処理できない', type(e).__name__)
+
     # 判定が全部終わってから、終わったレースの結果を記録する
     try:
         result_metrics = update_results(hd, now_jst())
@@ -820,6 +835,11 @@ def main():
         errors += 1
         result_metrics = {'error_type': type(e).__name__}
         print('結果の記録に失敗', type(e).__name__)
+    try:
+        import chappy
+        chappy.update_daily(LOGS)
+    except Exception as e:
+        print('チャッピー成績を集計できない', type(e).__name__)
     if errors:
         raise RuntimeError(f'レース処理の取得失敗{errors}件（次回再確認）')
     return dict(venues=len(venues), targets=len(targets), results=result_metrics)
