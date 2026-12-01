@@ -23,7 +23,7 @@ jobs:
       # 「チャッピー」4点・資金配分つき通知（別系統）。止めるときは '0' にする。範囲は CHAPPY_SCOPE（all / ratio）
       CHAPPY_ENABLED: '1'
       CHAPPY_SCOPE: edge
-      CHAPPY_MIN_EDGE: '1.0'
+      CHAPPY_MIN_EDGE: '1.2'
       CHAPPY_BUDGET: '5000'
     steps:
       - uses: actions/checkout@v4
