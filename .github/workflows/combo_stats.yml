@@ -1,0 +1,38 @@
+name: combo-stats
+# 決着した3連単の統計（読むだけの集計。予想・通知には使わない）
+on:
+  workflow_dispatch:
+  push:
+    paths: ['run/combo_stats.txt']
+permissions:
+  contents: write
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: kdata-${{ github.run_id }}
+          restore-keys: kdata-
+      - run: pip install pandas requests beautifulsoup4 lhafile
+      - run: python combo_stats.py
+      - name: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs/stats
+          git diff --cached --quiet && exit 0
+          git commit -m "combo stats"
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && exit 0; sleep 5; done
+          exit 1
