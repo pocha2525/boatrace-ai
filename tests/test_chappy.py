@@ -105,3 +105,24 @@ def test_disabled_by_default(monkeypatch, tmp_path):
     chappy.run(str(tmp_path), '20261201', 6, 6, '浜名湖', DL, NOW, NOW, REASONED, OM,
                _send_ok(sent), lambda dl: 13, 2)
     assert sent == [] and not os.listdir(tmp_path)
+
+
+def test_edge_scope_sends_only_when_ai_beats_odds(monkeypatch, tmp_path):
+    monkeypatch.setenv('CHAPPY_SCOPE', 'edge')
+    monkeypatch.setenv('CHAPPY_MIN_EDGE', '1.0')
+    market = sum(1 / o for o in OM.values())           # オッズから見た確率の合計
+    high = {p: market / 4 * 1.3 for p in OM}           # 比1.3
+    low = {p: market / 4 * 0.8 for p in OM}            # 比0.8
+    assert abs(chappy.edge(list(OM), list(OM.values()), high) - 1.3) < 1e-9
+    sent = []
+    chappy.run(str(tmp_path), '20261201', 6, 6, '浜名湖', DL, NOW, NOW, REASONED, OM,
+               _send_ok(sent), lambda dl: 13, 2, probs=low)
+    assert sent == []
+    assert chappy.state(str(tmp_path), '20261201', 'chappy4-v1-20261201-06-06') == '送らない'
+    chappy.run(str(tmp_path), '20261201', 6, 7, '浜名湖', DL, NOW, NOW, REASONED, OM,
+               _send_ok(sent), lambda dl: 13, 2, probs=high)
+    assert len(sent) == 1 and '比 1.30' in sent[0][1]
+    sent2 = []
+    chappy.run(str(tmp_path), '20261201', 6, 8, '浜名湖', DL, NOW, NOW, REASONED, OM,
+               _send_ok(sent2), lambda dl: 13, 2, probs=None)
+    assert sent2 == []      # AI確率が無ければ送らない

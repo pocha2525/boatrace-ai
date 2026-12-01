@@ -573,7 +573,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
     try:
         import chappy
         chappy.run(LOGS, hd, jcd, rno, name, dl, now, odds_observed, recorded_reasoning, om,
-                   send_notify, remain, SAFE_MIN)
+                   send_notify, remain, SAFE_MIN, probs=tri_probs(pr))
     except Exception as e:
         print('チャッピー通知を処理できない', type(e).__name__)
     bets = consensus.select_live(res, recorded_reasoning)

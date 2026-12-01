@@ -9,6 +9,8 @@
         logs/chappy_daily.csv（日ごとの成績。同じ4点を均等に買った場合も並べる）。
 - 送るレースの範囲：環境変数 CHAPPY_SCOPE
     all（初期値）… 判断ルールが4点を出したレースすべて
+    edge        … 4点のAI確率の合計 ÷ オッズから見た確率の合計 が CHAPPY_MIN_EDGE（初期値1.0）以上のレースだけ
+                  （2026-12-01 10:45 からの本番設定）
     ratio       … 4点すべての想定払戻が予算の CHAPPY_MIN_RATIO 倍（初期値1.2）以上のレースだけ
 - 予算：環境変数 CHAPPY_BUDGET（初期値400円）
 - 動かすかどうか：環境変数 CHAPPY_ENABLED=1 のときだけ（predict.yml で設定）
@@ -44,7 +46,26 @@ def budget():
 
 def scope():
     s = os.environ.get('CHAPPY_SCOPE', 'all').strip().lower()
-    return s if s in ('all', 'ratio') else 'all'
+    return s if s in ('all', 'ratio', 'edge') else 'all'
+
+
+def min_edge():
+    try:
+        return float(os.environ.get('CHAPPY_MIN_EDGE', '1.0'))
+    except ValueError:
+        return 1.0
+
+
+def edge(picks, odds, probs):
+    """4点のAI確率の合計 ÷ オッズから見た確率（1÷オッズ）の合計。1以上ならオッズが割安。"""
+    if not probs:
+        return None
+    try:
+        ai = sum(float(probs.get(p, 0) or 0) for p in picks)
+    except (TypeError, ValueError):
+        return None
+    market = sum(1.0 / o for o in odds)
+    return ai / market if market > 0 and ai > 0 else None
 
 
 def min_ratio():
@@ -94,18 +115,30 @@ def build(reasoned, om, total=None):
     return (picks, odds, amounts, payouts), ''
 
 
-def passes_scope(payouts, amounts, total):
-    if scope() == 'all':
+def passes_scope(payouts, amounts, total, picks=None, odds=None, probs=None):
+    sc = scope()
+    if sc == 'all':
         return True, ''
+    if sc == 'edge':
+        e = edge(picks or [], odds or [], probs)
+        if e is None:
+            return False, 'AI確率が取れない'
+        if e >= min_edge():
+            return True, ''
+        return False, f'AI確率÷オッズ確率 {e:.2f}（{min_edge():.1f}未満）'
     bought = [p for p, a in zip(payouts, amounts) if a > 0]
     if bought and min(bought) >= total * min_ratio():
         return True, ''
     return False, f'想定払戻の最小が予算の{min_ratio():.1f}倍未満'
 
 
-def body(name, rno, dl, decided, odds_at, picks, odds, amounts, payouts, k):
+def body(name, rno, dl, decided, odds_at, picks, odds, amounts, payouts, k, probs=None):
     lines = [f'締切 {dl:%H:%M}（判定 {decided:%H:%M}・オッズ取得 {odds_at:%H:%M}）',
              '方式：チャッピー判断ルール4点・払戻そろえ配分（検証中）']
+    e = edge(picks, odds, probs)
+    if e is not None:
+        ai = sum(float(probs.get(p, 0) or 0) for p in picks)
+        lines.append(f'4点のAI確率 {ai * 100:.1f}%／オッズから見た確率 {sum(1 / o for o in odds) * 100:.1f}%（比 {e:.2f}）')
     for p, o, a, y in zip(picks, odds, amounts, payouts):
         if a > 0:
             lines.append(f'{p}  {o:.1f}倍  {a}円  想定払戻{y:,}円')
@@ -149,7 +182,7 @@ def state(logs, hd, k):
 
 
 def run(logs, hd, jcd, rno, name, dl, decided, odds_at, reasoned, om,
-        send_notify, remain, safe_min):
+        send_notify, remain, safe_min, probs=None):
     """統合予想の判定と同じ回に1回だけ呼ぶ。例外は外に出さない。"""
     if not enabled():
         return
@@ -168,12 +201,15 @@ def run(logs, hd, jcd, rno, name, dl, decided, odds_at, reasoned, om,
         picks, odds, amounts, payouts = built
         rec = dict(base, picks=' '.join(picks), odds=' '.join(f'{o:g}' for o in odds),
                    amounts=' '.join(map(str, amounts)), payouts=' '.join(map(str, payouts)))
-        ok, why = passes_scope(payouts, amounts, total)
+        ok, why = passes_scope(payouts, amounts, total, picks, odds, probs)
         if not ok:
             _append(_path(logs, 'notify', hd), NOTIFY_COLS, [dict(rec, status='送らない', reason=why)])
             return
         title = f'{TITLE} {name}{rno}R'
-        text = body(name, rno, dl, decided, odds_at, picks, odds, amounts, payouts, k)
+        text = body(name, rno, dl, decided, odds_at, picks, odds, amounts, payouts, k, probs)
+        e = edge(picks, odds, probs)
+        if e is not None:
+            rec['reason'] = f'AI確率÷オッズ確率 {e:.2f}'
         _send(logs, hd, dict(rec, title=title, body=text), picks, odds, amounts,
               dl, send_notify, remain, safe_min)
     except Exception as e:  # 統合予想を止めない
@@ -189,7 +225,8 @@ def _send(logs, hd, rec, picks, odds, amounts, dl, send_notify, remain, safe_min
     from common import now_jst
     rec = dict(rec, status=out.get('status', ''), http=out.get('http', ''),
                error=out.get('error', ''), send_end=f'{now_jst():%H:%M:%S}',
-               reason='送信失敗（締切2分前まで送り直す）' if out.get('status') == '送信失敗' else '')
+               reason='送信失敗（締切2分前まで送り直す）' if out.get('status') == '送信失敗'
+               else rec.get('reason', ''))
     _append(_path(logs, 'notify', hd), NOTIFY_COLS, [rec])
     if out.get('status') == '受付成功':
         _append(_path(logs, 'bets', hd), BET_COLS,
