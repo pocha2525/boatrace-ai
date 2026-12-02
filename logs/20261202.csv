@@ -63,3 +63,6 @@ hd,jcd,venue,rno,deadline,pick,prob,odds,ev,run_at,policy
 20261202,17,宮島,10,14:21,,,,,14:08,consensus-anchor-cover-v1
 20261202,21,芦屋,12,14:24,,,,,14:13,consensus-anchor-cover-v1
 20261202,13,尼崎,9,14:36,,,,,14:23,consensus-anchor-cover-v1
+20261202,5,多摩川,10,14:44,1-4-3,0.1207,10.0,1.21,14:33,consensus-anchor-cover-v1
+20261202,5,多摩川,10,14:44,1-2-4,0.1339,5.9,0.79,14:33,consensus-anchor-cover-v1
+20261202,6,浜名湖,10,14:46,,,,,14:33,consensus-anchor-cover-v1
