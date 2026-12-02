@@ -6,8 +6,9 @@ on:
     paths: ['run/combo_stats.txt']
 permissions:
   contents: write
+# 読むだけの集計で logs/stats だけを書く（保存は rebase して再試行）ので、夜間の学習を待たない
 concurrency:
-  group: repo-write
+  group: combo-stats
   cancel-in-progress: false
 jobs:
   stats:
