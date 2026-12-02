@@ -6,6 +6,7 @@
   combo_by_year.csv  … 年ごと（安定しているかの確認）
   combo_by_venue.csv … 会場ごと
   head_by_venue.csv  … 会場ごとの1着の艇番の割合
+  combo_by_venue_day.csv … 3連単120通り×会場×節の何日目
   in_by_day.csv      … 会場×節の何日目ごとの1コース1着率・1号艇1着率・平均配当・万舟率（2026-12-03 追加）
 ユーザー指示（2026-12-01 09:30）。予想・通知には使わない。
 """
@@ -74,7 +75,8 @@ def in_by_day():
                 continue
             c, b = win.get((v, rno), (None, None))
             recs.append(dict(date=x['date'], venue=v, day=days.get(v), course1=int(c == 1) if c else None,
-                             boat1=int(t[0] == '1'), pay=float(x['tri_pay'])))
+                             boat1=int(t[0] == '1'), pay=float(x['tri_pay']),
+                             tri=t, tri_pay=float(x['tri_pay'])))
     d = pd.DataFrame(recs).dropna(subset=['day'])
     d['day'] = d['day'].astype(int)
     d['dt'] = pd.to_datetime(d['date'].astype(str))
@@ -96,6 +98,10 @@ def in_by_day():
     g['avg_pay'] = g['avg_pay'].round(0)
     g['venue_name'] = g['venue'].map(VENUES).fillna('全国')
     g.to_csv(os.path.join(OUT, 'in_by_day.csv'), index=False)
+    # 3連単120通り × 会場 × 節の何日目（全国は venue=0）
+    t = pd.concat([table(d, ['label']).assign(venue=0), table(d, ['venue', 'label'])])
+    t['venue_name'] = t['venue'].map(VENUES).fillna('全国')
+    t.to_csv(os.path.join(OUT, 'combo_by_venue_day.csv'), index=False)
 
 
 def table(rc, keys=None):
