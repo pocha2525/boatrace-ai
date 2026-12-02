@@ -9,7 +9,7 @@
         logs/chappy_daily.csv（日ごとの成績。同じ4点を均等に買った場合も並べる）。
 - 送るレースの範囲：環境変数 CHAPPY_SCOPE
     all（初期値）… 判断ルールが4点を出したレースすべて
-    edge        … 4点のAI確率の合計 ÷ オッズから見た確率の合計 が CHAPPY_MIN_EDGE（初期値1.0）以上のレースだけ
+    edge        … 4点のAI確率の合計 ÷ オッズから見た確率の合計 が CHAPPY_MIN_EDGE（初期値1.0）以上のレースだけ（CHAPPY_MIN_AI を入れると、4点のAI確率の合計がその値以上も条件に足す）
                   （2026-12-01 10:45 からの本番設定）
     ratio       … 4点すべての想定払戻が予算の CHAPPY_MIN_RATIO 倍（初期値1.2）以上のレースだけ
 - 予算：環境変数 CHAPPY_BUDGET（初期値400円）
@@ -47,6 +47,14 @@ def budget():
 def scope():
     s = os.environ.get('CHAPPY_SCOPE', 'all').strip().lower()
     return s if s in ('all', 'ratio', 'edge') else 'all'
+
+
+def min_ai():
+    """4点のAI確率の合計の下限（CHAPPY_MIN_AI、0.10 = 10%）。0なら使わない"""
+    try:
+        return float(os.environ.get('CHAPPY_MIN_AI', '0'))
+    except ValueError:
+        return 0.0
 
 
 def min_edge():
@@ -123,9 +131,12 @@ def passes_scope(payouts, amounts, total, picks=None, odds=None, probs=None):
         e = edge(picks or [], odds or [], probs)
         if e is None:
             return False, 'AI確率が取れない'
-        if e >= min_edge():
-            return True, ''
-        return False, f'AI確率÷オッズ確率 {e:.2f}（{min_edge():.1f}未満）'
+        if e < min_edge():
+            return False, f'AI確率÷オッズ確率 {e:.2f}（{min_edge():.1f}未満）'
+        ai = sum(float((probs or {}).get(p, 0) or 0) for p in picks or [])
+        if ai < min_ai():
+            return False, f'4点のAI確率 {ai * 100:.1f}%（{min_ai() * 100:.0f}%未満）'
+        return True, ''
     bought = [p for p, a in zip(payouts, amounts) if a > 0]
     if bought and min(bought) >= total * min_ratio():
         return True, ''

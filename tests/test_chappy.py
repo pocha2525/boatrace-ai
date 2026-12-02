@@ -126,3 +126,17 @@ def test_edge_scope_sends_only_when_ai_beats_odds(monkeypatch, tmp_path):
     chappy.run(str(tmp_path), '20261201', 6, 8, '浜名湖', DL, NOW, NOW, REASONED, OM,
                _send_ok(sent2), lambda dl: 13, 2, probs=None)
     assert sent2 == []      # AI確率が無ければ送らない
+
+
+def test_min_ai_filters_longshots(monkeypatch):
+    import chappy
+    monkeypatch.setenv('CHAPPY_SCOPE', 'edge')
+    monkeypatch.setenv('CHAPPY_MIN_EDGE', '1.0')
+    monkeypatch.setenv('CHAPPY_MIN_AI', '0.10')
+    picks = ['1-2-3', '1-3-2', '2-1-3', '3-1-2']
+    odds = [100.0, 100.0, 100.0, 100.0]           # オッズ確率 4%
+    lo = {p: 0.02 for p in picks}                 # AI 8%：比2.0でも10%未満で外す
+    ok, why = chappy.passes_scope([], [], 0, picks, odds, lo)
+    assert not ok and '10%未満' in why
+    hi = {p: 0.03 for p in picks}                 # AI 12%
+    assert chappy.passes_scope([], [], 0, picks, odds, hi)[0]
