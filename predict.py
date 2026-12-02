@@ -576,6 +576,12 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
                    send_notify, remain, SAFE_MIN, probs=tri_probs(pr))
     except Exception as e:
         print('チャッピー通知を処理できない', type(e).__name__)
+    # ベンター方式（AI確率とオッズを混ぜる・ケリー配分）。記録だけで通知はしない
+    try:
+        import benter
+        benter.run(LOGS, hd, jcd, rno, name, dl, odds_observed, tri_probs(pr), om)
+    except Exception as e:
+        print('ベンター方式を記録できない', type(e).__name__)
     bets = consensus.select_live(res, recorded_reasoning)
     # 2026-11-29 ユーザー指示：買い通知は1日1回の上限をやめ、条件を満たしたレースは毎回通知する
 
@@ -840,6 +846,11 @@ def main():
         chappy.update_daily(LOGS)
     except Exception as e:
         print('チャッピー成績を集計できない', type(e).__name__)
+    try:
+        import benter
+        benter.update_daily(LOGS)
+    except Exception as e:
+        print('ベンター成績を集計できない', type(e).__name__)
     if errors:
         raise RuntimeError(f'レース処理の取得失敗{errors}件（次回再確認）')
     return dict(venues=len(venues), targets=len(targets), results=result_metrics)

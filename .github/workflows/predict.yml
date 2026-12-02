@@ -25,6 +25,8 @@ jobs:
       CHAPPY_SCOPE: edge
       CHAPPY_MIN_EDGE: '1.2'
       CHAPPY_BUDGET: '5000'
+      # ベンター方式（AI×オッズ混合・1/4ケリー）。記録だけ（通知なし）。止めるときは '0'
+      BENTER_ENABLED: '1'
     steps:
       - uses: actions/checkout@v4
         with:
