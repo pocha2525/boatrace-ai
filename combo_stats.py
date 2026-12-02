@@ -6,10 +6,15 @@
   combo_by_year.csv  … 年ごと（安定しているかの確認）
   combo_by_venue.csv … 会場ごと
   head_by_venue.csv  … 会場ごとの1着の艇番の割合
+  in_by_day.csv      … 会場×節の何日目ごとの1コース1着率・1号艇1着率・平均配当・万舟率（2026-12-03 追加）
 ユーザー指示（2026-12-01 09:30）。予想・通知には使わない。
 """
 import os
 import glob
+
+import re
+import unicodedata
+import datetime as dt
 
 import pandas as pd
 
@@ -33,6 +38,64 @@ def load():
     rc['tri_pay'] = rc['tri_pay'].astype(float)
     rc['year'] = rc['date'].astype(str).str[:4]
     return rc
+
+
+
+def day_map(path):
+    """成績ファイルから 会場→節の何日目 を読む（見出しの「第 N日」）"""
+    out, venue = {}, None
+    with open(path, encoding='cp932', errors='ignore') as f:
+        for raw in f:
+            line = unicodedata.normalize('NFKC', raw)
+            m = re.match(r'^(\d{2})KBGN', line.strip())
+            if m:
+                venue = int(m.group(1))
+                continue
+            if venue is not None and venue not in out:
+                m = re.search(r'第\s*(\d+)\s*日', line)
+                if m:
+                    out[venue] = int(m.group(1))
+    return out
+
+
+def in_by_day():
+    recs = []
+    for p in sorted(glob.glob(os.path.join(DATA, 'K', 'K*.TXT'))):
+        rows, rc = read_k(p)
+        days = day_map(p)
+        win = {}
+        for r in rows:
+            if r.get('rank') == 1:
+                win[(r['venue'], r['race'])] = (r.get('course'), r.get('boat'))
+        for k, x in (rc.items() if isinstance(rc, dict) else ((None, x) for x in rc)):
+            v, rno = x['venue'], x['race']
+            t = str(x.get('tri', ''))
+            if not re.fullmatch(r'[1-6]-[1-6]-[1-6]', t) or not (x.get('tri_pay') or 0) > 0:
+                continue
+            c, b = win.get((v, rno), (None, None))
+            recs.append(dict(date=x['date'], venue=v, day=days.get(v), course1=int(c == 1) if c else None,
+                             boat1=int(t[0] == '1'), pay=float(x['tri_pay'])))
+    d = pd.DataFrame(recs).dropna(subset=['day'])
+    d['day'] = d['day'].astype(int)
+    d['dt'] = pd.to_datetime(d['date'].astype(str))
+    have = set(zip(d['venue'], d['dt'], d['day']))
+    d['last'] = [(v, t + pd.Timedelta(days=1), n + 1) not in have for v, t, n in zip(d['venue'], d['dt'], d['day'])]
+    d['label'] = d['day'].map(lambda n: '初日' if n == 1 else f'{n}日目')
+    d.loc[d['last'] & (d['day'] >= 3), 'label'] = '最終日'
+    d['man'] = (d['pay'] >= 10000).astype(int)
+    g = d.groupby(['venue', 'label']).agg(races=('pay', 'size'), in_win=('course1', 'mean'),
+                                          boat1_win=('boat1', 'mean'), avg_pay=('pay', 'mean'),
+                                          man_rate=('man', 'mean')).reset_index()
+    g2 = d.groupby(['label']).agg(races=('pay', 'size'), in_win=('course1', 'mean'),
+                                  boat1_win=('boat1', 'mean'), avg_pay=('pay', 'mean'),
+                                  man_rate=('man', 'mean')).reset_index()
+    g2['venue'] = 0
+    g = pd.concat([g2, g])
+    for c in ('in_win', 'boat1_win', 'man_rate'):
+        g[c] = (g[c] * 100).round(1)
+    g['avg_pay'] = g['avg_pay'].round(0)
+    g['venue_name'] = g['venue'].map(VENUES).fillna('全国')
+    g.to_csv(os.path.join(OUT, 'in_by_day.csv'), index=False)
 
 
 def table(rc, keys=None):
@@ -76,6 +139,7 @@ def main():
     h.to_csv(os.path.join(OUT, 'head_by_venue.csv'), index=False)
     with open(os.path.join(OUT, 'combo_meta.txt'), 'w', encoding='utf-8') as f:
         f.write(f"races={len(rc)} from={rc['date'].min()} to={rc['date'].max()}\n")
+    in_by_day()
 
 
 if __name__ == '__main__':
