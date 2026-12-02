@@ -483,6 +483,9 @@ def send_skip_notice(name, rno, dl, nid, reason, res, reasoned=None, odds=None):
     """Notify only a published morning candidate; never append extra forecasts."""
     if remain(dl) < SAFE_MIN:
         return dict(status=ST_CANCEL, http='', error='deadline')
+    from common import chappy_only, ST_MUTED
+    if chappy_only():
+        return dict(status=ST_MUTED, http='', error='')
     lines = [f'締切 {dl:%H:%M}', f'理由: {reason}',
              '朝の候補を見送ります。統合予想の買い目追加はありません。',
              f'通知ID: {nid}']
@@ -644,6 +647,15 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
                               reason=f'送信直前に締切まで{SAFE_MIN}分未満'))
         write_log(hd, [no_bet])
         print(f'{name} {rno}R 通知中止：締切まで{r_send:.2f}分')
+        return
+    from common import chappy_only, ST_MUTED
+    if chappy_only():
+        # 通知はしないが、統合予想の成績は比べるために今まで通り記録する
+        write_notify(hd, dict(rec, remain_send=round(r_send, 2), status=ST_MUTED,
+                              reason='チャッピーだけ通知する設定のため送らない'))
+        write_log(hd, [dict(base, pick=k, prob=round(q, 4), odds=o,
+                            ev=round(ev, 2)) for ev, k, q, o in bets])
+        print(f'{name} {rno}R 統合予想は記録だけ（通知停止）')
         return
     t0 = now_jst()
     out = send_notify(f'統合予想【2点】 {name} {rno}R', '\n'.join(lines), notification_id=consensus.race_id(hd, jcd, rno), deadline=dl,

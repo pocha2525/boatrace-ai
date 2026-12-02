@@ -50,6 +50,9 @@ def top_combos(pr, k=2):
 
 def send(title, message):
     """送信失敗のときだけ最大3回まで送り直す（結果不明は送り直さない）"""
+    from common import chappy_only, ST_MUTED
+    if chappy_only():
+        return ST_MUTED
     for i in range(3):
         st = send_notify(title, message, notification_id='morning-' +
                          (os.environ.get('HD') or f'{now_jst():%Y%m%d}'))['status']
@@ -128,7 +131,8 @@ def main():
               '締切前にAIと判断ルールを照合し、統合予想または見送りを通知します。',
               '候補通知は最終買い目ではありません。']
     status = send(f'朝の候補一覧 {len(shown)}レース（暫定）', '\n'.join(lines))
-    if status in (SENT_OK, SENT_UNKNOWN):
+    from common import ST_MUTED
+    if status in (SENT_OK, SENT_UNKNOWN, ST_MUTED):
         save_candidates(hd, shown)
     print('朝候補一覧の送信結果', status)
 

@@ -18,6 +18,7 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NOTIFY_CHAPPY_ONLY: '1'
       BACKTEST_RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
       BACKTEST_CONCLUSION: ${{ github.event.workflow_run.conclusion || 'unknown' }}
     steps:

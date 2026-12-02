@@ -20,6 +20,7 @@ jobs:
       PYTHONUNBUFFERED: '1'
       GITHUB_TOKEN: ${{ github.token }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NOTIFY_CHAPPY_ONLY: '1'
       RELAY_URL: ${{ secrets.RELAY_URL }}
     steps:
       - uses: actions/checkout@v4

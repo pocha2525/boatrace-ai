@@ -356,6 +356,15 @@ def _send_notify(title, message, timeout=20, priority=4):
     return dict(status=SENT_OK, http=200, ntfy_id=nid, error='')
 
 
+def chappy_only():
+    """2026-12-02 ユーザー指示：予想の通知はチャッピー4点だけにする（NOTIFY_CHAPPY_ONLY=1）。
+    統合予想・見送り・朝の候補・検証結果は送らず、記録だけ続ける。障害の知らせは止めない。"""
+    return os.environ.get('NOTIFY_CHAPPY_ONLY', '') == '1'
+
+
+ST_MUTED = '通知停止（記録だけ）'
+
+
 def send_notify(title, message, timeout=20, priority=4, notification_id=None, deadline=None, receipt=None):
     """Reserve first so a crash/final git-push failure cannot cause a duplicate."""
     from delivery import Ledger

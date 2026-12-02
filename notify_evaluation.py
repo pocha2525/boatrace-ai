@@ -89,6 +89,10 @@ def main():
     text = message(summaries, run_id, os.environ['GITHUB_REPOSITORY'], conclusion)
     if audits:
         text = threshold_message(audits, run_id, os.environ['GITHUB_REPOSITORY'], conclusion)
+    from common import chappy_only
+    if chappy_only():
+        print('チャッピーだけ通知する設定のため、検証結果は送らない')
+        return
     result = send_notify('確率別1・2・4点の検証結果' if audits else '1点・2点の検証結果' if summaries else '検証結果を確定できず', text,
                          notification_id='backtest-result-'+run_id+('-thresholds-v1' if audits else '-tickets-v3'))
     print('通知受付:', result['status'])
