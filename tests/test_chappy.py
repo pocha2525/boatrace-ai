@@ -140,3 +140,15 @@ def test_min_ai_filters_longshots(monkeypatch):
     assert not ok and '10%未満' in why
     hi = {p: 0.03 for p in picks}                 # AI 12%
     assert chappy.passes_scope([], [], 0, picks, odds, hi)[0]
+
+
+def test_six_points_from_pair_comparison(monkeypatch):
+    import chappy
+    monkeypatch.setenv('CHAPPY_POINTS', '6')
+    pc = ['1-2-3', '1-3-2', '1-2-4', '1-4-2', '1-2-5', '1-5-2', '1-3-4']
+    reasoned = {'picks': pc[:4], 'pair_comparison': [{'pick': p, 'score': 1 - i / 10} for i, p in enumerate(pc)]}
+    om = {p: 10.0 + i for i, p in enumerate(pc)}
+    built, _ = chappy.build(reasoned, om, 5000)
+    assert built[0] == pc[:6] and sum(built[2]) <= 5000
+    built4, _ = chappy.build(reasoned, om, 5000, n=4)
+    assert built4[0] == pc[:4]

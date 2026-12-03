@@ -49,6 +49,14 @@ def scope():
     return s if s in ('all', 'ratio', 'edge') else 'all'
 
 
+def points():
+    """買う点数（CHAPPY_POINTS、初期値4）"""
+    try:
+        return max(1, int(os.environ.get('CHAPPY_POINTS', '4')))
+    except ValueError:
+        return 4
+
+
 def min_ai():
     """4点のAI確率の合計の下限（CHAPPY_MIN_AI、0.10 = 10%）。0なら使わない"""
     try:
@@ -101,14 +109,23 @@ def allocate(odds, total):
     return [b * 100 for b in base]
 
 
-def build(reasoned, om, total=None):
+def build(reasoned, om, total=None, n=None):
     """記録済みの判断ルール4点と締切前のオッズ → (picks, odds, amounts, payouts) か (None, 理由)"""
     total = total or budget()
     if not reasoned or not reasoned.get('eligible', True):
         return None, '判断ルールの記録なし'
+    n = n or points()
     picks = list(reasoned.get('picks') or [])[:4]
-    if len(picks) < 4:
-        return None, '判断ルールの4点がそろわない'
+    # 5点目以降は、判断ルールの並べ比べ（pair_comparison）の5位・6位…を足す（2026-12-03 ユーザー指示「6点まで」）
+    for r in reasoned.get('pair_comparison') or []:
+        if len(picks) >= n:
+            break
+        p = r.get('pick') if isinstance(r, dict) else None
+        if p and p not in picks:
+            picks.append(p)
+    picks = picks[:n]
+    if len(picks) < n:
+        return None, f'判断ルールの{n}点がそろわない'
     odds = []
     for p in picks:
         try:
@@ -145,11 +162,11 @@ def passes_scope(payouts, amounts, total, picks=None, odds=None, probs=None):
 
 def body(name, rno, dl, decided, odds_at, picks, odds, amounts, payouts, k, probs=None):
     lines = [f'締切 {dl:%H:%M}（判定 {decided:%H:%M}・オッズ取得 {odds_at:%H:%M}）',
-             '方式：チャッピー判断ルール4点・払戻そろえ配分（検証中）']
+             f'方式：チャッピー判断ルール{len(picks)}点・払戻そろえ配分（検証中）']
     e = edge(picks, odds, probs)
     if e is not None:
         ai = sum(float(probs.get(p, 0) or 0) for p in picks)
-        lines.append(f'4点のAI確率 {ai * 100:.1f}%／オッズから見た確率 {sum(1 / o for o in odds) * 100:.1f}%（比 {e:.2f}）')
+        lines.append(f'{len(picks)}点のAI確率 {ai * 100:.1f}%／オッズから見た確率 {sum(1 / o for o in odds) * 100:.1f}%（比 {e:.2f}）')
     for p, o, a, y in zip(picks, odds, amounts, payouts):
         if a > 0:
             lines.append(f'{p}  {o:.1f}倍  {a}円  想定払戻{y:,}円')
@@ -212,11 +229,16 @@ def run(logs, hd, jcd, rno, name, dl, decided, odds_at, reasoned, om,
         picks, odds, amounts, payouts = built
         rec = dict(base, picks=' '.join(picks), odds=' '.join(f'{o:g}' for o in odds),
                    amounts=' '.join(map(str, amounts)), payouts=' '.join(map(str, payouts)))
-        ok, why = passes_scope(payouts, amounts, total, picks, odds, probs)
+        # レースを選ぶ条件は、いつも判断ルールの上位4点で見る（6点で見ると成績が悪かったため）
+        if len(picks) != 4:
+            b4, _ = build(reasoned, om, total, n=4)
+            ok, why = passes_scope(b4[3], b4[2], total, b4[0], b4[1], probs) if b4 else (False, '上位4点がそろわない')
+        else:
+            ok, why = passes_scope(payouts, amounts, total, picks, odds, probs)
         if not ok:
             _append(_path(logs, 'notify', hd), NOTIFY_COLS, [dict(rec, status='送らない', reason=why)])
             return
-        title = f'{TITLE} {name}{rno}R'
+        title = f'【チャッピー】{len(picks)}点 {name}{rno}R'
         text = body(name, rno, dl, decided, odds_at, picks, odds, amounts, payouts, k, probs)
         e = edge(picks, odds, probs)
         if e is not None:
