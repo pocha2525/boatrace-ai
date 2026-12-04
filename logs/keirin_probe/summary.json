@@ -1,0 +1,63 @@
+{
+ "day": "20261203",
+ "race_ids": [],
+ "n_ids": 0,
+ "link_kinds": [],
+ "sample": null,
+ "pages": [
+  {
+   "name": "race_list_20261203",
+   "url": "https://keirin.netkeiba.com/race/race_list/?kaisai_date=20261203",
+   "status": 200,
+   "bytes": 49375,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": []
+  },
+  {
+   "name": "payback_list_20261203",
+   "url": "https://keirin.netkeiba.com/race/payback_list/?kaisai_date=20261203",
+   "status": 200,
+   "bytes": 87799,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": []
+  },
+  {
+   "name": "payback_list_20250105",
+   "url": "https://keirin.netkeiba.com/race/payback_list/?kaisai_date=20250105",
+   "status": 200,
+   "bytes": 98654,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": []
+  },
+  {
+   "name": "payback_list_20230105",
+   "url": "https://keirin.netkeiba.com/race/payback_list/?kaisai_date=20230105",
+   "status": 200,
+   "bytes": 74512,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": []
+  },
+  {
+   "name": "payback_list_20200105",
+   "url": "https://keirin.netkeiba.com/race/payback_list/?kaisai_date=20200105",
+   "status": 200,
+   "bytes": 64500,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": []
+  },
+  {
+   "name": "payback_list_20150105",
+   "url": "https://keirin.netkeiba.com/race/payback_list/?kaisai_date=20150105",
+   "status": 200,
+   "bytes": 56393,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": []
+  }
+ ]
+}
