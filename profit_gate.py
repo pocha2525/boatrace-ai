@@ -33,8 +33,8 @@ def stage(model_dir, candidate_dir, temperature, eligible, trained_before, creat
 _MODELS={}
 
 
-def predict_frame(frame, model_dir):
-    root=Path(model_dir)/'shadow'
+def predict_frame(frame, model_dir, sub='shadow'):
+    root=Path(model_dir)/sub
     if not (root/'manifest.json').exists():
         return None
     manifest=json.loads((root/'manifest.json').read_text())

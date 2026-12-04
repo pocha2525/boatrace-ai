@@ -1,5 +1,6 @@
 """締切が近いレースを予想し、期待値の高い買い目をスマホに通知する。"""
 import os
+import json
 import re
 import csv
 import datetime
@@ -344,6 +345,13 @@ def predict(bst, lk, jcd, rno, hd, strict=True, deadline=None):
             LAST['shadow'] = profit_gate.predict_frame(d, MODEL)
         except Exception as e:
             print('候補の並行予測を保留', type(e).__name__)
+        # 2つ目の影の候補（材料を全部足した版）。記録だけ（2026-12-05 ユーザー指示「全て」）
+        LAST['shadow2'] = None
+        try:
+            import profit_gate
+            LAST['shadow2'] = profit_gate.predict_frame(d, MODEL, 'shadow2')
+        except Exception as e:
+            print('2つ目の候補の並行予測を保留', type(e).__name__)
     w, t2, t3 = [m.predict(d[m.feature_name()]) for m in bst]
     w = w / w.sum()
     t2 = t2 * 2 / t2.sum()
@@ -593,6 +601,17 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
         recorded_reasoning = market.get('reasoned')
     except (OSError, ValueError, TypeError) as e:
         print('オッズ検証記録を保存できない', type(e).__name__)
+    # 2つ目の影の候補の確率を、本番と同じ取得時点のオッズと一緒に残す（比べるため。通知しない）
+    try:
+        s2 = LAST.get('shadow2')
+        if s2 and om:
+            with open(os.path.join(LOGS, f'shadow2_{hd}.jsonl'), 'a', encoding='utf-8') as f:
+                f.write(json.dumps(dict(hd=hd, jcd=int(jcd), rno=int(rno), deadline=dl.isoformat(),
+                                        observed_at=odds_observed.isoformat(),
+                                        candidate_ids=s2['manifest']['candidate_ids'],
+                                        probabilities=s2['probabilities'], odds=om), ensure_ascii=False) + '\n')
+    except Exception as e:
+        print('2つ目の候補を記録できない', type(e).__name__)
     res = combos(pr, om)  # 当たりやすい順
     # 「チャッピー」4点・資金配分つき通知（別系統。統合予想の判定・通知には影響しない）
     try:
