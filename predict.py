@@ -603,10 +603,11 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
         print('オッズ検証記録を保存できない', type(e).__name__)
     # 2つ目の影の候補の確率を、本番と同じ取得時点のオッズと一緒に残す（比べるため。通知しない）
     try:
+        import json as _json   # この関数は後ろで json を読み込むので、別名で使う
         s2 = LAST.get('shadow2')
         if s2 and om:
             with open(os.path.join(LOGS, f'shadow2_{hd}.jsonl'), 'a', encoding='utf-8') as f:
-                f.write(json.dumps(dict(hd=hd, jcd=int(jcd), rno=int(rno), deadline=dl.isoformat(),
+                f.write(_json.dumps(dict(hd=hd, jcd=int(jcd), rno=int(rno), deadline=dl.isoformat(),
                                         observed_at=odds_observed.isoformat(),
                                         candidate_ids=s2['manifest']['candidate_ids'],
                                         probabilities=s2['probabilities'], odds=om), ensure_ascii=False) + '\n')

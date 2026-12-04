@@ -44,6 +44,9 @@ jobs:
       BENTER3_ENABLED: '1'
       # ベンターは締切3分前に判定・通知（2026-12-04 ユーザー指示）。戻すときは '0'
       BENTER_LATE: '1'
+      # 1回の処理を5分以内に収める（12/5朝に5分2秒の回があったため3.0→2.7）
+      BENTER_LATE_WINDOW: '2.7'
+      BENTER_LATE_NEXT: '5.8'
       CHAPPY_NOTIFY: '0'
     steps:
       - uses: actions/checkout@v4
