@@ -316,6 +316,13 @@ def predict(bst, lk, jcd, rno, hd, strict=True, deadline=None):
             LAST['reasoned'] = reasoned_forecast.forecast(d, now_jst().isoformat())
         except Exception as e:
             print('根拠方式の並行予測を保留', type(e).__name__)
+        # チャッピー4点用：直前情報をすべて入れた v2（v1 は監査用にそのまま残す）
+        LAST['reasoned_v2'] = None
+        try:
+            import reasoned_forecast_v2
+            LAST['reasoned_v2'] = reasoned_forecast_v2.forecast(d, now_jst().isoformat())
+        except Exception as e:
+            print('チャッピーv2の予測を保留', type(e).__name__)
         LAST['shadow'] = None
         try:
             import profit_gate
@@ -575,7 +582,20 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
     # 「チャッピー」4点・資金配分つき通知（別系統。統合予想の判定・通知には影響しない）
     try:
         import chappy
-        chappy.run(LOGS, hd, jcd, rno, name, dl, now, odds_observed, recorded_reasoning, om,
+        v2 = LAST.get('reasoned_v2')
+        use = recorded_reasoning
+        if os.environ.get('CHAPPY_RULE', 'v2') == 'v2' and isinstance(v2, dict) and v2.get('eligible') and v2.get('picks') and \
+                datetime.datetime.fromisoformat(v2['observed_at']) <= odds_started:
+            use = v2
+            try:
+                import json
+                with open(os.path.join(LOGS, f'reasoned_v2_{hd}.jsonl'), 'a', encoding='utf-8') as f:
+                    f.write(json.dumps(dict(hd=hd, jcd=jcd, rno=rno, deadline=f'{dl:%H:%M}',
+                                            odds_started=odds_started.isoformat(), reasoned=v2),
+                                       ensure_ascii=False, allow_nan=False) + '\n')
+            except (OSError, ValueError, TypeError) as e:
+                print('チャッピーv2を記録できない', type(e).__name__)
+        chappy.run(LOGS, hd, jcd, rno, name, dl, now, odds_observed, use, om,
                    send_notify, remain, SAFE_MIN, probs=tri_probs(pr))
     except Exception as e:
         print('チャッピー通知を処理できない', type(e).__name__)
