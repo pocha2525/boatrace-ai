@@ -35,6 +35,8 @@ jobs:
       CHAPPY_RULE: 'v2'
       # ベンター方式（AI×オッズ混合・1/4ケリー）。記録だけ（通知なし）。止めるときは '0'
       BENTER_ENABLED: '1'
+      # 資金10万円の計算で選んだ買い目の賭け金を3倍にする（2026-12-04 ユーザー指示）
+      BENTER_MULT: '3'
     steps:
       - uses: actions/checkout@v4
         with:

@@ -33,7 +33,9 @@ def _f(name, default):
 def settings():
     return dict(min_ev=_f('BENTER_MIN_EV', '1.0'), kelly=_f('BENTER_KELLY', '0.25'),
                 bankroll=_f('BENTER_BANKROLL', '100000'), race_cap=_f('BENTER_RACE_CAP', '0.05'),
-                max_picks=int(_f('BENTER_MAX_PICKS', '5')))
+                max_picks=int(_f('BENTER_MAX_PICKS', '5')),
+                # 買い目は資金10万円の計算のまま、賭け金だけ何倍にするか（2026-12-04 ユーザー指示で3倍）
+                mult=max(1, int(_f('BENTER_MULT', '1'))))
 
 
 def market_probs(odds):
@@ -110,7 +112,7 @@ def choose(p_ai, odds, a, b, st=None):
     for x, r in zip(cands, raw):
         amt = int(r * scale // 100 * 100)
         if amt >= 100:
-            out.append(dict(x, amount=amt))
+            out.append(dict(x, amount=amt * int(st.get('mult', 1))))
     return out
 
 

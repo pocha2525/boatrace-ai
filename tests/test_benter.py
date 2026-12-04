@@ -60,3 +60,13 @@ def test_disabled_does_nothing(tmp_path, monkeypatch):
     dl = dt.datetime(2026, 12, 2, 15, 0)
     benter.run(str(tmp_path), '20261202', 1, 5, 'x', dl, dl, {'1-2-3': 0.6}, {'1-2-3': 4.0})
     assert not os.listdir(tmp_path)
+
+
+def test_mult_triples_amount_same_picks():
+    odds = {'1-2-3': 4.0, '1-3-2': 50.0, '2-1-3': 3.0}
+    p_ai = {'1-2-3': 0.6, '1-3-2': 0.01, '2-1-3': 0.39}
+    st = dict(min_ev=1.0, kelly=0.25, bankroll=100000, race_cap=0.05, max_picks=5)
+    one = benter.choose(p_ai, odds, 1.0, 0.0, dict(st, mult=1))
+    three = benter.choose(p_ai, odds, 1.0, 0.0, dict(st, mult=3))
+    assert [x['pick'] for x in one] == [x['pick'] for x in three]
+    assert [x['amount'] * 3 for x in one] == [x['amount'] for x in three]
