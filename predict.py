@@ -621,6 +621,12 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
                    send_notify, remain, SAFE_MIN)
     except Exception as e:
         print('ベンター方式を記録できない', type(e).__name__)
+    # ベンター・オッズ下落補正版（記録だけ）。2026-12-04 ユーザー指示「おりこむ」
+    try:
+        import benter3
+        benter3.run(LOGS, hd, jcd, rno, name, dl, odds_observed, tri_probs(pr), om)
+    except Exception as e:
+        print('ベンター補正版を記録できない', type(e).__name__)
     # ベンター2連単版（記録だけ）。2連単オッズを1回だけ取る
     if os.environ.get('BENTER2_ENABLED', '') == '1':
         try:
@@ -925,6 +931,11 @@ def main():
         benter2.update_daily(LOGS)
     except Exception as e:
         print('ベンター2連単の成績を集計できない', type(e).__name__)
+    try:
+        import benter3
+        benter3.update_daily(LOGS)
+    except Exception as e:
+        print('ベンター補正版の成績を集計できない', type(e).__name__)
     if errors:
         raise RuntimeError(f'レース処理の取得失敗{errors}件（次回再確認）')
     return dict(venues=len(venues), targets=len(targets), results=result_metrics)
