@@ -21,8 +21,7 @@ def test_clock_plan_and_report_date_are_jst():
 
 def test_shared_heartbeat_skips_duplicate_daily_and_recent_predict(monkeypatch, tmp_path):
     stub_analysis(monkeypatch)
-    # 夜11時台に動かすと「1時間後」が翌日になって落ちるので、昼に固定する
-    now = dt.datetime.now(autonomous.JST).replace(hour=12, minute=0, second=0, microsecond=0)
+    now = dt.datetime.now(autonomous.JST)
     called=[]
     def work(phase, hd): called.append((phase,hd)); return dict(ok=True)
     autonomous.operate(tmp_path,'predict',now,work)
@@ -31,7 +30,9 @@ def test_shared_heartbeat_skips_duplicate_daily_and_recent_predict(monkeypatch, 
     autonomous.operate(tmp_path,'predict',now+dt.timedelta(minutes=5),work)
     assert len(called) == 2
     autonomous.operate(tmp_path,'morning',now,work)
-    autonomous.operate(tmp_path,'morning',now+dt.timedelta(hours=1),work)
+    # 同じ日のうちの2回目（夜11時台でも日付をまたがないようにする）
+    later = min(now+dt.timedelta(hours=1), now.replace(hour=23, minute=59, second=59))
+    autonomous.operate(tmp_path,'morning',later,work)
     assert len([x for x in called if x[0]=='morning']) == 1
 
 
