@@ -2,6 +2,9 @@ name: research
 # 研究用（Claude が回収率を上げる方法を調べるため）。本番の予想・記録（main の logs/）には触れない。
 # 結果は research 枝に保存する。本番と別の列なので、予想や成績レポートを待たせない。
 on:
+  # 毎晩 0:40（日本時間）に確定オッズを集める（レースのない時間。中継は1晩2,000ページまで）
+  schedule:
+    - cron: '40 15 * * *'
   workflow_dispatch:
     inputs:
       cmd:
@@ -19,6 +22,7 @@ jobs:
     timeout-minutes: 350
     env:
       PYTHONUNBUFFERED: '1'
+      TZ: Asia/Tokyo
       MAX_SEC: '19000'
       RELAY_URL: ${{ secrets.RELAY_URL }}
       ODDS_BUDGET: '2000'
@@ -41,7 +45,7 @@ jobs:
           restore-keys: kdata-
       - run: pip install -r requirements.txt
       - run: git clone --depth 1 https://github.com/hassak0408/boat-oriten oriten || true
-      - run: ${{ inputs.cmd }}
+      - run: ${{ inputs.cmd || 'python research/odds_backfill.py auto 4' }}
       - name: research 枝に保存
         if: always()
         run: |

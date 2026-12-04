@@ -108,7 +108,27 @@ def day(hd, workers):
     return n
 
 
+def auto(workers):
+    """毎晩用：前日分を取り、残りの上限で、集めた中で一番古い日のさらに前へさかのぼる"""
+    t0 = time.time()
+    y = dt.date.today() - dt.timedelta(days=1)
+    have = sorted(f[5:13] for f in os.listdir(OUT)) if os.path.isdir(OUT) else []
+    todo = [y]
+    d = dt.datetime.strptime(have[0], '%Y%m%d').date() if have else y
+    while len(todo) < 60:
+        d -= dt.timedelta(days=1)
+        todo.append(d)
+    for d in todo:
+        if USED[0] >= BUDGET or time.time() - t0 > float(os.environ.get('MAX_SEC', '9e9')):
+            break
+        day(f'{d:%Y%m%d}', workers)
+    print('使った中継ページ', USED[0])
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == 'auto':
+        auto(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+        sys.exit(0)
     a = dt.datetime.strptime(sys.argv[1], '%Y%m%d').date()
     b = dt.datetime.strptime(sys.argv[2], '%Y%m%d').date()
     w = int(sys.argv[3]) if len(sys.argv) > 3 else 2
