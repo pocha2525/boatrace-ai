@@ -30,7 +30,7 @@ def fetch(url):
         if USED[0] >= BUDGET:
             return None
         USED[0] += 1
-        r = get(url, tries=2, direct_fallback=False)
+        r = get(url, tries=4, direct_fallback=False)
         if r is None:
             return ''
         r.encoding = 'utf-8'
@@ -91,7 +91,7 @@ def day(hd, workers):
         for line in open(path, encoding='utf-8'):
             x = json.loads(line)
             have.add((x['jcd'], x['rno']))
-    idx = fetch(f'{BR}index?hd={hd}')
+    idx = fetch(f'{BR}index?hd={hd}') or fetch(f'{BR}index?hd={hd}')
     if idx is None:
         print(hd, '開催一覧が取れない')
         return 0
