@@ -84,3 +84,14 @@ def test_all_result_source_failures_do_not_claim_healthy_success(monkeypatch,tmp
     state=json.loads((tmp_path/'logs/auto_runtime.json').read_text())
     assert state['tasks'][f'predict-{now:%Y%m%d}']['status']=='error'
     assert autonomous.due('predict',now,state)
+
+
+def test_single_result_timeout_is_not_a_failure(monkeypatch, tmp_path):
+    stub_analysis(monkeypatch)
+    now = dt.datetime.now(autonomous.JST)
+    bad = lambda phase, hd: dict(results=dict(attempted=1, saved=0, errors=1))
+    out = [autonomous.operate(tmp_path, 'predict', now + dt.timedelta(minutes=5 * i), bad)['errors'] for i in range(3)]
+    assert out[0] == [] and out[1] == [] and out[2]
+    good = lambda phase, hd: dict(results=dict(attempted=1, saved=1, errors=0))
+    assert autonomous.operate(tmp_path, 'predict', now + dt.timedelta(minutes=20), good)['errors'] == []
+    assert autonomous.operate(tmp_path, 'predict', now + dt.timedelta(minutes=25), bad)['errors'] == []

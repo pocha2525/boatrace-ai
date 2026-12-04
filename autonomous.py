@@ -100,7 +100,15 @@ def operate(repo, mode, now=None, executor=None):
             result_metrics = metrics.get('results', {}) if isinstance(metrics, dict) else {}
             attempted = result_metrics.get('attempted', 0)
             if attempted and result_metrics.get('saved', 0) == 0 and result_metrics.get('errors', 0) >= attempted:
-                raise RuntimeError('All attempted official result sources unavailable')
+                # 結果ページが1〜2レース分取れないだけ（中継の一時タイムアウト等）なら、予想は済んでいるので失敗にしない。
+                # 結果は次の実行で取り直す。3回続けて全部取れないときだけ失敗にする（2026-12-04）。
+                streak = int(state.get('result_fail_streak', 0)) + 1
+                state['result_fail_streak'] = streak
+                if streak >= 3 or attempted >= 3:   # 3レース以上まとめて取れないのは本当の障害とみなす
+                    raise RuntimeError('All attempted official result sources unavailable')
+                print('結果の取得が一時的に失敗（次回取り直し）', streak, '回目', flush=True)
+            elif attempted:
+                state['result_fail_streak'] = 0
             finished = dt.datetime.now(JST)
             state['tasks'][key] = dict(status='ok', started_at=started.isoformat(),
                 finished_at=finished.isoformat(), consecutive_failures=0,
