@@ -12,18 +12,29 @@ import datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-os.environ.pop('RELAY_URL', None)
 import requests
 from bs4 import BeautifulSoup
 
 import predict  # odds の並び・結果の読み方は本番と同じものを使う
-from common import BR, UA
+from common import BR, UA, get
+
+BUDGET = int(os.environ.get('ODDS_BUDGET', '2000'))   # 中継のページ数の上限（本番の分を残す）
+USED = [0]
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'odds')
 SESSION = requests.Session()
 
 
 def fetch(url):
+    if os.environ.get('RELAY_URL'):
+        if USED[0] >= BUDGET:
+            return None
+        USED[0] += 1
+        r = get(url, tries=2, direct_fallback=False)
+        if r is None:
+            return ''
+        r.encoding = 'utf-8'
+        return r.text
     for i in range(3):
         try:
             r = SESSION.get(url, headers=UA, timeout=20)
@@ -106,6 +117,9 @@ if __name__ == '__main__':
     while d >= a:   # 新しい日から
         day(f'{d:%Y%m%d}', w)
         d -= dt.timedelta(days=1)
+        if USED[0] >= BUDGET:
+            print('中継の上限に達したので終了', USED[0])
+            break
         if time.time() - t0 > float(os.environ.get('MAX_SEC', '9e9')):
             print('時間切れで終了')
             break

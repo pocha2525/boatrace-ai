@@ -20,6 +20,8 @@ jobs:
     env:
       PYTHONUNBUFFERED: '1'
       MAX_SEC: '19000'
+      RELAY_URL: ${{ secrets.RELAY_URL }}
+      ODDS_BUDGET: '2000'
     steps:
       - uses: actions/checkout@v4
         with:
