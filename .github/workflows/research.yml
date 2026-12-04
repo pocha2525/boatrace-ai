@@ -38,6 +38,7 @@ jobs:
           key: kdata-research-${{ github.run_id }}
           restore-keys: kdata-
       - run: pip install -r requirements.txt
+      - run: git clone --depth 1 https://github.com/hassak0408/boat-oriten oriten || true
       - run: ${{ inputs.cmd }}
       - name: research 枝に保存
         if: always()
