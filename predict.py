@@ -197,6 +197,21 @@ def odds_map(jcd, rno, hd):
     return m
 
 
+def odds2_map(jcd, rno, hd):
+    """2連単オッズ（30通り）。表は 1着＝列、2着＝行（若い順）。読めなければ空"""
+    html = page('odds2tf', jcd, rno, hd)
+    save_sample(hd, 'odds2tf', html)
+    v = [td.get_text(strip=True) for td in BeautifulSoup(html, 'html.parser').select('td.oddsPoint')]
+    m = {}
+    if len(v) < 30:
+        return m
+    for i in range(1, 7):
+        ot = [x for x in range(1, 7) if x != i]
+        for r, s in enumerate(ot):
+            m[f'{i}-{s}'] = pd.to_numeric(v[r * 6 + i - 1], errors='coerce')
+    return m
+
+
 # ---------- 予想 ----------
 
 def predict(bst, lk, jcd, rno, hd, strict=True, deadline=None):
@@ -606,6 +621,13 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
                    send_notify, remain, SAFE_MIN)
     except Exception as e:
         print('ベンター方式を記録できない', type(e).__name__)
+    # ベンター2連単版（記録だけ）。2連単オッズを1回だけ取る
+    if os.environ.get('BENTER2_ENABLED', '') == '1':
+        try:
+            import benter2
+            benter2.run(LOGS, hd, jcd, rno, name, dl, now_jst(), tri_probs(pr), odds2_map(jcd, rno, hd))
+        except Exception as e:
+            print('ベンター2連単を記録できない', type(e).__name__)
     bets = consensus.select_live(res, recorded_reasoning)
     # 2026-11-29 ユーザー指示：買い通知は1日1回の上限をやめ、条件を満たしたレースは毎回通知する
 
@@ -705,7 +727,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
 
 # ---------- レース結果（その日のうちに記録する） ----------
 RESULT_COLS = ['hd', 'jcd', 'venue', 'rno', 'deadline', 'tri', 'tri_pay',
-               'got_at', 'tri_payouts', 'refund_boats', 'race_status']
+               'got_at', 'tri_payouts', 'refund_boats', 'race_status', 'ex_payouts']
 RESULT_WAIT_MIN = 12    # 締切からこの分数たったら結果を見に行く
 RESULT_MAX = 8          # 1回の実行で見に行く最大レース数（時間をかけすぎない）
 TRI_PAT = re.compile(r'3連単\s*([1-6])\s*-\s*([1-6])\s*-\s*([1-6])\s*'
@@ -731,9 +753,16 @@ def parse_result_details(html):
     """Read every official trifecta payout row, including rowspan dead heats."""
     import json
     soup = BeautifulSoup(html or '', 'html.parser')
-    payouts, refunds = {}, []
+    payouts, refunds, ex = {}, [], {}
     for body in soup.select('table tbody'):
         cells = body.select('td')
+        if cells and cells[0].get_text(strip=True) == '2連単':
+            for row in body.select('tr'):
+                boats = [x.get_text(strip=True) for x in row.select('span.numberSet1_number')]
+                pay = re.search(r'[¥￥]\s*([\d,]+)', row.get_text(' ', strip=True))
+                if len(boats) == 2 and pay:
+                    ex['-'.join(boats)] = int(pay[1].replace(',', ''))
+            continue
         if not cells or cells[0].get_text(strip=True) != '3連単':
             continue
         for row in body.select('tr'):
@@ -749,6 +778,7 @@ def parse_result_details(html):
     tri = next(iter(payouts), '返還')
     return dict(tri=tri, tri_pay=payouts.get(tri, ''),
                 tri_payouts=json.dumps(payouts), refund_boats=''.join(refunds),
+                ex_payouts=json.dumps(ex),
                 race_status='settled' if payouts else 'pending')
 
 
@@ -890,6 +920,11 @@ def main():
         benter.update_daily(LOGS)
     except Exception as e:
         print('ベンター成績を集計できない', type(e).__name__)
+    try:
+        import benter2
+        benter2.update_daily(LOGS)
+    except Exception as e:
+        print('ベンター2連単の成績を集計できない', type(e).__name__)
     if errors:
         raise RuntimeError(f'レース処理の取得失敗{errors}件（次回再確認）')
     return dict(venues=len(venues), targets=len(targets), results=result_metrics)

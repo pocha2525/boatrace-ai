@@ -39,6 +39,8 @@ jobs:
       BENTER_MULT: '3'
       # 2026-12-05〜 ユーザー指示：予想の通知はベンターだけ。チャッピーは記録だけ
       BENTER_NOTIFY: '1'
+      # ベンター2連単版（記録だけ・通知なし）。2026-12-04 ユーザー指示
+      BENTER2_ENABLED: '1'
       CHAPPY_NOTIFY: '0'
     steps:
       - uses: actions/checkout@v4
