@@ -1,0 +1,52 @@
+name: research
+# 研究用（Claude が回収率を上げる方法を調べるため）。本番の予想・記録（main の logs/）には触れない。
+# 結果は research 枝に保存する。本番と別の列なので、予想や成績レポートを待たせない。
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: '実行するコマンド'
+        required: true
+        default: 'python research/odds_backfill.py 20261201 20261201 2'
+permissions:
+  contents: write
+concurrency:
+  group: research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: '1'
+      MAX_SEC: '19000'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 研究の記録を取り込む
+        run: |
+          git fetch --depth 1 origin research && git checkout origin/research -- research 2>/dev/null || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: kdata-research-${{ github.run_id }}
+          restore-keys: kdata-
+      - run: pip install -r requirements.txt
+      - run: ${{ inputs.cmd }}
+      - name: research 枝に保存
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/r && cp -r research /tmp/r/
+          git fetch --depth 1 origin research && git checkout -B research origin/research || git checkout --orphan research
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/r/research .
+          git add -A research
+          git commit -qm "research" || exit 0
+          git push origin research
