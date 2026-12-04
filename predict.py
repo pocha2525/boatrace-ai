@@ -648,6 +648,7 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
     try:
         import benter3
         benter3.run(LOGS, hd, jcd, rno, name, dl, odds_observed, tri_probs(pr), om)
+        benter3.run_levels(LOGS, hd, jcd, rno, name, dl, odds_observed, tri_probs(pr), om)
     except Exception as e:
         print('ベンター補正版を記録できない', type(e).__name__)
     # ベンター2連単版（記録だけ）。2連単オッズを1回だけ取る

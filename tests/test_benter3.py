@@ -56,3 +56,31 @@ def test_estimate_and_run_and_daily(tmp_path, monkeypatch):
     benter3.update_daily(logs)
     d = list(csv.DictReader(open(os.path.join(logs, 'benter3_daily.csv'), encoding='utf-8')))
     assert d[0]['日付'] == '2026/12/05' and d[0]['的中レース'] == '1' and float(d[0]['均等回収率%']) > 0
+
+
+def test_ev_levels(tmp_path, monkeypatch):
+    monkeypatch.setenv('BENTER_ENABLED', '1')
+    monkeypatch.setenv('BENTER3_ENABLED', '1')
+    logs = str(tmp_path)
+    probs = _tri()
+    odds = {c: 100.0 for c in probs}
+    for i, c in enumerate(sorted(probs)):
+        odds[c] = 30.0 + i * 3       # いろいろな期待値の目ができるように
+    odds['1-2-3'] = 2.6
+    dl = dt.datetime(2026, 12, 5, 15, 0)
+    benter3.run_levels(logs, '20261205', 1, 5, '桐生', dl, dl, probs, odds)
+    r12 = list(csv.DictReader(open(os.path.join(logs, 'benter_ev12_20261205.csv'), encoding='utf-8')))
+    r15 = list(csv.DictReader(open(os.path.join(logs, 'benter_ev15_20261205.csv'), encoding='utf-8')))
+    p12 = {r['pick'] for r in r12 if r['pick']}
+    p15 = {r['pick'] for r in r15 if r['pick']}
+    assert all(float(r['ev']) >= 1.2 for r in r12 if r['pick'])
+    assert all(float(r['ev']) >= 1.5 for r in r15 if r['pick'])
+    assert p12 and all(float(r['amount']) >= 0 for r in r12 if r['pick'])
+    with open(os.path.join(logs, 'results_20261205.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['jcd', 'rno', 'tri', 'tri_pay'])
+        w.writeheader()
+        w.writerow(dict(jcd=1, rno=5, tri=sorted(p12)[0], tri_pay=5000))
+    benter3.update_daily(logs)
+    d = list(csv.DictReader(open(os.path.join(logs, 'benter_ev12_daily.csv'), encoding='utf-8')))
+    assert float(d[0]['均等払戻']) == 5000
+    assert os.path.exists(os.path.join(logs, 'benter_ev15_daily.csv'))

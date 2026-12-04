@@ -104,19 +104,30 @@ def choose(p_ai, odds, a, b, fac, st=None):
     return out
 
 
-def _path(logs, hd):
-    return os.path.join(logs, f'benter3_{hd}.csv')
+def _path(logs, hd, prefix='benter3'):
+    return os.path.join(logs, f'{prefix}_{hd}.csv')
+
+# 締切10分前の判定のまま、期待値の基準だけ上げた版（記録だけ・補正なし）。2026-12-05 ユーザー指示「記録を取る」
+# 記録 logs/benter_ev12_YYYYMMDD.csv / benter_ev15_...、成績 logs/benter_ev12_daily.csv / benter_ev15_daily.csv
+EV_LEVELS = {'benter_ev12': 1.2, 'benter_ev15': 1.5}
 
 
 def enabled():
     return benter.enabled() and os.environ.get('BENTER3_ENABLED', '') == '1'
 
 
-def run(logs, hd, jcd, rno, name, dl, decided, probs, om):
+def run_levels(logs, hd, jcd, rno, name, dl, decided, probs, om):
+    if not enabled():
+        return
+    for prefix, ev in EV_LEVELS.items():
+        run(logs, hd, jcd, rno, name, dl, decided, probs, om, prefix=prefix, min_ev=ev)
+
+
+def run(logs, hd, jcd, rno, name, dl, decided, probs, om, prefix='benter3', min_ev=None):
     if not enabled():
         return
     try:
-        path = _path(logs, hd)
+        path = _path(logs, hd, prefix)
         if os.path.exists(path):
             with open(path, encoding='utf-8', newline='') as f:
                 if any(int(r['jcd']) == int(jcd) and int(r['rno']) == int(rno) for r in csv.DictReader(f)):
@@ -124,7 +135,10 @@ def run(logs, hd, jcd, rno, name, dl, decided, probs, om):
         if not probs or not om:
             return
         a, b = benter.params(logs, hd)
-        picks = choose(probs, om, a, b, factors(logs, hd))
+        if min_ev is None:
+            picks = choose(probs, om, a, b, factors(logs, hd))
+        else:
+            picks = choose(probs, om, a, b, {}, dict(benter.settings(), min_ev=min_ev))
         base = dict(hd=hd, jcd=jcd, venue=name, rno=rno, deadline=f'{dl:%H:%M}',
                     decided_at=f'{decided:%H:%M:%S}', a=a, b=b)
         rows = [dict(base, **{k: (round(v, 5) if isinstance(v, float) else v) for k, v in x.items()})
@@ -140,11 +154,14 @@ def run(logs, hd, jcd, rno, name, dl, decided, probs, om):
         print('ベンター補正版の記録でエラー', type(e).__name__, e)
 
 
-def update_daily(logs):
+def update_daily(logs, prefix='benter3'):
+    if prefix == 'benter3':
+        for pf in EV_LEVELS:
+            update_daily(logs, pf)
     try:
         rows = []
-        for p in sorted(glob.glob(os.path.join(logs, 'benter3_2*.csv'))):
-            hd = os.path.basename(p)[8:16]
+        for p in sorted(glob.glob(os.path.join(logs, f'{prefix}_2*.csv'))):
+            hd = os.path.basename(p)[len(prefix) + 1:len(prefix) + 9]
             res = benter._results(logs, hd)
             d = dict(日付=f'{hd[:4]}/{hd[4:6]}/{hd[6:]}', 判定レース=0, 買ったレース=0, 点数=0, 結果待ち=0,
                      投資=0, 払戻=0, 的中レース=0, 均等点数=0, 均等投資=0, 均等払戻=0)
@@ -188,7 +205,7 @@ def update_daily(logs):
             d['均等累計回収率%'] = round(er / ei * 100, 1) if ei else ''
         cols = ['日付', '判定レース', '買ったレース', '点数', '結果待ち', '投資', '払戻', '回収率%', '的中レース',
                 '累計収支', '累計回収率%', '均等点数', '均等投資', '均等払戻', '均等回収率%', '均等累計回収率%']
-        with open(os.path.join(logs, 'benter3_daily.csv'), 'w', encoding='utf-8', newline='') as f:
+        with open(os.path.join(logs, f'{prefix}_daily.csv'), 'w', encoding='utf-8', newline='') as f:
             w = csv.DictWriter(f, fieldnames=cols)
             w.writeheader()
             for d in rows:
