@@ -44,12 +44,22 @@ def main():
     links = sorted(set(re.findall(r'href="(/race/[a-z_]+/\?race_id=\d{12}[^"]*)"', lst + pay)))
     kinds = sorted({re.match(r'/race/([a-z_]+)/', l).group(1) for l in links})
     rid = ids[0] if ids else None
+    # 画面の後から読み込む部分（API）
+    first = re.search(r"_fstRaceid = '(\d{12})'", pay)
+    api_list = get(f'{BASE}/race/api_race_list.html?pid=api_race_list&input=UTF-8&output=html&kaisai_date={day}&jyocd=&link_mode=',
+                   f'api_race_list_{day}')
+    if first:
+        fr = first.group(1)
+        get(f'{BASE}/race/payback_list/api_payback_result_v2.html?output=html&race_id={fr}&kaisai_date={day}&girls_flag=',
+            f'api_payback_{fr}')
+        rid = rid or fr
+    ids2 = sorted(set(re.findall(r'race_id=(\d{12})', api_list)))
+    kinds2 = sorted(set(re.findall(r'/race/([a-z_]+)/\?race_id=\d{12}', api_list)))
+    ids = ids or ids2
+    kinds = kinds or kinds2
     if rid:
-        for k in kinds[:6]:
+        for k in (kinds2 or ['entry', 'odds', 'result'])[:6]:
             get(f'{BASE}/race/{k}/?race_id={rid}', f'{k}_{rid}')
-    # どこまでさかのぼれるか（結果一覧だけ・各1回）
-    for old in ('20250105', '20230105', '20200105', '20150105'):
-        get(f'{BASE}/race/payback_list/?kaisai_date={old}', f'payback_list_{old}')
     with open(os.path.join(OUT, 'summary.json'), 'w', encoding='utf-8') as f:
         json.dump(dict(day=day, race_ids=ids[:50], n_ids=len(ids), link_kinds=kinds, sample=rid, pages=log),
                   f, ensure_ascii=False, indent=1)
