@@ -28,7 +28,9 @@ jobs:
           ref: main
       - name: 研究の記録を取り込む
         run: |
-          git fetch --depth 1 origin research && git checkout origin/research -- research 2>/dev/null || true
+          # データ（odds/ pred/）だけ取り込む。プログラムは main のものを使う
+          git fetch --depth 1 origin research || exit 0
+          for d in research/odds research/pred; do git checkout origin/research -- $d 2>/dev/null || true; done
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -45,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/r && cp -r research /tmp/r/
+          mkdir -p /tmp/r/research && for d in odds pred; do [ -d research/$d ] && cp -r research/$d /tmp/r/research/; done
           git fetch --depth 1 origin research && git checkout -B research origin/research || git checkout --orphan research
           git rm -rq --cached . 2>/dev/null || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
