@@ -1,0 +1,137 @@
+{
+ "day": "20261203",
+ "race_ids": [
+  "202612038601",
+  "202612038602",
+  "202612038603",
+  "202612038604",
+  "202612038605",
+  "202612038606",
+  "202612038607",
+  "202612038608",
+  "202612038609",
+  "202612038610",
+  "202612038611",
+  "202612038612"
+ ],
+ "n_ids": 12,
+ "link_kinds": [
+  "bbs",
+  "data",
+  "entry",
+  "match_list",
+  "odds",
+  "player_comment",
+  "result",
+  "yoso"
+ ],
+ "sample": "202612038601",
+ "pages": [
+  {
+   "name": "race_list_20261203",
+   "url": "https://keirin.netkeiba.com/race/race_list/?kaisai_date=20261203",
+   "status": 200,
+   "bytes": 49375,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": []
+  },
+  {
+   "name": "payback_list_20261203",
+   "url": "https://keirin.netkeiba.com/race/payback_list/?kaisai_date=20261203",
+   "status": 200,
+   "bytes": 87799,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": []
+  },
+  {
+   "name": "api_race_list_20261203",
+   "url": "https://keirin.netkeiba.com/race/api_race_list.html?pid=api_race_list&input=UTF-8&output=html&kaisai_date=20261203&jyocd=&link_mode=",
+   "status": 200,
+   "bytes": 81305,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": []
+  },
+  {
+   "name": "api_payback_202612038601",
+   "url": "https://keirin.netkeiba.com/race/payback_list/api_payback_result_v2.html?output=html&race_id=202612038601&kaisai_date=20261203&girls_flag=",
+   "status": 200,
+   "bytes": 51976,
+   "has_3rentan": false,
+   "yen_amounts": 108,
+   "scripts": []
+  },
+  {
+   "name": "bbs_202612038601",
+   "url": "https://keirin.netkeiba.com/race/bbs/?race_id=202612038601",
+   "status": 200,
+   "bytes": 114749,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": [
+    "//fonts.googleapis.com/css?family=Anton",
+    "https://cdnv2.netkeiba.com/keirin/api/campaign/common/js/campaign_common.js"
+   ]
+  },
+  {
+   "name": "data_202612038601",
+   "url": "https://keirin.netkeiba.com/race/data/?race_id=202612038601",
+   "status": 200,
+   "bytes": 140008,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": [
+    "https://cdnv2.netkeiba.com/keirin/api/campaign/common/js/campaign_common.js",
+    "https://cdnv2.netkeiba.com/keirin/api/social_cart/common/js/cart_api.js"
+   ]
+  },
+  {
+   "name": "entry_202612038601",
+   "url": "https://keirin.netkeiba.com/race/entry/?race_id=202612038601",
+   "status": 200,
+   "bytes": 221710,
+   "has_3rentan": true,
+   "yen_amounts": 0,
+   "scripts": [
+    "https://cdnv2.netkeiba.com/keirin/api/campaign/common/js/campaign_common.js"
+   ]
+  },
+  {
+   "name": "match_list_202612038601",
+   "url": "https://keirin.netkeiba.com/race/match_list/?race_id=202612038601",
+   "status": 200,
+   "bytes": 138458,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": [
+    "https://cdnv2.netkeiba.com/keirin/api/campaign/common/js/campaign_common.js"
+   ]
+  },
+  {
+   "name": "odds_202612038601",
+   "url": "https://keirin.netkeiba.com/race/odds/?race_id=202612038601",
+   "status": 200,
+   "bytes": 111888,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": [
+    "https://cdnv2.netkeiba.com/keirin/api/campaign/common/js/campaign_common.js",
+    "https://cdnv2.netkeiba.com/keirin/api/race/common/js/race_api_indexdb.min.js?210616",
+    "https://cdnv2.netkeiba.com/keirin/api/social_cart/common/js/cart_api.js"
+   ]
+  },
+  {
+   "name": "player_comment_202612038601",
+   "url": "https://keirin.netkeiba.com/race/player_comment/?race_id=202612038601",
+   "status": 200,
+   "bytes": 127256,
+   "has_3rentan": false,
+   "yen_amounts": 0,
+   "scripts": [
+    "https://cdnv2.netkeiba.com/keirin/api/campaign/common/js/campaign_common.js"
+   ]
+  }
+ ]
+}
