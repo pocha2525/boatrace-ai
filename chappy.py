@@ -254,14 +254,18 @@ def _send(logs, hd, rec, picks, odds, amounts, dl, send_notify, remain, safe_min
         _append(_path(logs, 'notify', hd), NOTIFY_COLS,
                 [dict(rec, status='締切により中止', reason=f'締切まで{safe_min}分未満')])
         return
-    out = send_notify(rec['title'], rec['body'], notification_id=rec['key'], deadline=dl)
+    if os.environ.get('CHAPPY_NOTIFY', '1') == '0':
+        # 2026-12-05〜 ユーザー指示：チャッピーは通知を止めて記録だけ（ベンターと比べるため成績は残す）
+        out = dict(status='記録だけ', error='通知停止（ベンターに切り替え）')
+    else:
+        out = send_notify(rec['title'], rec['body'], notification_id=rec['key'], deadline=dl)
     from common import now_jst
     rec = dict(rec, status=out.get('status', ''), http=out.get('http', ''),
                error=out.get('error', ''), send_end=f'{now_jst():%H:%M:%S}',
                reason='送信失敗（締切2分前まで送り直す）' if out.get('status') == '送信失敗'
                else rec.get('reason', ''))
     _append(_path(logs, 'notify', hd), NOTIFY_COLS, [rec])
-    if out.get('status') == '受付成功':
+    if out.get('status') in ('受付成功', '記録だけ'):
         _append(_path(logs, 'bets', hd), BET_COLS,
                 [dict(key=rec['key'], hd=hd, jcd=rec['jcd'], venue=rec['venue'], rno=rec['rno'],
                       pick=p, odds=o, amount=a, equal_amount=100)

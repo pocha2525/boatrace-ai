@@ -152,3 +152,17 @@ def test_six_points_from_pair_comparison(monkeypatch):
     assert built[0] == pc[:6] and sum(built[2]) <= 5000
     built4, _ = chappy.build(reasoned, om, 5000, n=4)
     assert built4[0] == pc[:4]
+
+
+def test_chappy_notify_off_records_only(tmp_path, monkeypatch):
+    monkeypatch.setenv('CHAPPY_NOTIFY', '0')
+    sent = []
+    args = (str(tmp_path), '20261201', 6, 6, '浜名湖', DL, NOW, NOW, REASONED, OM,
+            _send_ok(sent), lambda dl: 13, 2)
+    chappy.run(*args)
+    chappy.run(*args)
+    assert not sent
+    rows = chappy._rows(os.path.join(tmp_path, 'chappy_notify_20261201.csv'))
+    assert [r['status'] for r in rows] == ['記録だけ']
+    bets = chappy._rows(os.path.join(tmp_path, 'chappy_bets_20261201.csv'))
+    assert len(bets) == 4

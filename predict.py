@@ -602,7 +602,8 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
     # ベンター方式（AI確率とオッズを混ぜる・ケリー配分）。記録だけで通知はしない
     try:
         import benter
-        benter.run(LOGS, hd, jcd, rno, name, dl, odds_observed, tri_probs(pr), om)
+        benter.run(LOGS, hd, jcd, rno, name, dl, odds_observed, tri_probs(pr), om,
+                   send_notify, remain, SAFE_MIN)
     except Exception as e:
         print('ベンター方式を記録できない', type(e).__name__)
     bets = consensus.select_live(res, recorded_reasoning)
@@ -865,6 +866,12 @@ def main():
                             send_notify, remain, SAFE_MIN)
     except Exception as e:
         print('チャッピー通知の再送を処理できない', type(e).__name__)
+    try:
+        import benter
+        benter.retry_failed(LOGS, hd, {(j, r): d for m, j, r, d in upcoming},
+                            send_notify, remain, SAFE_MIN)
+    except Exception as e:
+        print('ベンター通知の再送を処理できない', type(e).__name__)
 
     # 判定が全部終わってから、終わったレースの結果を記録する
     try:

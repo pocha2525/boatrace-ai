@@ -195,8 +195,10 @@ def enabled():
     return os.environ.get('BENTER_ENABLED', '') == '1'
 
 
-def run(logs, hd, jcd, rno, name, dl, decided, probs, om):
-    """予想の判定と同じ回に呼ぶ（記録だけ）。同じレースは1回だけ。例外は外に出さない。"""
+def run(logs, hd, jcd, rno, name, dl, decided, probs, om,
+        send_notify=None, remain=None, safe_min=2):
+    """予想の判定と同じ回に呼ぶ。同じレースは1回だけ。例外は外に出さない。
+    BENTER_NOTIFY=1 なら買い目があるレースを通知する（2026-12-05〜 ユーザー指示）。"""
     if not enabled():
         return
     try:
@@ -221,8 +223,81 @@ def run(logs, hd, jcd, rno, name, dl, decided, probs, om):
                 w.writeheader()
             for r in rows:
                 w.writerow({c: r.get(c, '') for c in COLS})
+        if picks and notify_enabled() and send_notify and remain:
+            k = key(hd, jcd, rno)
+            rec = dict(key=k, hd=hd, jcd=jcd, venue=name, rno=rno, deadline=f'{dl:%H:%M}',
+                       title=f'【ベンター】{len(picks)}点 {name}{rno}R',
+                       body=body(name, rno, dl, decided, picks, a, b, k))
+            _send(logs, hd, rec, dl, send_notify, remain, safe_min)
     except Exception as e:
         print('ベンター方式の記録でエラー', type(e).__name__, e)
+
+
+NOTIFY_COLS = ['key', 'hd', 'jcd', 'venue', 'rno', 'deadline', 'status', 'http', 'error',
+               'send_end', 'title', 'body']
+
+
+def notify_enabled():
+    return os.environ.get('BENTER_NOTIFY', '') == '1'
+
+
+def key(hd, jcd, rno):
+    return f'benter-v1-{hd}-{int(jcd):02d}-{int(rno):02d}'
+
+
+def body(name, rno, dl, decided, picks, a, b, k):
+    lines = [f'締切 {dl:%H:%M}（判定 {decided:%H:%M}）',
+             f'方式：ベンター（AI確率{a:g}×オッズ確率{b:g}で混合・1/4ケリー・資金10万円×{settings()["mult"]}倍）']
+    for x in picks:
+        lines.append(f"{x['pick']}  {x['odds']:.1f}倍  {x['amount']}円  "
+                     f"想定払戻{int(x['amount'] * x['odds']):,}円（確率{x['p_blend'] * 100:.1f}%・期待値{x['ev']:.2f}）")
+    lines.append(f"合計 {sum(x['amount'] for x in picks):,}円")
+    lines.append('※オッズは判定時点の値。締切までに変わります。回収を約束するものではありません。')
+    lines.append(f'通知ID: {k}')
+    return '\n'.join(lines)
+
+
+def _npath(logs, hd):
+    return os.path.join(logs, f'benter_notify_{hd}.csv')
+
+
+def _send(logs, hd, rec, dl, send_notify, remain, safe_min):
+    from common import now_jst
+    if remain(dl) < safe_min:
+        out = dict(status='締切により中止')
+    else:
+        out = send_notify(rec['title'], rec['body'], notification_id=rec['key'], deadline=dl) or {}
+    path = _npath(logs, hd)
+    new = not os.path.exists(path)
+    with open(path, 'a', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=NOTIFY_COLS)
+        if new:
+            w.writeheader()
+        w.writerow({c: v for c, v in dict(rec, status=out.get('status', ''), http=out.get('http', ''),
+                                           error=out.get('error', ''),
+                                           send_end=f'{now_jst():%H:%M:%S}').items() if c in NOTIFY_COLS})
+
+
+def retry_failed(logs, hd, deadlines, send_notify, remain, safe_min):
+    """送信失敗のまま終わったレースを、締切前まで同じ文面で送り直す。deadlines: {(jcd, rno): dl}"""
+    if not notify_enabled():
+        return
+    try:
+        path = _npath(logs, hd)
+        if not os.path.exists(path):
+            return
+        latest = {}
+        with open(path, encoding='utf-8', newline='') as f:
+            for r in csv.DictReader(f):
+                latest[r['key']] = r
+        for r in latest.values():
+            if r.get('status') != '送信失敗':
+                continue
+            dl = deadlines.get((int(r['jcd']), int(r['rno'])))
+            if dl is not None and remain(dl) >= safe_min:
+                _send(logs, hd, {c: r.get(c, '') for c in NOTIFY_COLS}, dl, send_notify, remain, safe_min)
+    except Exception as e:
+        print('ベンター通知の再送でエラー', type(e).__name__, e)
 
 
 def update_daily(logs):

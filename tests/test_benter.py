@@ -70,3 +70,34 @@ def test_mult_triples_amount_same_picks():
     three = benter.choose(p_ai, odds, 1.0, 0.0, dict(st, mult=3))
     assert [x['pick'] for x in one] == [x['pick'] for x in three]
     assert [x['amount'] * 3 for x in one] == [x['amount'] for x in three]
+
+
+def test_notify_sends_once_and_retries(tmp_path, monkeypatch):
+    monkeypatch.setenv('BENTER_ENABLED', '1')
+    monkeypatch.setenv('BENTER_NOTIFY', '1')
+    monkeypatch.setenv('BENTER_MULT', '3')
+    logs = str(tmp_path)
+    dl = dt.datetime(2026, 12, 5, 15, 0)
+    sent = []
+    status = ['送信失敗']
+    def send(title, body, **k):
+        sent.append((title, body))
+        return dict(status=status[0])
+    probs = {'1-2-3': 0.6, '2-1-3': 0.4}
+    om = {'1-2-3': 4.0, '2-1-3': 3.0}
+    benter.run(logs, '20261205', 1, 5, '桐生', dl, dl, probs, om, send, lambda d: 10, 2)
+    assert len(sent) == 1 and sent[0][0].startswith('【ベンター】') and '桐生5R' in sent[0][0]
+    status[0] = '受付成功'
+    benter.retry_failed(logs, '20261205', {(1, 5): dl}, send, lambda d: 10, 2)
+    benter.retry_failed(logs, '20261205', {(1, 5): dl}, send, lambda d: 10, 2)
+    assert len(sent) == 2 and sent[0] == sent[1]
+
+
+def test_no_notify_without_flag(tmp_path, monkeypatch):
+    monkeypatch.setenv('BENTER_ENABLED', '1')
+    monkeypatch.delenv('BENTER_NOTIFY', raising=False)
+    sent = []
+    dl = dt.datetime(2026, 12, 5, 15, 0)
+    benter.run(str(tmp_path), '20261205', 1, 5, 'x', dl, dl, {'1-2-3': 0.6, '2-1-3': 0.4},
+               {'1-2-3': 4.0, '2-1-3': 3.0}, lambda *a, **k: sent.append(1) or {}, lambda d: 10, 2)
+    assert not sent
