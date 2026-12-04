@@ -42,6 +42,8 @@ jobs:
       # ベンター2連単版（記録だけ・通知なし）。2026-12-04 ユーザー指示
       BENTER2_ENABLED: '1'
       BENTER3_ENABLED: '1'
+      # ベンターは締切3分前に判定・通知（2026-12-04 ユーザー指示）。戻すときは '0'
+      BENTER_LATE: '1'
       CHAPPY_NOTIFY: '0'
     steps:
       - uses: actions/checkout@v4

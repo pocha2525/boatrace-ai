@@ -347,3 +347,117 @@ def update_daily(logs):
                 w.writerow({c: d.get(c, '') for c in cols})
     except Exception as e:
         print('ベンター方式の集計でエラー', type(e).__name__, e)
+
+
+# ---------- 締切3分前の判定（2026-12-04 ユーザー指示「締切3分前に確認したらええやん」） ----------
+# 最初に見た時（締切10分前ごろ）は AI の確率だけを保存し、同じ回の最後で締切 BENTER_LATE_TARGET 分前まで
+# 待ってからオッズを取り直して判定・通知する。待つのは処理開始から BENTER_LATE_WINDOW 分まで
+# （予想は5分ごとの起動。成績レポートなどと同じ順番待ちの列なので、1回を5分以内に収める）。
+# 次の回（約 BENTER_LATE_NEXT 分後に開始）では間に合わないレースは、待てる最後の時点で判定する。
+
+def late_enabled():
+    return enabled() and os.environ.get('BENTER_LATE', '') == '1'
+
+
+def late_settings():
+    return dict(target=_f('BENTER_LATE_TARGET', '3.0'), window=_f('BENTER_LATE_WINDOW', '3.0'),
+                next=_f('BENTER_LATE_NEXT', '6.0'))
+
+
+def _pending_path(logs, hd):
+    return os.path.join(logs, f'benter_pending_{hd}.jsonl')
+
+
+def save_pending(logs, hd, jcd, rno, name, dl, probs):
+    """最初に見た時の AI 確率を保存する（同じレースは最初の1回だけ）"""
+    if not probs:
+        return
+    path = _pending_path(logs, hd)
+    if any(int(x['jcd']) == int(jcd) and int(x['rno']) == int(rno) for x in _read_jsonl(path)):
+        return
+    with open(path, 'a', encoding='utf-8') as f:
+        f.write(json.dumps(dict(hd=hd, jcd=int(jcd), rno=int(rno), venue=name, deadline=dl.isoformat(),
+                                probabilities=probs), ensure_ascii=False) + '\n')
+
+
+def _read_jsonl(path):
+    out = []
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    pass
+    return out
+
+
+def _decided(logs, hd):
+    path = os.path.join(logs, f'benter_{hd}.csv')
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding='utf-8', newline='') as f:
+        return {(int(r['jcd']), int(r['rno'])) for r in csv.DictReader(f)}
+
+
+def late_plan(pending, started, now, ls, safe_min):
+    """[(判定する時刻, 記録)]。今回の回で判定するものだけ、時刻順。"""
+    import datetime as dt
+    end = started + dt.timedelta(minutes=ls['window'])
+    nxt = started + dt.timedelta(minutes=ls['next'])
+    plan = []
+    for x in pending:
+        dl = dt.datetime.fromisoformat(x['deadline'])
+        target = dl - dt.timedelta(minutes=ls['target'])
+        if (dl - now).total_seconds() / 60 < safe_min + 0.5:
+            continue                      # もう間に合わない
+        if target <= now:
+            at = now                      # 時刻を過ぎている（前の回の失敗など）→すぐ
+        elif target <= end:
+            at = target                   # この回のうちに3分前が来る→そこまで待つ
+        elif (dl - nxt).total_seconds() / 60 < ls['target']:
+            at = end                      # 次の回では遅すぎる→待てる最後の時点で
+        else:
+            continue                      # 次の回以降に任せる
+        plan.append((at, x))
+    plan.sort(key=lambda p: p[0])
+    return plan
+
+
+def run_late(logs, hd, started, get_odds, send_notify, remain, safe_min, now_fn, sleep):
+    """同じ回の最後に呼ぶ。get_odds(jcd, rno) は3連単オッズの辞書を返す。例外は外に出さない。"""
+    if not late_enabled():
+        return 0
+    n = 0
+    try:
+        import datetime as dt
+        done = _decided(logs, hd)
+        pending = [x for x in _read_jsonl(_pending_path(logs, hd))
+                   if (int(x['jcd']), int(x['rno'])) not in done]
+        for at, x in late_plan(pending, started, now_fn(), late_settings(), safe_min):
+            wait = (at - now_fn()).total_seconds()
+            if wait > 0:
+                sleep(wait)
+            dl = dt.datetime.fromisoformat(x['deadline'])
+            if remain(dl) < safe_min + 0.3:
+                continue
+            try:
+                om = get_odds(int(x['jcd']), int(x['rno']))
+            except Exception as e:
+                print('ベンター3分前のオッズを取れない', x['jcd'], x['rno'], type(e).__name__)
+                continue
+            obs = now_fn()
+            om = {c: float(v) for c, v in (om or {}).items() if _num(v)}
+            if len(om) < 120:
+                print('ベンター3分前のオッズが足りない', x['jcd'], x['rno'], len(om))
+                continue
+            with open(os.path.join(logs, f'benter_late_{hd}.jsonl'), 'a', encoding='utf-8') as f:
+                f.write(json.dumps(dict(hd=hd, jcd=x['jcd'], rno=x['rno'], deadline=x['deadline'],
+                                        observed_at=obs.isoformat(), probabilities=x['probabilities'],
+                                        odds=om), ensure_ascii=False) + '\n')
+            run(logs, hd, int(x['jcd']), int(x['rno']), x['venue'], dl, obs, x['probabilities'], om,
+                send_notify, remain, safe_min)
+            n += 1
+    except Exception as e:
+        print('ベンター3分前の判定でエラー', type(e).__name__, e)
+    return n

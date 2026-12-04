@@ -617,8 +617,12 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
     # ベンター方式（AI確率とオッズを混ぜる・ケリー配分）。記録だけで通知はしない
     try:
         import benter
-        benter.run(LOGS, hd, jcd, rno, name, dl, odds_observed, tri_probs(pr), om,
-                   send_notify, remain, SAFE_MIN)
+        if benter.late_enabled():
+            # 締切3分前に判定し直す（この回の最後の benter.run_late）。ここでは AI の確率だけ保存
+            benter.save_pending(LOGS, hd, jcd, rno, name, dl, tri_probs(pr))
+        else:
+            benter.run(LOGS, hd, jcd, rno, name, dl, odds_observed, tri_probs(pr), om,
+                       send_notify, remain, SAFE_MIN)
     except Exception as e:
         print('ベンター方式を記録できない', type(e).__name__)
     # ベンター・オッズ下落補正版（記録だけ）。2026-12-04 ユーザー指示「おりこむ」
@@ -936,6 +940,15 @@ def main():
         benter3.update_daily(LOGS)
     except Exception as e:
         print('ベンター補正版の成績を集計できない', type(e).__name__)
+    # ベンター：締切3分前の判定（この回の開始から最大 BENTER_LATE_WINDOW 分まで待つ）
+    try:
+        import benter
+        import time
+        benter.run_late(LOGS, hd, now, lambda j, r: odds_map(j, r, hd), send_notify, remain,
+                        SAFE_MIN, now_jst, time.sleep)
+        benter.update_daily(LOGS)
+    except Exception as e:
+        print('ベンター3分前の判定を処理できない', type(e).__name__)
     if errors:
         raise RuntimeError(f'レース処理の取得失敗{errors}件（次回再確認）')
     return dict(venues=len(venues), targets=len(targets), results=result_metrics)
