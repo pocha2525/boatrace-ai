@@ -135,3 +135,5 @@ hd,jcd,venue,rno,deadline,pick,prob,odds,ev,run_at,policy
 20261205,12,住之江,7,17:58,,,,,17:43,consensus-anchor-cover-v1
 20261205,15,丸亀,7,18:03,,,,,17:48,consensus-anchor-cover-v1
 20261205,19,下関,2,18:08,,,,,17:53,consensus-anchor-cover-v1
+20261205,24,大村,7,18:15,1-2-4,0.12,9.3,1.12,18:03,consensus-anchor-cover-v1
+20261205,24,大村,7,18:15,1-2-3,0.0963,4.9,0.47,18:03,consensus-anchor-cover-v1
