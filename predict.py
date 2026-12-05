@@ -610,9 +610,11 @@ def run_race(bst, lk, jcd, rno, hd, dl, now, cand=False):
                 f.write(_json.dumps(dict(hd=hd, jcd=int(jcd), rno=int(rno), deadline=dl.isoformat(),
                                         observed_at=odds_observed.isoformat(),
                                         candidate_ids=s2['manifest']['candidate_ids'],
-                                        probabilities=s2['probabilities'], odds=om), ensure_ascii=False) + '\n')
+                                        probabilities=s2['probabilities'],
+                                        odds={k: (None if v != v else float(v)) for k, v in om.items()}),
+                                   ensure_ascii=False, default=str) + '\n')
     except Exception as e:
-        print('2つ目の候補を記録できない', type(e).__name__)
+        print('2つ目の候補を記録できない', type(e).__name__, str(e)[:200])
     res = combos(pr, om)  # 当たりやすい順
     # 「チャッピー」4点・資金配分つき通知（別系統。統合予想の判定・通知には影響しない）
     try:
