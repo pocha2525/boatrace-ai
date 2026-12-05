@@ -245,15 +245,25 @@ def key(hd, jcd, rno):
     return f'benter-v1-{hd}-{int(jcd):02d}-{int(rno):02d}'
 
 
+BOAT_MARK = {'1': '⚪', '2': '⚫', '3': '🔴', '4': '🔵', '5': '🟡', '6': '🟢'}   # 艇の色
+
+
+def colored(pick):
+    return '-'.join(f'{BOAT_MARK.get(n, "")}{n}' for n in pick.split('-'))
+
+
 def body(name, rno, dl, decided, picks, a, b, k):
-    lines = [f'締切 {dl:%H:%M}（判定 {decided:%H:%M}）',
-             f'方式：ベンター（AI確率{a:g}×オッズ確率{b:g}で混合・1/4ケリー・資金10万円×{settings()["mult"]}倍）']
-    for x in picks:
-        lines.append(f"{x['pick']}  {x['odds']:.1f}倍  {x['amount']}円  "
-                     f"想定払戻{int(x['amount'] * x['odds']):,}円（確率{x['p_blend'] * 100:.1f}%・期待値{x['ev']:.2f}）")
-    lines.append(f"合計 {sum(x['amount'] for x in picks):,}円")
-    lines.append('※オッズは判定時点の値。締切までに変わります。回収を約束するものではありません。')
-    lines.append(f'通知ID: {k}')
+    """スマホの通知は文字の色を変えられないので、艇の色の絵文字と区切りで見やすくする（2026-12-05 ユーザー要望）"""
+    total = sum(x['amount'] for x in picks)
+    lines = [f'⏰ 締切 {dl:%H:%M}（判定 {decided:%H:%M}）', '']
+    for i, x in enumerate(picks, 1):
+        lines.append(f"🎯 {colored(x['pick'])}")
+        lines.append(f"   💴 {x['amount']:,}円 × {x['odds']:.1f}倍 → {int(x['amount'] * x['odds']):,}円")
+    lines += ['', f'💰 合計 {total:,}円', '―――――',
+              f"確率・期待値：" + ' / '.join(f"{x['pick']} {x['p_blend'] * 100:.1f}%・{x['ev']:.2f}" for x in picks),
+              f'ベンター（AI{a:g}×オッズ{b:g}・1/4ケリー・10万円×{settings()["mult"]}倍）',
+              '※オッズは判定時点。締切までに変わります。',
+              f'通知ID: {k}']
     return '\n'.join(lines)
 
 
