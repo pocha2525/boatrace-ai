@@ -188,6 +188,12 @@ def collect(hd, now, ctx):
             attempt['status'] = 'settled' if is_settled else 'pending'
         else:
             attempt['status'] = 'pending'
+            if html:
+                # 2026-12-06 福岡12Rが何度取っても読めなかった。原因を見るため、読めなかったページを残す
+                try:
+                    ctx.save_sample(hd, f'raceresult_unparsed_{jcd:02d}_{rno:02d}', html)
+                except Exception:
+                    pass
             if not html:
                 attempt.setdefault('error', 'NoOfficialResponse')
             metrics['errors'] += int('error' in attempt)
