@@ -33,6 +33,8 @@ def _positive(value):
 def confirmed(row):
     """Only actual positive trifecta payouts finish collection of a race."""
     status = _text(row.get('race_status', ''))
+    if status == 'race_cancelled':
+        return True   # レース中止（払戻表なし・全額返還）は確定（取り直さない）
     if status not in ('', 'settled'):
         return False
     tri = _text(row.get('tri', ''))

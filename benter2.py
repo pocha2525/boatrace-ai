@@ -84,8 +84,9 @@ def update_daily(logs):
         for p in sorted(glob.glob(os.path.join(logs, 'benter2_2*.csv'))):
             hd = os.path.basename(p)[8:16]
             res = _results(logs, hd)
+            stop = benter.cancelled(logs, hd)
             d = dict(日付=f'{hd[:4]}/{hd[4:6]}/{hd[6:]}', 判定レース=0, 買ったレース=0, 点数=0,
-                     結果待ち=0, 投資=0, 払戻=0, 的中レース=0)
+                     結果待ち=0, 投資=0, 払戻=0, 的中レース=0, 返還=0)
             by = {}
             with open(p, encoding='utf-8', newline='') as f:
                 for r in csv.DictReader(f):
@@ -94,6 +95,9 @@ def update_daily(logs):
                 d['判定レース'] += 1
                 bs = [x for x in bs if x.get('pick') and int(float(x.get('amount') or 0)) > 0]
                 if not bs:
+                    continue
+                if k in stop:
+                    d['返還'] += 1   # レース中止：全額返還
                     continue
                 d['買ったレース'] += 1
                 d['点数'] += len(bs)
@@ -117,7 +121,7 @@ def update_daily(logs):
             d['累計収支'] = round(cr - ci)
             d['累計回収率%'] = round(cr / ci * 100, 1) if ci else ''
         cols = ['日付', '判定レース', '買ったレース', '点数', '結果待ち', '投資', '払戻', '回収率%',
-                '的中レース', '累計収支', '累計回収率%']
+                '的中レース', '累計収支', '累計回収率%', '返還']
         with open(os.path.join(logs, 'benter2_daily.csv'), 'w', encoding='utf-8', newline='') as f:
             w = csv.DictWriter(f, fieldnames=cols)
             w.writeheader()

@@ -786,6 +786,11 @@ def parse_result_details(html):
     """Read every official trifecta payout row, including rowspan dead heats."""
     import json
     soup = BeautifulSoup(html or '', 'html.parser')
+    # レース中止（2026-12-06 福岡12Rで発生）：払戻の表が無く「レース中止」の見出しだけ出る。全額返還として確定させる
+    if any(h.get_text(strip=True) == 'レース中止' for h in soup.select('h3.title12_title')) and \
+            not soup.select('span.numberSet1_number'):
+        return dict(tri='', tri_pay='', tri_payouts='{}', refund_boats='123456',
+                    race_status='race_cancelled', ex_payouts='{}')
     payouts, refunds, ex = {}, [], {}
     for body in soup.select('table tbody'):
         cells = body.select('td')

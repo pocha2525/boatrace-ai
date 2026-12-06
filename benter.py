@@ -154,6 +154,21 @@ def _results(logs, hd):
     return out
 
 
+def cancelled(logs, hd):
+    """レース中止（全額返還）のレース {(jcd, rno)}"""
+    p = os.path.join(logs, f'results_{hd}.csv')
+    out = set()
+    if os.path.exists(p):
+        with open(p, encoding='utf-8', newline='') as f:
+            for r in csv.DictReader(f):
+                if r.get('race_status') == 'race_cancelled':
+                    try:
+                        out.add((int(float(r['jcd'])), int(float(r['rno']))))
+                    except ValueError:
+                        pass
+    return out
+
+
 def days(logs):
     return sorted(os.path.basename(p)[7:15] for p in glob.glob(os.path.join(logs, 'market_*.jsonl')))
 
@@ -316,8 +331,9 @@ def update_daily(logs):
         for p in sorted(glob.glob(os.path.join(logs, 'benter_2*.csv'))):
             hd = os.path.basename(p)[7:15]
             res = _results(logs, hd)
+            stop = cancelled(logs, hd)
             d = dict(日付=f'{hd[:4]}/{hd[4:6]}/{hd[6:]}', 判定レース=0, 買ったレース=0, 点数=0,
-                     結果待ち=0, 投資=0, 払戻=0, 的中レース=0)
+                     結果待ち=0, 投資=0, 払戻=0, 的中レース=0, 返還=0)
             by = {}
             with open(p, encoding='utf-8', newline='') as f:
                 for r in csv.DictReader(f):
@@ -326,6 +342,9 @@ def update_daily(logs):
                 d['判定レース'] += 1
                 bs = [b for b in bs if b.get('pick') and int(float(b.get('amount') or 0)) > 0]
                 if not bs:
+                    continue
+                if k in stop:
+                    d['返還'] += 1   # レース中止：全額返還なので投資にも入れない
                     continue
                 d['買ったレース'] += 1
                 d['点数'] += len(bs)
@@ -349,7 +368,7 @@ def update_daily(logs):
             d['累計収支'] = round(cr - ci)
             d['累計回収率%'] = round(cr / ci * 100, 1) if ci else ''
         cols = ['日付', '判定レース', '買ったレース', '点数', '結果待ち', '投資', '払戻', '回収率%',
-                '的中レース', '累計収支', '累計回収率%']
+                '的中レース', '累計収支', '累計回収率%', '返還']
         with open(os.path.join(logs, 'benter_daily.csv'), 'w', encoding='utf-8', newline='') as f:
             w = csv.DictWriter(f, fieldnames=cols)
             w.writeheader()

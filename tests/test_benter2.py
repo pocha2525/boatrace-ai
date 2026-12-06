@@ -41,3 +41,13 @@ def test_parse_result_reads_exacta():
     h = open('logs/samples/20261129_raceresult.html', encoding='utf-8').read()
     r = predict.parse_result_details(h)
     assert json.loads(r['ex_payouts']) == {'3-1': 480}
+
+
+def test_cancelled_race_is_refund_and_settled():
+    import predict
+    import result_collector
+    h = open('logs/samples/20261206_raceresult_unparsed_22_12.html', encoding='utf-8').read()
+    r = predict.parse_result_details(h)
+    assert r['race_status'] == 'race_cancelled' and result_collector.confirmed(r)
+    normal = predict.parse_result_details(open('logs/samples/20261205_raceresult.html', encoding='utf-8').read())
+    assert normal['race_status'] == 'settled'
