@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<head>
+<meta charset="UTF-8">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-34PZPYDEMK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-34PZPYDEMK');
+</script>
+
+<!-- Google Tag Manager 20250402 add -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K6JFDD23');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Google Tag Manager 202307 add -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T9QQ6XF');</script>
+<!-- End Google Tag Manager -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+
+	<!-- CSSリセット -->
+<link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+<link rel="stylesheet" href="//code.jquery.com/mobile/1.2.1/jquery.mobile-1.2.1.min.css" />
+<!--<link rel="stylesheet" href="/sp/css/jquery.mobile-1.4.5.css" />-->
+<script src="//code.jquery.com/jquery-1.7.1.min.js"></script>
+<script src="/sp/js/smart.js?V7"></script>
+<script src="//code.jquery.com/mobile/1.2.1/jquery.mobile-1.2.1.min.js"></script>
+<!--<script src="/sp/js/jquery.mobile-1.4.5.min.js?V7"></script>-->
+<link href="/css/module.css?V7" rel="stylesheet" type="text/css">
+<link href="/sp/css/smart.css?V7" rel="stylesheet" type="text/css">
+<link href="/sp/css/custom.css?V7" rel="stylesheet" type="text/css" />
+<link href="/sp/css/default_base.css?V7" rel="stylesheet" type="text/css">
+<!--<link href="/sp/css/golgo2020.css?V7" rel="stylesheet" type="text/css">-->
+<link href="/css/common_header26.css?V726" rel="stylesheet" type="text/css">
+<link href="/css/common_header26_1.css?V726" rel="stylesheet" type="text/css">
+<link href="/css/common_header_close.css?V7" rel="stylesheet" type="text/css">
+<!-- JQery-mobile対応 -->
+<link href="/sp/css/common_header_2_jquery_mobile.css?V7" rel="stylesheet" type="text/css">
+<link href="/css/top_swiper.css?V7" rel="stylesheet" type="text/css">
+<!--<link href="/sp/css/ultraman2021.css?V7" rel="stylesheet" type="text/css">-->
+
+<link href="/sp/css/yosou_btn.css?V71" rel="stylesheet" type="text/css">
+<link href="/sp/css/common.css?V7" rel="stylesheet" type="text/css">
+<!-- 2022PR大使用カラーチェンジ設定 -->
+	<link href="/css/color_change2024.css?V7" rel="stylesheet" type="text/css">
+	<link href="/css/color_change2025.css?V7" rel="stylesheet" type="text/css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.3.5/js/swiper.min.js"></script>
+<script src="/js/swiper_option.js?V7"></script>
+
+<script type="text/JavaScript">
+       // カレンダー表示
+        function    toEventcalendar(target_name) {
+            // 今日に遷移 今日の列色変更
+            var today = new Date(); 
+            var year = today.getFullYear();
+            var  month = ("0"+(today.getMonth() + 1)).slice(-2);
+            var  today_date=year + '' + month;
+            myform = document.frm2;
+            myform.action = "/schedule/";
+            myform.target = "_self";
+            myform.method = "post";
+            myform.h_target_ym.value = today_date;
+            myform.h_space_id.value = target_name;
+            myform.submit();            
+        }  
+</script>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-1716791-1']);
+  _gaq.push(['_setDomainName', '.omurakyotei.jp']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<script src="/js/jquery.li-scroller.1.0.js" type="text/javascript"></script>
+<link href="/yosou/sp/css/layout.css?V4" rel="stylesheet" type="text/css">
+<link href="/yosou/sp/css/layout_2026.css?V1" rel="stylesheet" type="text/css"><link rel="stylesheet" type="text/css" href="../odds/css/odds.css" />
+<link href="../css/course.css?v1" rel="stylesheet" type="text/css">
+<link href="../css/course_syussou.css?v3" rel="stylesheet" type="text/css">
+
+<script type="text/javascript">
+<!--
+	function Jump(sel) {
+		var n = sel.selectedIndex;
+		location.href = "./?day=" + 20261207 + "&race="+sel.options[n].value;
+		exit;
+	}
+//-->
+</script>
+<style>
+table#tbl_ai {
+	border-right: none;
+	border-bottom: none;
+	border-left: #6894E6 solid 1px;
+	border-top: #6894E6 solid 1px;
+	margin:10px auto;
+	box-sizing: border-box;
+	float:left;
+	width:62%;
+}
+table#tbl_ai th {
+	border-right: #fff solid 1px;
+	border-bottom: none;
+	border-left: none;
+	border-top: none;
+	background-color: #6894E6;
+	text-align:center;
+	font-size: 70%;
+}
+table#tbl_ai td {
+	border-right: #6894E6 solid 1px;
+	border-bottom: #6894E6 solid 1px;
+	border-top: none;
+	border-left: none;
+	text-align:center;
+}
+table#tbl_ai th.last {
+	border-right: none;
+}
+
+table#tbl_ai_result {
+	border-right: none;
+	border-bottom: none;
+	border-left: #6894E6 solid 1px;
+	border-top: #6894E6 solid 1px;
+	margin:10px auto;
+	box-sizing: border-box;
+	font-size: 90%;
+	line-height: 1.2;
+	float:right;
+	width:35%;
+}
+table#tbl_ai_result th {
+	border-right: none;
+	border-bottom: #fff solid 1px;
+	border-left: none;
+	border-top: none;
+	background-color: #6894E6;
+	text-align:center;
+	font-size: 80%;
+}
+table#tbl_ai_result td {
+	border-right: #6894E6 solid 1px;
+	border-bottom: #6894E6 solid 1px;
+	border-top: none;
+	border-left: none;
+	text-align:center;
+}
+table#tbl_ai_result th.last {
+	border-bottom: none;
+}
+
+#aiyosoubox{
+	box-sizing: border-box;
+	padding: 5px;
+	border: solid 1px #1A489E;
+	font-size:80%;
+	margin-bottom:0;
+}
+#aiyosoubox p{
+	line-height:1.4;
+}
+.pastbtn{
+	border: solid 1px #FF8040;
+	text-align: center;
+	margin-bottom:20px;
+}
+.pastbtn a{
+	display:block;
+	background-color:#FFF7F2;
+	padding:5px 0;
+}
+.pastbtn a:hover{
+	background-color:#FFF0E8;
+}
+#updatebox #update {
+    width: 150px;
+    float: left;
+}
+/* 9列目のスタイル */
+table.chokuzen tr td:nth-of-type(9){
+  width:23px;
+} 
+/* 10列目のスタイル */
+table.chokuzen tr td:nth-of-type(10){
+  width:23px;
+}
+</style>
+<title>[SP]ボートレース大村予想サイト &gt; 出走表</title>
+</head>
+<body>
+<div data-role="page" data-fullscreen="false" id="toppage" data-theme="custom">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PF5CP6P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Google Tag Manager (noscript) 20250402 add-->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K6JFDD23"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T9QQ6XF"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+		
+
+<!-- 202009 del <div id="l_menu">
+			<ul class="sidemenu">
+				<li><a href='/campaign/final/'><img src='/images/common/header/newpc/title_2020_25.jpg' alt='ボートレース大村 - ボートレース発祥の地ボートレース大村' /></a></li>
+			</ul>
+			<div class="cf">
+				<div class="leftsubmenu">
+					<div class="leftsubmenu_in">
+						
+				<div id="lmenu01"><a href="/yosou/"><img src="/images/common/lmenu/01.png" alt="" /></a></div>
+				<div class="cf">
+					<div id="lmenu02"><a href="/calendar/"><img src="/images/common/lmenu/02.png" alt="" /></a></div>
+					<div id="lmenu0304">
+						<a href="/live/"><img src="/images/common/lmenu/03.png" alt="" /></a>
+						<a href="http://omuramileclub.jp/" target="_blank"><img src="/images/common/lmenu/04.png" alt="" /></a>
+					</div>
+				</div>
+				<div class="cf">
+					<div id="lmenu05"><a href="/yosou/kekka_list.php"><img src="/images/common/lmenu/05.png" alt="" /></a></div>
+					<div id="lmenu06"><a href="/view/"><img src="/images/common/lmenu/06.png" alt="" /></a></div>
+				</div>
+				<div class="cf">
+					<div id="lmenu07"><a href="/access/"><img src="/images/common/lmenu/07.png" alt="" /></a></div>
+					<div id="lmenu08"><a href="/event/"><img src="/images/common/lmenu/08.png" alt="" /></a></div>
+				</div>
+		<div id="lmenu09"><a href="http://www.youtube.com/Omurakyotei?gl=JP&hl=ja" target="_blank"><img src="/images/golgo/09.png" alt="ボートレース大村チャンネル@Youtube" /></a></div>
+		<div id="lmenu10"><a href="https://www.youtube.com/watch?v=au7VqiTn_-Y" target="_blank"><img src="/images/golgo/10.png" alt="ボートレース大村チャンネル@Youtube" /></a></div>
+		<div id="lmenu11"><a href="https://www.youtube.com/watch?v=au7VqiTn_-Y" target="_blank"><img src="/images/golgo/11.png" alt="ボートレース大村チャンネル@Youtube裏解説なし" /></a></div>
+
+					</div>
+				</div>
+			</div>
+			<p id="toDate"><a>12/7<br />（月）</a></p> -->
+			<!--</div>-->
+
+	        <div id="common_header">
+			<div id="common_header_col_box1"></div>
+			<div id="common_header_col_box2"></div>
+			<div id="common_header_col_box3"></div>
+			<div id="common_header_col_box_separate">
+				<div id="common_header_col_box4"></div>
+				<div id="common_header_col_box5"></div>
+			</div>
+						<div class="menubox_hr"></div>
+			
+			<div id="common_header_box">
+				<div id="common_header_base"></div>
+            			<div id="logo">
+					<a href="/">
+					<img src="/images/new_site/common/logo_white.png">
+					<!--<img class="boya" src="/images/sp_boya1.png">-->
+					</a>
+				</div>
+				<!-- PR大使（2024は大使不使用） -->
+				<!-- <div class="common_header_pr"><img src="/images/pr2023/logo_circle.png"></div> -->
+				<!-- SPのみ -->
+								<!--SPのみ　終了-->
+
+			
+
+
+							
+				<link href="/css/yosou_common_header.css?V1" rel="stylesheet" type="text/css" >
+				<style>
+					.Menu {
+    					width: 100%;
+						/*margin-top: 129px;*/
+						margin-top: 90px;
+					}
+					#common_header #header_sns{
+						left: initial;
+						right: 170px;
+					}
+					#common_header #header_sns #svg{
+						left: 11px;
+					}
+					#common_header{
+						height: 129px;
+					}
+					#common_header_box{
+						height: 129px;
+					}
+					#common_header .menubox_hr{
+						display: block;
+						width: 100%;
+						border-top: 2px solid #f5cb00;
+						position: absolute;
+						top: 90px;
+						z-index: 10000;
+					}
+				</style>
+					<!-- yosou menu --> 
+                    <div class="">
+                <div class="">
+                    <ul class="Menu">
+                         						<li>
+							&nbsp;
+						</li>
+						                        
+                        <li id="menu1" class="menu"><a href="#">予想参考データ</a>
+                          <ul id= "submenu1" class="subMenu">
+                            <li><a class='ranking' href="/yosou/point.php?day=20261207">得点率ランキング</a></li><li><a class='best10' href="/rank" >今節のベスト10</a></li><li><a class='sio' href="/sio/" >今節の潮見</a></li><li><a class='info' href="/yosou/trouble.php?day=20261207&amp;race=02">お知らせ<br/>及び事故者等</a></li><li><a class='nige' href="/yosou/race_per.php?day=20261207">イン逃げ率・<br/>進入枠なり率</a></li><li><a class='comment href="/yosou/comment.php?day=20261207&amp;race=02">全選手コメント・<br/>モーター評価</a></li><li><a class='tanpyou' href="/rank/review.php" >選手短評</a></li><li><a class='neraime' href="/yosou/mimiyori.php?day=20261207&amp;race=02">印賀　勝男の<br/>今日のねらい目！</a></li><li><a class='engine' href="/yosou/motor.php?day=20261207&amp;race=02">今節の<br/>エンジン通信簿</a></li><li><a class='bankisya' href="/yosou/pitreport.php?day=20261207&amp;race=02">番記者耳より情報</a></li><li><a class='pit' href="/news/omura/">現地記者の<br/>とれたて情報</a></li><li><a class='yosousya' href="/yosou/yosousya.php">予想者紹介</a></li>                          </ul>
+                        </li>
+                        <li id="menu2" class="menu"><a href="#">レースデータ</a>
+                          <ul id= "submenu2" class="subMenu">
+                            <li><a class='yosou' href="/yosou/syussou.php?day=20261207&amp;race=02">出走表<br/>(レース予想サイト)</a></li><li><a class='cyokuzen' href="/yosou/chokuzen.php?day=20261207&amp;race=02">直前情報</a></li><li><a class='tenji' href="/yosou/start.php?day=20261207&amp;race=02">スタート展示情報</a></li><li><a class='odds' href="/yosou/odds.php?day=20261207&amp;race=02">オッズ</a></li><li><a class='kekka' href="/yosou/kekka.php?day=20261207&amp;race=02">レース結果</a></li>                          </ul>
+                        </li>
+                        <li id="menu3" class="menu"><a href="#">一覧情報</a>
+                          <ul id= "submenu3" class="subMenu">
+                            <li><a class='kekkaichiran' href="/yosou/kekka_list.php?day=20261207&amp;race=02">レース結果一覧</a></li><li><a class='replay' href="http://livebb.jlc.ne.jp/bb_top/new_bb/index.php?tpl=24" target="_blank">レースリプレイ<br/>一覧</a></li><li><a class='motorcyusen' href="/yosou/ranking_motor.php?day=20261207&amp;race=02">モーター抽選結果</a></li><li><a class='zenken' href="/yosou/ranking_time.php?day=20261207&amp;race=02">前検タイム<br/>ランキング</a></li>                          </ul>
+                        </li>
+						<li><a href="/yosou/kekka_list.php">レース結果一覧</a></li>
+						<li><a href="/data/motor.php">モーター成績表</a></li>
+                        <li><a href="/yosou/">レース予想サイト</a></li>
+                        <li>                            
+                        </li>
+                      </ul>
+                    </div>
+                </div><!-- yosou menu end -->  
+				
+								
+				<div id="flex_box">
+				
+				
+<div class="kaisai_info">
+                    <p id="today">
+<span class="font_Goldman"><span class=today_m>
+12/</span><span class="today_d">07</span></span>
+<span class="today_w">&#xFF08;1&#xFF09;</span>
+		    </p>
+		    <p id="kaisai_status">本日開催中</p>
+</div>
+
+<div id="open_time">
+
+	
+  <table>
+    <tr><td class="honjyo_title" >本場開門</td>
+	<td class="time" >
+		<div class="" style="">12:00</div>
+	</td>
+    </tr>
+    <tr><td class="jyogai_title" >外向発売所</td>
+	<td class="time" >
+		<div class="" style="">7:30</div>
+	</td>
+    </tr>
+  </table>
+
+
+
+<!--
+	<div class="timebox">
+		<div class="honjyo_title">本場開門</div>
+		<div class="honjyo_time">12:00</div>
+	</div>　
+	<div class="timebox">
+		<div class="jyogai_title">外向発売所</div>
+		<div class="jyogai_time">12:00</div>
+	</div>
+-->
+</div>
+
+
+                    <!--<p id="kaisai_status"></p>-->
+					
+					
+										<!--<p id="common_closing_time">15:16</p>
+					<div id="common_mile"></div>
+					--><!-- common_mile end -->
+					
+            </div><!-- flaxbox end -->
+			<div id="header_sns">
+<!-- <span class="header_sns_new">NEW!</span> -->
+<img src="/images/new_site/common/sns.png" usemap="#ImageMap" alt="" />
+<map name="ImageMap">
+    <area shape="rect" coords="71,18,101,41" href="https://www.youtube.com/@BOAT-RACE-OMURA" alt="" target="_blank" />
+  <!-- 202504 del<area shape="rect" coords="71,18,101,41" href="/https://www.youtube.com/@BOAT-RACE-OMURA" alt="" target="_blank" />-->
+  <!-- 202504 del<area shape="rect" coords="71,18,101,41" href="https://www.youtube.com/@%E3%82%AA%E3%83%A0%E3%82%B9%E3%82%BF24/streams" alt="" target="_blank" />-->
+  <!-- 202504 del<area shape="rect" coords="71,18,101,41" href="https://www.youtube.com/user/OmuraKyotei?gl=JP&hl=ja" alt="" target="_blank" />-->
+  <!-- <area shape="rect" coords="71,18,101,41" href="https://www.youtube.com/user/OmuraKyotei?gl=JP&hl=ja" alt="" target="_blank" />-->
+  <!-- <area shape="circle" coords="88,64,14" href="https://www.tiktok.com/@boatraceomura?is_from_webapp=1&amp;sender_device=pc" alt="" target="_blank" />-->
+  <area shape="circle" coords="54,30,16" href="https://omuramileclub.jp/html-pc/line.html" alt="" target="_blank" />
+  <area shape="circle" coords="54,65,15" href="https://www.facebook.com/boatrace.omura.jp" alt="" target="_blank" />
+  <area shape="circle" coords="19,31,16" href="https://twitter.com/omuraboat" alt="" target="_blank" />
+  <area shape="circle" coords="19,65,16" href="https://www.instagram.com/boat.race.omura/?hl=ja" alt="" target="_blank" />
+</map>
+
+<!--	20233010 del
+                        <div id="svg">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 61.56 60.79">
+				  <defs>
+					<style>
+					 	.cls-1 {
+							fill: #fff;
+							opacity: 0;
+					  	}
+					 	.cls-1:hover {
+							opacity: 0.7;
+					  	}
+					</style>
+				  </defs>
+					<a href="https://www.facebook.com/boatrace.omura.jp" target="_blank">
+                                        <a href="https://www.instagram.com/boat.race.omura/?hl=ja" target="_blank">
+					  <g id="facebook">
+						<circle class="cls-1" cx="13.78" cy="13.78" r="13.78"/>
+					  </g>
+					</a>
+					<a href="https://omuramileclub.jp/html-pc/line.html" target="_blank">
+					  <g id="line">
+						<circle class="cls-1" cx="47.78" cy="14.78" r="13.78"/>
+					  </g>
+					</a>
+					<a href="https://twitter.com/omuraboat" target="_blank">
+					  <g id="twitter">
+						<path class="cls-1" d="M49,61.72A13.52,13.52,0,1,1,35.51,48.21,13.52,13.52,0,0,1,49,61.72" transform="translate(-21.73 -14.45)"/>
+					  </g>
+					</a>	
+					<a href="https://www.youtube.com/user/OmuraKyotei?gl=JP&hl=ja" target="_blank">
+					  <g id="youtube_link">
+						<path class="cls-1" d="M82.44,55.94a3.41,3.41,0,0,0-2.39-2.39C77.94,53,69.49,53,69.49,53s-8.45,0-10.56.56a3.39,3.39,0,0,0-2.39,2.39,37.4,37.4,0,0,0,0,13,3.38,3.38,0,0,0,2.39,2.39c2.11.57,10.56.57,10.56.57s8.45,0,10.56-.57A3.39,3.39,0,0,0,82.44,69a38.06,38.06,0,0,0,0-13" transform="translate(-21.73 -14.45)"/>
+						</g> 
+					  </a>
+					</svg>
+					</div> svg end -->
+				</div>
+					
+
+			<div id="common_menu">
+				<ul>
+<!-- 202510 del
+					<li>						<a href="/eventcalendar/">
+							<div class="image"><img src="/images/common_img/icon_kaisai.png"></div><div class="text">開催日程</div>
+						</a>
+					</li>
+-->
+					<li class="menu_mileclub">
+						<a href="https://omuramileclub.jp/" target="_blank">
+							<div class="image"><img src="/images/common_img/icon_mile.png"></div><div class="text">マイルクラブ<br/>大村24</div>
+						</a>		
+					</li>
+<!-- 202510 del
+					<li>
+						<a href="https://www.boatrace.jp/owpc/pc/login" target="_blank">
+							<div class="image"><img src="/images/common_img/icon_net.png"></div><div class="text">ネット投票</div>
+						</a>
+					</li>
+					<li>
+												<a href="/campaign/2026/" target="_blank">
+							<div class="image"><img src="/images/common_img/icon_dentou.png"></div><div class="text" style="font-size: 11px">インターネット投票<br/>キャンペーン</div>
+						</a>
+					</li>
+-->
+				</ul>
+			</div><!-- common_menu end-->
+
+			<div id="common_menu2">
+				<ul>
+										<a href="/yosou/">
+						<li>レース予想サイト</li>
+					</a>
+					<a href="http://livebb.jlc.ne.jp/bb_top/new_bb/index.php?tpl=24&md=VL" target="_blank">
+						<li>レースリプレイ＆展示リプレイ</li>
+					</a>
+					<a href="/data/motor.php">
+						<li>大村モーター情報</li>
+					</a>
+										<a href="/yosou/kekka_list.php">
+						<li>レース結果一覧</li>
+					</a>
+				</ul>
+			</div><!-- common_menu2 end -->
+						
+			
+			<!-- ハンバーガーメニュー部 -->
+
+            <div id="menu_drawer">
+                <div id="menu_icon_base"></div>
+
+                <input id="menu_input" type="checkbox" class="menu_unshown" data-role="none">
+                <div id="menu_title" for="menu_input" data-role="none"></div>
+                <label id= "menu_dammy" for="menu_input" data-role="none"><span></span></label>
+                <label id="menu_open" for="menu_input" data-role="none"><span></span></label>
+                <label class="menu_unshown" id="menu_close" for="menu_input" data-role="none"></label>
+                <div id="menu_content">
+
+                    <div class="accbox">
+                        <div class="menu_group">
+
+                            <input type="checkbox" id="menu01" class="cssacc" data-role="none" />
+                            <label for="menu01">開催日程</label>                                           
+                            <div class="accshow">
+                                        <form  name="frm2" action="" method="post">
+                                            <input type="hidden" name="h_target_ym" value="">
+                                            <input type="hidden" name="h_space_id" value="">
+
+                                <ul>
+                                    					<!--
+                                        <li><a href="/calendar/index.php" data-role="none">ボートレース大村</a></li>
+                                        <li><a href="/calendar/jyougai/" data-role="none">外向・前売場外おおむら</a></li>
+                                        <li><a href="/calendar/jyougai/isahaya.php" data-role="none">BTS諫早</a></li>
+                                        <li><a href="/calendar/jyougai/togitsu.php" data-role="none">BTS時津</a></li>
+                                        <li><a href="/calendar/jyougai/shimabara.php" data-role="none">BTS島原</a></li>
+                                        <li><a href="/calendar/jyougai/jyougai.php" data-role="none">BTS五島</a></li>
+                                        <li><a href="/calendar/jyougai/saza.php" data-role="none">BTS長崎佐々</a></li>
+                                        <li><a href="/calendar/jyougai/kashima.php" data-role="none">BTS鹿島</a></li>
+                                        <li><a href="/calendar/jyougai/matsuura.php" data-role="none">BTS松浦</a></li>
+                                        <li><a href="/calendar/jyougai/nagasu.php" data-role="none">BTS長洲</a></li>
+                                        <li><a href="/calendar/jyougai/yufu.php" data-role="none">BTS由布</a></li>
+                                        <li><a href="/calendar/jyougai/hasami.php" data-role="none">BTS波佐見</a></li>
+                                        <li><a href="/calendar/jyougai/sendai.php" data-role="none">BTSさつま川内</a></li>
+                                        <li><a href="/calendar/jyougai/shibushi.php" data-role="none">BTS志布志</a></li>
+                                        <li><a href="/calendar/jyougai/kinpo.php" data-role="none">BTS金峰</a></li>
+                                        <li><a href="/calendar/jyougai/tenmonkan.php" data-role="none">BTS天文館</a></li>
+                                        <li><a href="/calendar/jyougai/kajiki.php" data-role="none">BTS加治木</a></li>
+					-->
+
+                                          
+                                        <!--<li><a href="javascript:void(0)" onclick="toEventcalendar(1);return false;">ボートレース大村</a></li>-->
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(2);return false;">外向・前売場外おおむら</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(17);return false;">BTS諫早</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(5);return false;">BTS時津</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(4);return false;">BTS島原</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(3);return false;">BTS五島</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(6);return false;">BTS長崎佐々</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(7);return false;">BTS鹿島</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(8);return false;">BTS松浦</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(9);return false;">BTS長洲</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(11);return false;">BTS由布</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(10);return false;">BTS波佐見</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(12);return false;">BTSさつま川内</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(13);return false;">BTS志布志</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(14);return false;">BTS金峰</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(15);return false;">BTS天文館</a></li>
+                                        <li><a href="javascript:void(0)" onclick="toEventcalendar(16);return false;">BTS加治木</a></li>
+                                                                        </ul>
+
+                                        </form>
+
+                            </div>                                            
+                        </div>
+                        
+                        <div class="menu_group">                    
+                            <input type="checkbox" id="menu011" class="cssacc" data-role="none" />
+                            <label for="menu011">レース情報</label>                                           
+                            <div class="accshow">
+                                <ul>
+					<li><a href="https://www.boatrace.jp/owpc/pc/login" target="_blank" data-role="none">インターネット投票</a></li>
+                                        <li><a href="/yosou/" data-role="none">出走表(予想サイト)</a></li>
+                                        <li><a href="/shusou_pdf.php" data-role="none">出走表(PDF)</a></li>
+                                        <li><a href="/yosouselect.php" target="_blank" data-role="none">予想紙(PDF)</a></li>
+                                        <li><a href="/yosou/kekka_list.php" data-role="none">レース結果</a></li>
+                                        <li><a href="/yosou/comment.php" data-role="none">モーター評価・選手コメント</a></li>
+
+					<li><a href="/yosou/point.php" data-role="none">得点率ランキング</a></li>
+					<li><a href="/yosou/ranking_motor.php" data-role="none">モーター抽選結果</a></li>
+					<li><a href="/yosou/ranking_time.php" data-role="none">前検タイムランキング</a></li>
+
+                                        <li><a href="/suimen/" data-role="none">競走水面</a></li>
+                                        <li class="sp_view"><a href="/conveni/" data-role="none">コンビニ無料出走表</a></li>
+                                        <li class="sp_view"><a href="/etsuran/" data-role="none">過去の競走成績閲覧(出走表)</a></li>
+                                        <li class="sp_view"><a href="/data/motor.php" data-role="none">モーター・ボートの参考資料</a></li>
+                			<li class="sp_view"><a href="/rank/" data-role="none">今節のベスト10</a></li>
+
+                                        <!--<li><a href="/boatraceguide/index.html" data-role="none">ボートレース大村発祥地ナイター攻略本</a></li>-->
+                                </ul>
+                            </div>
+
+                            <input type="checkbox" id="menu02" class="cssacc" data-role="none" />
+                            <label for="menu02">LIVE・MOVIE</label>
+                            <div class="accshow">
+                                <ul>
+                                    <li><a href="https://www.youtube.com/watch?v=au7VqiTn_-Y" target="_blank" data-role="none">YouTubeレースLIVE</a></li>
+                                                                        <!--<li><a href="https://www.youtube.com/@%E3%82%AA%E3%83%A0%E3%82%B9%E3%82%BF24/streams" target="_blank" data-role="none">YouTubeボートレース大村公式</a></li>-->
+                                    <li><a href="https://www.youtube.com/@BOAT-RACE-OMURA" target="_blank" data-role="none">YouTubeボートレース大村公式</a></li>
+                                    <li><a href="http://livebb.jlc.ne.jp/bb_top/new_bb/index.php?tpl=24" target="_blank" data-role="none">ネットライブ放送BOATRACE BB</a></li> 
+                                    <li class="sp_view"><a href="http://livebb.jlc.ne.jp/bb_top/new_bb/index.php?tpl=24&md=VL" data-role="none">レースリプレイ・展示リプレイ</a></li>
+                                    <li class="pc_view"><a href="http://livebb.jlc.ne.jp/bb_top/new_bb/index.php?tpl=24&md=VL" target="_blank" data-role="none">レースリプレイ・展示リプレイ</a></li>
+                                    <li class="sp_view"><a href="https://www.youtube.com/playlist?list=PLq2ZO6bqW0i_fL-5nObNqASa1x7RqC60g" target="_blank" data-role="none">選手インタビュー</a></li>
+                                    <li class="sp_view"><a href="https://www.youtube.com/playlist?list=PLq2ZO6bqW0i8DnpMrbhF3DsSaUpc--vgP" target="_blank" data-role="none">CMギャラリー </a></li>
+                                    <li class="sp_view"><a href="https://www.youtube.com/playlist?list=PLq2ZO6bqW0i_vaiRu8iSILphDdNIIZ8jQ" target="_blank" data-role="none">Omuトーク  </a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="menu_group">
+			
+			<!-- 20250331 del 
+                            <input type="checkbox" id="menu03" class="cssacc" data-role="none" />
+                            <label for="menu03">各種キャンペーン</label>
+                            <div class="accshow">
+                                <ul>
+                                    <li><a href="/campaign/mb2024/" data-role="none">ミリオンボート</a></li>
+				                                    </ul>
+                            </div>
+		        -->
+                            
+                            <input type="checkbox" id="menu033" class="cssacc" data-role="none" />
+                            <label for="menu033">YouTube生配信</label>
+                            <div class="accshow">
+                                <ul>
+                                    <li><a href="/special/live/" data-role="none">全日程生配信企画</a></li>
+                                    <!-- <li><a href="/special/nighter/uichi/" data-role="none">大村虎の穴</a></li>-->
+                                </ul>
+                            </div>
+
+                            <input type="checkbox" id="menu05" class="cssacc" data-role="none" />
+                            <label for="menu05">マイルクラブ大村２４</label>
+                            <div class="accshow">
+                                <ul>
+                                    <li><a href="https://omuramileclub.jp/" target="_blank" data-role="none">マイルクラブ大村24会員サイト</a></li>
+                                    <li><a href="/mile/2026/" data-role="none">新規入会キャンペーン</a></li>
+                                    <!--<li><a href="http://omurakyotei.jp/mile/2023/special/" data-role="none">マイルクラブ大村24特別会員制度</a></li>-->
+                                    <!--<li><a href="https://omuramileclub.jp/index.php?subop=payment_and_shipping_date_info" target="_blank" data-role="none">マイル現金等交換入金日・発送日</a></li>-->
+                                    <!-- 20261022 del <li><a href="https://boatpoint.jp/" target="_blank" data-role="none">ポイントサイト一括入会</a></li>-->
+                                </ul>
+                            </div>
+
+                            <input type="checkbox" id="menu04" class="cssacc" data-role="none" />
+                            <label for="menu04">本場イベントサービス</label>
+                            <div class="accshow">
+                                <ul>
+                                        <li><a href="/event/list/" data-role="none">イベント</a></li>
+                                        <li><a href="/orica/" data-role="none">ORICA（キャッシュレス・ポイントサービス）</a></li>
+                                        <li><a href="/orica/news.php" data-role="none">ORICA お知らせ/キャンペーン</a></li>
+                                        <li><a href="https://www.web-reservation.com/omura/pre-reserve" target="_blank" data-role="none">有料席予約</a></li>
+
+                                </ul>
+                            </div>
+
+                        </div>
+
+                        <div class="menu_group">
+                            <input type="checkbox" id="menu07" class="cssacc" data-role="none" />
+                            <label for="menu07">アクセス/施設案内</label>
+                            <div class="accshow">
+                                <ul>
+                                        <li><a href="/access/" data-role="none">アクセス</a></li>
+                                        <li><a href="/guide/" data-role="none">施設情報</a></li>
+					
+                                        <!--<li class="sp_view"><a href="guide/#food" >フードコート情報</a></li>-->
+                                        <li><a href="/jyougai/" data-role="none">場外発売場案内</a></li>
+
+                                </ul>
+                            </div>
+                            <input type="checkbox" id="menu06" class="cssacc" data-role="none" />
+                            <label for="menu06">SNS</label>
+                            <div class="accshow">
+                                <ul>
+                                    <li><a href="https://twitter.com/omuraboat" target="_blank" data-role="none">X</a></li>
+                                    <li><a href="https://omuramileclub.jp/html-pc/line.html" data-role="none">LINE</a></li>
+                                    <li><a href="https://www.facebook.com/boatrace.omura.jp" target="_blank" data-role="none">Facebook</a></li>
+                                    <li><a href="https://www.instagram.com/boat.race.omura/?hl=ja" target="_blank" data-role="none">Instagram</a></li>
+                                    <!--<li><a href="https://www.tiktok.com/@boatraceomura?is_from_webapp=1&sender_device=pc" target="_blank" data-role="none">TikTok</a></li>-->
+                                    <!--<li><a href="https://vt.tiktok.com/ZSdUd5X4h" target="_blank" data-role="none">TikTok</a></li>-->
+                                    <!--<li><a href="/news/appli/" data-role="none">ボートレース大村公式アプリ</a></li>-->
+                                </ul>
+                            </div>
+
+
+                            <input type="checkbox" id="menu08" class="cssacc" data-role="none" />
+                            <label for="menu08">その他</label>
+                            <div class="accshow">
+                                <ul>
+                                    <li class="sp_view"><a href="/sp/racer/" data-role="none">長崎支部選手一覧</a></li>
+                                    <!--<li class="sp_view"><a href="/card/" data-role="none">ポイントカード(時津・五島・島原・長洲・鹿島・佐々・松浦・由布)</a></li>-->
+                                    <!--<li><a href="/news/202005.php" data-role="none">新型コロナウイルス感染防止策</a></li>-->
+                                    <li class=""><a href="/club/" data-role="none">サポーターズクラブ</a></li>
+                                    <!--<li class="sp_view"><a href="/news/upload/player_banners.pdf" target="_blank" data-role="none">選手応援用横断幕</a></li>-->
+                                    <li class="pc_view"><a href="http://www.boatrace.jp/yamato/pc/extra/bosyu/index.html" target="_blank" data-role="none">ボートレーサー募集</a></li>                                   
+                                    <li class="sp_view"><a href="/news/info0907/" data-role="none">ボートレースをよりお楽しみいただくために</a></li>
+                                    <li class="sp_view"><a href="/ilove" data-role="none">I &#9825; 長崎支部</a></li>
+                                    <!--<li class="sp_view"><a href="/blogomura/" data-role="none">ブログ</a></li>    -->
+                                    <li class="sp_view"><a href="/info/howto/movie/" data-role="none">映像利用について</a></li>
+                                    <li class="sp_view"><a href="https://krs.bz/kyotei/m?f=1572" target="_blank" data-role="none">お問合せ</a></li>
+                                    <li class="sp_view"><a href="/customer/" data-role="none">お客様の声</a></li>
+                                    <li class="sp_view"><a href="/privacy/" data-role="none">プライバシーポリシー</a></li>
+                                    <li class="sp_view"><a href="/news/info0926/" data-role="none">インボイス制度について</a></li>
+				    <li class="sp_view"><a href="/news/info1001/" data-role="none">カスタマーハラスメント対応基本方針 </a></li>
+                                    <li class="sp_view"><a href="https://boatrace.jp/owsp/sp/site/pr_info/2016/09/95/" data-role="none">ボートレーサーへのプレゼントについて</a></li>
+                                </ul>
+                            </div>
+                            
+                            
+                            <div class="accshow sp_view " style="height:100px;">
+                                <ul>
+                                    <li class="sp_view"> dummy</li>
+                                </ul>
+                            </div>
+
+                            
+                            <div class="accshow" style="height: 100px;">
+                                
+                            </div>
+						</div>
+						
+					</div><!-- accbox end -->
+				
+				</div><!-- menu_content end -->
+			</div><!-- menu-drawer end -->
+
+			</div><!-- common_header_box -->
+			
+			<!--<div class="common_header_line"></div>-->
+			<div id="submenu_box"></div>
+		</div><!-- common_header end -->
+			<!-- スマホトップのみ -->
+					<div id="empty_box"></div><!-- ヘッダー分の高さを確保 -->
+
+<div class="googlebox">
+	<div id="googlesearch">
+			<form action="//www.google.com/cse" id="cse-search-box">
+					<div style="margin-top:4px;">
+							<input type="hidden" name="cx" value="009716067817109977263:bncudisy_ze" />
+							<input type="hidden" name="ie" value="UTF-8" />
+							<input type="text" name="q" id="google_text" size="30" />
+							<input type="submit" name="sa" value="検索" />
+							</div>
+			</form>
+			<script type="text/javascript" src="//www.google.com/cse/brand?form=cse-search-box&amp;lang=ja"></script>
+	</div><!-- #googlesearch_end -->
+</div>
+
+<script>
+	window.onresize = function(){ 
+    		if (document.documentElement.clientWidth <= 1240){
+			common_header.style.width =  "1240px";	
+		}else{
+			common_header.style.width = "100%";
+		}
+	}
+	let common_header=document.getElementById('common_header');
+</script>
+
+
+
+<script>
+		let menuheight1 = document.querySelector('#submenu1').clientHeight;	
+		let menuheight2 = document.querySelector('#submenu2').clientHeight;
+		let menuheight3 = document.querySelector('#submenu3').clientHeight;
+	
+	document.querySelector('#menu1').addEventListener('mouseover',() =>{
+
+		document.querySelector('#submenu_box').style.display = "block";
+		document.querySelector('#submenu_box').style.height = (menuheight1 + 35) + "px"
+	});
+	document.querySelector('#menu1').addEventListener('mouseout',() =>{
+		document.querySelector('#submenu_box').style.display = "none";
+	});
+	document.querySelector('#menu2').addEventListener('mouseover',() =>{
+
+		document.querySelector('#submenu_box').style.display = "block";
+		document.querySelector('#submenu_box').style.height = (menuheight2 + 35) + "px"
+	});
+	document.querySelector('#menu2').addEventListener('mouseout',() =>{
+		document.querySelector('#submenu_box').style.display = "none";
+	});
+	document.querySelector('#menu3').addEventListener('mouseover',() =>{
+
+		document.querySelector('#submenu_box').style.display = "block";
+		document.querySelector('#submenu_box').style.height = (menuheight3 + 35) + "px"
+	});
+
+	document.querySelector('#menu3').addEventListener('mouseout',() =>{
+		document.querySelector('#submenu_box').style.display = "none";
+	});	
+
+</script>
+
+
+	<script type="text/javascript" src="/js/swiper_option.js?v2"></script>
+	<div id="content">
+		<div id="scrollmenu">
+				<div class="yosou_button1 clearfix">
+				<ul id="gnav">
+					<li class="btn1"><a href="/yosou/sp/syussou/#cyokuzen" data-ajax="false">直前予想</a></li>
+					<li class="btn1"><a href="/yosou/sp/syussou/#comment" data-ajax="false">選手<br/>コメント</a></li>
+					<!--<li class="btn1"><a href="/yosou/sp/syussou/#odds" data-ajax="false">オッズ</a></li>-->
+                                        <li class="btn1"><a href="/yosou/sp/odds/?day=20261207&amp;race=02" data-ajax="false">オッズ</a></li>
+					<!--<li class="btn1"><a href="/yosou/sp/allrace.php?day=20261207&race=02">レース<br />一覧</a></li>
+					<li class="btn1"><a href="/yosou/sp/result/?day=20261207&race=02">レース<br />結果</a></li>	-->
+					<!--<li class="btn1"><a href="/data/motor_review_sp.php" data-ajax="false">やっさんの<br />モーター評価</a></li>-->
+					<li class="btn1"><a href="/data/motor_review_sp.php" data-ajax="false">モーター<br>評価</a></li>
+					<li class="btn1"><a href="/yosou/sp/result/?day=20261207&amp;race=02">レース<br />結果</a></li>
+
+				</ul>		</div>
+			<div class="btn_wrapper"> 			<div class="btn_item btn_internet"><a href="https://spweb.brtb.jp/" target="_blank">インターネット投票へ</a></div>
+			<div class="btn_item btn_sanko"><a href="../sankou/">予想参考データ</a></div>
+			<div class="btn_item btn_tenji"><a href="https://livebb.jlc.ne.jp/bb_top/sp_bb/tvod_24.php" target="_blank">展示リプレイ</a></div>
+			<div class="btn_item btn_replay"><a href="https://livebb.jlc.ne.jp/bb_top/sp_bb/vod_24.php" target="_blank">レースリプレイ</a></div>
+		</div>
+		<div id="wrapper">
+			<div id="scroller">
+				<div class="lblracebody">
+						<div id="rece_link" style="margin:10px 0;">
+							<div data-role="controlgroup" data-type="horizontal">
+								<form method="post" action="./" >
+								<a href="./?day=20261207&amp;race=01" data-role="button" data-icon="arrow-l">前ﾚｰｽ</a>
+								<select name="race" data-inline="true" onchange="Jump(this)"><option value="1">1R</option><option value="2" selected>2R</option><option value="3">3R</option><option value="4">4R</option><option value="5">5R</option><option value="6">6R</option><option value="7">7R</option><option value="8">8R</option><option value="9">9R</option><option value="10">10R</option><option value="11">11R</option><option value="12">12R</option><input type="hidden" name="day" value="20261207"></select>
+								<a href="./?day=20261207&amp;race=03" data-role="button" data-icon="arrow-r">次ﾚｰｽ</a>
+								</form>
+							</div>
+						</div>
+
+						<div id="vote_link" class="linkspbtn">
+							<div class='time'>締切時間<br><span class="simekirijikan">15:40</span></div>　 <a href="./?day=20261207">更新</a> 
+						</div>
+
+
+				</div>
+
+									<!-- syussou -->
+                    <div class="bkcolor_1">                       
+                        <div>
+	<table border="0" cellpadding="0" cellspacing="0" class="player_table_new data" style="margin:0;">
+
+			<tr>
+			<td colspan='6' style='background-color:#91d6fb;'><span class="faith">80%</span></td><th colspan="2">信頼度</th>
+			</tr>
+
+			<tr>
+			<td class="sp_yosou"><font color="#0000FF">▲</font></td><td class="sp_yosou">　</td><td class="sp_yosou"><font color="#0000FF">△</font></td><td class="sp_yosou"><font color="#0000FF">○</font></td><td class="sp_yosou">　</td><td class="sp_yosou"><font color="#0000FF">◎</font></td><th colspan="2">予想</th>
+			</tr>
+		<tr>
+<td class="waku6">6</td><td class="waku5">5</td><td class="waku4">4</td><td class="waku3">3</td><td class="waku2">2</td><td class="waku1">1</td>
+			<th colspan="2">枠1</th>
+		</tr>
+		<tr>
+<td class="sp_waku6">B1</td><td class="sp_waku5">B1</td><td class="sp_waku4">B1</td><td class="sp_waku3">B2</td><td class="sp_waku2">B1</td><td class="sp_waku1">B1</td>
+			<th colspan="2">級</th>
+		</tr>
+		<tr>
+<td class="sp_waku6">4004<br>84</td><td class="sp_waku5">3477<br>66</td><td class="sp_waku4">4336<br>96</td><td class="sp_waku3">5093<br>124</td><td class="sp_waku2">3293<br>60</td><td class="sp_waku1">5309<br>132</td>
+			<th colspan="2">登番<br />期</th>
+		</tr>
+		<tr>
+<td class="sp_waku6"><span class="sp_name seibetu1"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=4004" target="_blank">山本浩輔</a></span>&nbsp;<br /><img src='/sp/images/icon/none.png' alt='' /></td><td class="sp_waku5"><span class="sp_name seibetu1"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=3477" target="_blank">近藤稔也</a></span>&nbsp;<br /><img src='/sp/images/icon/none.png' alt='' /></td><td class="sp_waku4"><span class="sp_name seibetu1"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=4336" target="_blank">松田竜馬</a></span>&nbsp;<br /><img src='/sp/images/icon/none.png' alt='' /></td><td class="sp_waku3"><span class="sp_name seibetu1"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=5093" target="_blank">浦野海</a></span>&nbsp;<br /><img src='/sp/images/icon/none.png' alt='' /></td><td class="sp_waku2"><span class="sp_name seibetu1"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=3293" target="_blank">宮内由紀英</a></span>&nbsp;<br /><img src='/sp/images/icon/none.png' alt='' /></td><td class="sp_waku1"><span class="sp_name seibetu1"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=5309" target="_blank">森雄利</a></span>&nbsp;<br /><img src='/sp/images/icon/none.png' alt='' /></td>
+			<th colspan="2">名前</th>
+		</tr>
+		<tr>
+<td class="sp_waku6"><span class="">48</span></td><td class="sp_waku5"><span class="">56</span></td><td class="sp_waku4"><span class="">42</span></td><td class="sp_waku3"><span class="">24</span></td><td class="sp_waku2"><span class="">61</span></td><td class="sp_waku1"><span class="">22</span></td>
+			<th colspan="2">年齢</th>
+		</tr>
+		<tr>
+<td class="">長崎</td><td class="">徳島</td><td class="">福岡</td><td class="">福岡</td><td class="">東京</td><td class="">長崎</td>
+			<th colspan="2">支部</th>
+		</tr>
+		<tr>
+<td class="">52.0</td><td class="">52.7</td><td class="">52.5</td><td class="">55.8</td><td class="">52.0</td><td class="">52.0</td>
+			<th colspan="2">体重kg</th>
+		</tr>
+		<tr>
+<td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td>
+			<th colspan="2">FL</th>
+		</tr>
+		<tr>
+<td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=30&amp;date=20261207&amp;race=02" target="_blank">30</a></strong><br /><span class="spmotorhyoka">5</span></td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=54&amp;date=20261207&amp;race=02" target="_blank">54</a></strong><br /><span class="spmotorhyoka">3</span></td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=75&amp;date=20261207&amp;race=02" target="_blank">75</a></strong><br /><span class="spmotorhyoka">3</span></td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=40&amp;date=20261207&amp;race=02" target="_blank">40</a></strong><br /><span class="spmotorhyoka">3</span></td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=78&amp;date=20261207&amp;race=02" target="_blank">78</a></strong><br /><span class="spmotorhyoka">4</span></td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=72&amp;date=20261207&amp;race=02" target="_blank">72</a></strong><br /><span class="spmotorhyoka">5</span></td>
+			<th colspan="2">モーター<br />評価</th>
+		</tr>
+		<tr>
+<td class="">5.35</br>33.6</td><td class="">3.87</br>16.6</td><td class="">5.21</br>31.6</td><td class="">3.72</br>14.9</td><td class="">3.76</br>17.1</td><td class="">3.58</br>15.9</td>
+			<th colspan="2">全国勝率<br />2連率</th>
+		</tr>
+		<tr>
+<td class="">5.00</br>27.2</td><td class="">3.80</br>9.7</td><td class="">5.40</br>40.0</td><td class="">6.31</br>30.7</td><td class="">2.50</br>0.0</td><td class="">2.18</br>4.9</td>
+			<th colspan="2">当地勝率<br />2連率</th>
+		</tr>
+		<tr>
+<td class="">0.18</td><td class="">0.19</td><td class="">0.15</td><td class="">0.18</td><td class="">0.20</td><td class="">0.14</td>
+			<th colspan="2">平均ST</th>
+		</tr>
+		<tr>
+<td class="" style="vertical-align: middle;">23.2%</td><td class="" style="vertical-align: middle;">30.5%</td><td class="" style="vertical-align: middle;">25.4%</td><td class="" style="vertical-align: middle;">29.7%</td><td class="" style="vertical-align: middle;">29.3%</td><td class="" style="vertical-align: middle;">33.6%</td>
+			<th colspan="2">モーター<br />２連率</th>
+		</tr>
+		<tr>
+<td class=""><span style='0.8rem;'>石川<br>諒</span><br><span class='setu'>13514135416</span></td><td class=""><span style='0.8rem;'>宮武<br>英司</span><br><span class='setu'>5653</span></td><td class=""><span style='0.8rem;'>山口<br>橙真</span><br><span class='setu'>5666454646</span></td><td class=""><span style='0.8rem;'>森<br>陽多</span><br><span class='setu'>1243652661</span></td><td class=""><span style='0.8rem;'>新田<br>泰章</span><br><span class='setu'>421221</span></td><td class=""><span style='0.8rem;'>川崎<br>智幸</span><br><span class='setu'>14434</span></td>
+			<th colspan="2">モーター<br />前回成績</th>
+		</tr>
+		<tr>
+<td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=15&amp;date=20261207&amp;race=02" target="_blank">15</a></strong><br />27.5%</td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=54&amp;date=20261207&amp;race=02" target="_blank">54</a></strong><br />31.0%</td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=21&amp;date=20261207&amp;race=02" target="_blank">21</a></strong><br />27.5%</td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=46&amp;date=20261207&amp;race=02" target="_blank">46</a></strong><br />35.0%</td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=28&amp;date=20261207&amp;race=02" target="_blank">28</a></strong><br />32.4%</td><td class=""><strong><a href="https://omurakyotei.jp/yosou/sp/sankou/motor/motor_d.php?key=47&amp;date=20261207&amp;race=02" target="_blank">47</a></strong><br />34.6%</td>
+			<th colspan="2">ボート<br />２連率</th>
+		</tr>
+
+
+				<tr>
+<tr><td class="">
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=01">１</a></span>
+<span class="sp_waku1 bl">1(.21)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=11">２</a></span>
+<span class="sp_waku5 bl">5(.15)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=04">３</a></span>
+<span class="sp_waku1 bl">1(.08)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=09">６</a></span>
+<span class="sp_waku5 bl">4(.21)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=02">４</a></span>
+<span class="sp_waku5 bl">5(.16)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=10">６</a></span>
+<span class="sp_waku2 bl">2(.11)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=05">１</a></span>
+<span class="sp_waku2 bl">2(.30)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=01">２</a></span>
+<span class="sp_waku6 bl">6(.19)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=07">５</a></span>
+<span class="sp_waku2 bl">2(.20)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=02">１</a></span>
+<span class="sp_waku1 bl">1(.10)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261203&amp;race=08">３</a></span>
+<span class="sp_waku5 bl">5(.23)</span>
+					
+</td><th>初<br />日</th><th rowspan="5">
+                                                    <span style='-ms-writing-mode: tb-rl;writing-mode: vertical-rl;'>
+                                                    今節成績（着順・進入・<span class='text-combine'>ST</span>）</span></th></tr><td class="">
+<span class="bl 2"><a href="../result/?day=20261204&amp;race=04">４</a></span>
+<span class="sp_waku6 bl">6(.11)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261204&amp;race=01">６</a></span>
+<span class="sp_waku6 bl">6(.27)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261204&amp;race=11">３</a></span>
+<span class="sp_waku2 bl">2(.17)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261204&amp;race=05">２</a></span>
+<span class="sp_waku1 bl">1(.12)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261204&amp;race=02">４</a></span>
+<span class="sp_waku3 bl">3(.19)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261204&amp;race=12">４</a></span>
+<span class="sp_waku4 bl">4(.21)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261204&amp;race=09">５</a></span>
+<span class="sp_waku4 bl">4(.21)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261204&amp;race=02">１</a></span>
+<span class="sp_waku2 bl">2(.13)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261204&amp;race=07">６</a></span>
+<span class="sp_waku6 bl">6(.12)</span>
+					
+</td><th>2<br />日<br />目</th></tr><td class="">
+<span class="bl 2"><a href="../result/?day=20261205&amp;race=01">３</a></span>
+<span class="sp_waku3 bl">3(.21)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261205&amp;race=07">１</a></span>
+<span class="sp_waku2 bl">2(.15)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261205&amp;race=04">５</a></span>
+<span class="sp_waku4 bl">4(.27)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261205&amp;race=02">３</a></span>
+<span class="sp_waku6 bl">6(.17)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261205&amp;race=07">５</a></span>
+<span class="sp_waku4 bl">4(.15)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261205&amp;race=01">エ</a></span>
+<span class="sp_waku5 bl">5(.20)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261205&amp;race=02">４</a></span>
+<span class="sp_waku5 bl">5(.16)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261205&amp;race=08">４</a></span>
+<span class="sp_waku1 bl">1(.09)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261205&amp;race=06">２</a></span>
+<span class="sp_waku3 bl">3(.06)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><th>3<br />日<br />目</th></tr><td class="">
+<span class="bl 2"><a href="../result/?day=20261206&amp;race=02">１</a></span>
+<span class="sp_waku1 bl">1(.13)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261206&amp;race=10">３</a></span>
+<span class="sp_waku2 bl">2(.16)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261206&amp;race=05">６</a></span>
+<span class="sp_waku4 bl">4(.27)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261206&amp;race=04">６</a></span>
+<span class="sp_waku5 bl">5(.18)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261206&amp;race=01">４</a></span>
+<span class="sp_waku6 bl">6(.24)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261206&amp;race=08">６</a></span>
+<span class="sp_waku1 bl">1(.17)</span>
+					
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261206&amp;race=01">６</a></span>
+<span class="sp_waku3 bl">3(.19)</span>
+					<span class="bl 1">　</span><span class="bl">　</span>
+</td><td class="">
+<span class="bl 2"><a href="../result/?day=20261206&amp;race=04">４</a></span>
+<span class="sp_waku3 bl">3(.11)</span>
+					
+<span class="bl 2"><a href="../result/?day=20261206&amp;race=09">６</a></span>
+<span class="sp_waku4 bl">4(.18)</span>
+					
+</td><th>4<br />日<br />目</th></tr><td class=""><span class="bl 1">　</span><span class="bl">　</span><span class="bl 1">　</span><span class="bl">　</span>
+</td><td class=""><span class="bl 1">　</span><span class="bl">　</span><span class="bl 1">　</span><span class="bl">　</span>
+</td><td class=""><span class="bl 1">　</span><span class="bl">　</span><span class="bl 1">　</span><span class="bl">　</span>
+</td><td class=""><span class="bl 1">　</span><span class="bl">　</span><span class="bl 1">　</span><span class="bl">　</span>
+</td><td class=""><span class="bl 1">　</span><span class="bl">　</span><span class="bl 1">　</span><span class="bl">　</span>
+</td><td class=""><span class="bl 1">　</span><span class="bl">　</span><span class="bl 1">　</span><span class="bl">　</span>
+</td><th>5<br />日<br />目</th></tr></tr>								<tr>
+<td class='' style="vertical-align: middle;">.16</td><td class='' style="vertical-align: middle;">.21</td><td class='' style="vertical-align: middle;">.15</td><td class='' style="vertical-align: middle;">.22</td><td class='' style="vertical-align: middle;">.17</td><td class='' style="vertical-align: middle;">.13</td>
+					<th colspan="2">今節<br />平均ST</th>
+				</tr>
+		<tr>
+<td class=" setu">児島</br>一般</br><span class='setu'>254 364 446       </span></td><td class=" setu">丸亀</br>一般</br><span class='setu'>5 365 533 56      </span></td><td class=" setu">蒲郡</br>一般</br><span class='setu'>155 36242 32      </span></td><td class=" setu">若松</br>一般</br><span class='setu'>352 652 Ｌ         </span></td><td class=" setu">尼崎</br>一般</br><span class='setu'>3 5 462 5         </span></td><td class=" setu">平和島</br>一般</br><span class='setu'>5 352 26166       </span></td>
+			<th >3節<br />前</th><th rowspan="3">前走<br />場</br>成績</th>
+		</tr>
+		<tr>
+<td class=" setu">下関</br>一般</br><span class='setu'>45221 32          </span></td><td class=" setu">平和島</br>一般</br><span class='setu'>2 54554 6 3       </span></td><td class=" setu">唐津</br>一般</br><span class='setu'>5 336135          </span></td><td class=" setu">下関</br>一般</br><span class='setu'>6 446 62          </span></td><td class=" setu">鳴門</br>一般</br><span class='setu'>2 45565 54        </span></td><td class=" setu">福岡</br>一般</br><span class='setu'>565 426 4363      </span></td>
+			<th >2節<br />前</th>
+		</tr>
+		<tr>
+<td class=" setu">芦屋</br>ＧⅢ</br><span class='setu'>31215 354321      </span></td><td class=" setu">芦屋</br>ＧⅢ</br><span class='setu'>566 644 2 3       </span></td><td class=" setu">徳山</br>一般</br><span class='setu'>1 52412 4665      </span></td><td class=" setu">三国</br>一般</br><span class='setu'>5 646 556         </span></td><td class=" setu">宮島</br>一般</br><span class='setu'>6 646 56          </span></td><td class=" setu">大村</br>一般</br><span class='setu'>3   3515          </span></td>
+			<th >1節<br />前</th>
+		</tr>
+		<tr>
+<td class="">0.00</td><td class="">0.00</td><td class="">0.00</td><td class="">0.00</td><td class="">0.00</td><td class="">0.00</td>
+			<th colspan="2">事故率</th>
+		</tr>
+		<tr>
+<td class=""><a href="?day=20261207&amp;race=11">11R</a></td><td class=""><a href="?day=20261207&amp;race=07">7R</a></td><td class=""><a href="?day=20261207&amp;race=06">6R</a></td><td class=""><a href="?day=20261207&amp;race=09">9R</a></td><td class=""><a href="?day=20261207&amp;race=08">8R</a></td><td class=""><a href="?day=20261207&amp;race=10">10R</a></td>
+			<th colspan="2">早見</th>
+		</tr>
+	</table>
+<p style="padding:0"><font color="red">日刊予想</font>★ダントツ評価、◎1番評価、○2番評価、▲3番評価、△4番評価</p>
+	<!--<div align="right"><img src="/sp/images/icon/macour.png" alt="マクール独自情報とは" />
+        <a href="https://omurakyotei.jp/yosou/sp/macour/" target="_blank">マクール独自情報とは</a></div>-->
+        <p>レース予想サイトにつきましては、日刊スポーツが運営しております。</p><br />
+</div>
+
+                    <h2 class="lbl_yosou">予選得点率</h2>
+                    <div style="font-size:70%;">
+                            <table border="0" cellpadding="0" cellspacing="0" class="player_table_new data" style="padding:0;margin:0;">
+                                    <tr style="background-color:#FFFFFF;">
+                                            <th>枠</th>
+                                            <th>選手名</th>
+                                            <th>順位</th>
+                                            <th>得点率</th>                        
+                                    </tr>
+                    
+						<tr style="background-color:#FFFFFF; ">
+							<td  style='background-color:#FFFFFF;' >1</td>
+							<td style="text-align:left;">森雄利</td>
+							<td><font color="red">10位</font></td>
+                                                        <td>7.00</td>    
+						</tr>
+						<tr style="background-color:#E0E0E0; ">
+							<td  style='background-color:#333333;color:#FFFFFF;' >2</td>
+							<td style="text-align:left;">宮内由紀英</td>
+							<td><font color="red">31位</font></td>
+                                                        <td>4.00</td>    
+						</tr>
+						<tr style="background-color:#FADCDC; ">
+							<td  style='background-color:#DA0000;color:#FFFFFF;' >3</td>
+							<td style="text-align:left;">浦野海</td>
+							<td><font color="red">27位</font></td>
+                                                        <td>5.00</td>    
+						</tr>
+						<tr style="background-color:#D7E6FB; ">
+							<td  style='background-color:#005BE2;color:#FFFFFF;' >4</td>
+							<td style="text-align:left;">松田竜馬</td>
+							<td><font color="red">30位</font></td>
+                                                        <td>4.20</td>    
+						</tr>
+						<tr style="background-color:#FFF5D6; ">
+							<td  style='background-color:#FFCC33;color:#FFFFFF;' >5</td>
+							<td style="text-align:left;">近藤稔也</td>
+							<td><font color="red">35位</font></td>
+                                                        <td>3.40</td>    
+						</tr>
+						<tr style="background-color:#D6EBD6; ">
+							<td  style='background-color:#339933;color:#FFFFFF;' >6</td>
+							<td style="text-align:left;">山本浩輔</td>
+							<td><font color="red">5位</font></td>
+                                                        <td>7.80</td>    
+						</tr>
+                            </table>
+                            <div align="right" class="linkspbtn tenji_time_info">
+                                    <a href="/yosou/sp/sankou/point/?day=20261207" target="_blank" class="ui-link" data-ajax="false"> 予選得点率ランキング</a>
+                            </div>
+                    </div>
+                    <br />                    </div>
+<!-- syussou -->
+
+<!-- comment コメントモーター評価 -->
+                    <div class="bkcolor_2">    
+                        <div class="title_btn">
+                            <h1 id="comment">選手コメント・モーター評価</h1>
+                            <div class="lblracebody">
+                                <div class="linkspbtn single_btn">
+                                     <a href="./?day=20261207&id=16#comment">更新</a>                                 </div>
+                            </div>
+                        </div>                        
+                        
+				
+				<table border="0" cellpadding="0" cellspacing="0" class="data chokuzen " style="margin:0;">
+					<tr>
+						<th>枠</th>
+						<th>選手名</th>
+                                                						<th colspan="2">M評価(記者)</th>
+						<th>出足</th>
+						<th>伸足</th>
+						<th>回足</th>
+
+					</tr>
+				
+	<tr class="">
+		<td class="waku1" rowspan="2">1</td>
+		<td class="waku1">森    雄 利</td>
+
+		<td><strong>5点</strong></td>
+		<td><a href="/sp/boat/motor_d.php?key=72" target="_blank">72号機</a></td>
+		<td class="sp_hyoka">○</td>
+		<td class="sp_hyoka">◎</td>
+		<td class="sp_hyoka">○</td>
+
+	</tr>
+
+	<tr class="">
+		<td colspan="6" style="text-align:left;">
+		グリップを落とさずに行き足を求めたい。<br />
+		<a href="/yosou/sp/sankou/comment/past.php?num=5309&day=20261207">過去のコメント</a>
+		</td>
+	</tr>
+						
+	<tr class="">
+		<td class="waku2" rowspan="2">2</td>
+		<td class="waku2">宮 内  由紀英</td>
+
+		<td><strong>4点</strong></td>
+		<td><a href="/sp/boat/motor_d.php?key=78" target="_blank">78号機</a></td>
+		<td class="sp_hyoka">○</td>
+		<td class="sp_hyoka">○</td>
+		<td class="sp_hyoka">○</td>
+
+	</tr>
+
+	<tr class="">
+		<td colspan="6" style="text-align:left;">
+		普通くらい。安定板が外れたら回転も上がってくれるはず。<br />
+		<a href="/yosou/sp/sankou/comment/past.php?num=3293&day=20261207">過去のコメント</a>
+		</td>
+	</tr>
+						
+	<tr class="">
+		<td class="waku3" rowspan="2">3</td>
+		<td class="waku3">浦 野    海</td>
+
+		<td><strong>3点</strong></td>
+		<td><a href="/sp/boat/motor_d.php?key=40" target="_blank">40号機</a></td>
+		<td class="sp_hyoka">○</td>
+		<td class="sp_hyoka">○</td>
+		<td class="sp_hyoka">△</td>
+
+	</tr>
+
+	<tr class="">
+		<td colspan="6" style="text-align:left;">
+		新ペラに換わってもあまり良くないのは変わらない。<br />
+		<a href="/yosou/sp/sankou/comment/past.php?num=5093&day=20261207">過去のコメント</a>
+		</td>
+	</tr>
+						
+	<tr class="">
+		<td class="waku4" rowspan="2">4</td>
+		<td class="waku4">松 田  竜 馬</td>
+
+		<td><strong>3点</strong></td>
+		<td><a href="/sp/boat/motor_d.php?key=75" target="_blank">75号機</a></td>
+		<td class="sp_hyoka">○</td>
+		<td class="sp_hyoka">△</td>
+		<td class="sp_hyoka">○</td>
+
+	</tr>
+
+	<tr class="">
+		<td colspan="6" style="text-align:left;">
+		下がっていたし道中も乗れる感じがなかった。<br />
+		<a href="/yosou/sp/sankou/comment/past.php?num=4336&day=20261207">過去のコメント</a>
+		</td>
+	</tr>
+						
+	<tr class="">
+		<td class="waku5" rowspan="2">5</td>
+		<td class="waku5">近 藤  稔 也</td>
+
+		<td><strong>3点</strong></td>
+		<td><a href="/sp/boat/motor_d.php?key=54" target="_blank">54号機</a></td>
+		<td class="sp_hyoka">△</td>
+		<td class="sp_hyoka">○</td>
+		<td class="sp_hyoka">○</td>
+
+	</tr>
+
+	<tr class="">
+		<td colspan="6" style="text-align:left;">
+		出足がない。直線は普通くらいはある。<br />
+		<a href="/yosou/sp/sankou/comment/past.php?num=3477&day=20261207">過去のコメント</a>
+		</td>
+	</tr>
+						
+	<tr class="">
+		<td class="waku6" rowspan="2">6</td>
+		<td class="waku6">山 本  浩 輔</td>
+
+		<td><strong>5点</strong></td>
+		<td><a href="/sp/boat/motor_d.php?key=30" target="_blank">30号機</a></td>
+		<td class="sp_hyoka">◎</td>
+		<td class="sp_hyoka">○</td>
+		<td class="sp_hyoka">○</td>
+
+	</tr>
+
+	<tr class="">
+		<td colspan="6" style="text-align:left;">
+		ペラ調整して正解でした。回ってからグイッと出ていった。<br />
+		<a href="/yosou/sp/sankou/comment/past.php?num=4004&day=20261207">過去のコメント</a>
+		</td>
+	</tr>
+										</table>
+				<p class="alertcomment" style="margin-top:0px;">※赤文字は当日コメントです。</p>
+				<p class="alertcomment" style="margin-top:0px;">※モーター評価は1〜7の7段階。</p>
+				<p class="alertcomment" style="padding-bottom:10px;">モーター評価は日刊スポーツ大村番記者によるものです。<p>                    </div> 
+                    <!-- chokuzen -->
+
+<!-- comment yosoucomment -->                 
+                    <div class="bkcolor_1">
+                        <div id="yosoucomment">
+                            <div class="title_btn">
+                                <h1>記者の前日予想</h1>
+                                <div class="lblracebody">
+                                     <a href="./?day=20261207&id=16#yosoucomment">更新</a>                                 </div>
+                            </div>                    
+                                            
+
+	<ul data-role="listview" data-inset="true" class="secondbox">
+		<li class="tinymce">　仕上がりいい森のイン戦に期待。浦野は迷わず握って勝負。山本は最内伸ばして</li>
+		<li><b>本命度:80%／イン逃げ率：80%／進入枠なり率：80%</b></li>
+		<li>進入予想<br />
+			<table border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td>内</td>
+<td><img src="/yosou/images/1go.gif"></td><td><img src="/yosou/images/2go.gif"></td><td><img src="/yosou/images/3go.gif"></td><td><img src="/yosou/images/4go.gif"></td><td><img src="/yosou/images/5go.gif"></td><td><img src="/yosou/images/6go.gif"></td>
+					<td>外</td>
+				</tr>
+				<tr>
+					<td> </td>
+<td><img src="/yosou/images/S.gif"></td><td><img src="/yosou/images/S.gif"></td><td><img src="/yosou/images/S.gif"></td><td><img src="/yosou/images/D.gif"></td><td><img src="/yosou/images/D.gif"></td><td><img src="/yosou/images/D.gif"></td>
+					<td> </td>
+				</tr>
+			</table>
+		</li>
+	</ul>
+
+				                        </div>
+                        <!-- comment 買目ねらい目 --> 
+                        
+					<h3 class="lbl_neraime">狙い目</h3>
+					<div id="nerai" class="clearfix">
+						<table cellpadding="0" cellspacing="0" class="tbl_nerai1">
+<tr><td><img src="/images/common/3.gif" alt="" /></td><td><img src="/images/common/1-.gif" alt="" /></td><td><img src="/images/common/5.gif" alt="" /></td><td><img src="/images/common/1-.gif" alt="" /></td><td><img src="/images/common/zen.gif" alt="" /></td></tr>
+</table>
+						<table cellpadding="0" cellspacing="0" class="tbl_nerai2">
+<tr><td><img src="/images/common/3.gif" alt="" /></td><td><img src="/images/common/1-.gif" alt="" /></td><td><img src="/images/common/6.gif" alt="" /></td><td><img src="/images/common/1-.gif" alt="" /></td><td><img src="/images/common/zen.gif" alt="" /></td></tr>
+</table>
+					</div>
+				                    </div>    
+<!-- comment yosoucomment --> 
+
+<!-- cyokuzenyosou --> 
+                    <div class="tinymce">
+                        <div  class="bkcolor_2">
+                            <br /><h1 id='cyokuzen'>直前予想・展示情報</h1><p>展示航走終了後から開始いたします。<br />公開までしばらくお待ちください。
+<!-- 20210805 add --><br />※レース予想サイトにつきましては、日刊スポーツが運営しております。
+</p>
+<!--<p><a href="./?day=20190625">予想サイトサンプルを見る</a></p>-->                        </div>
+                    </div>
+<!-- cyokuzenyosou --> 
+
+<!-- wakuban -->
+                                        <div class="bkcolor_1"> 
+                        <!-- 全国枠番別成績 -->
+                        <h1 id='course_score'>全国コース別成績</h1>
+                        <table border="0" cellpadding="0" cellspacing="0" class="data tblteicolor tblcenter" id="tblcomment"><tr class="header">
+                        <th rowspan="2" nowrap="nowrap" style="width:4%;text-align:center;">枠</th>
+                        <th colspan="3" style="text-align:center;" class="chaku1">
+                        <span class="chaku1color">■</span>１着率<span class="chaku2color">■</span>２着率<span class="chaku3color">■</span>３着率<span class="chakucolor_other">■</span>その他</th>
+                        <!--<th rowspan="2" style="text-align:center;" class="kaisu">進入<br>回数</th>-->
+                        </tr>
+                        <tr>
+                        <th style="text-align:center;" class="sanren">コース別<br>３連率</th>
+                        <th style="text-align:center;" class="avrst">コース別<br>平均ST</th>
+                        <th style="text-align:center;" class="avrst_rank">コース別<br>平均ST順位</th>                        
+                        </tr><tr><th rowspan="2" class="waku1">1</th><td colspan="3" class="progress"><div class="table1_progress2"><div class="table1_progress2Bar"><span class="is-progress" style="width: 37.5%">
+                                    <span class="is-progress1" style="width:100%">37</span>
+                                    </span><span class="is-progress" style="width: 25.0%">
+                                    <span class="is-progress2" style="width:100%">25</span>
+                                    </span><span class="is-progress" style="width: 0.0%">
+                                    <span class="is-progress3" style="width:100%">0</span>
+                                    </span><span class="is-progress" style="width: 37.5%">
+                                    <span class="is-progress4" style="width:100%">37</span>
+                                    </span></div>
+                                <!-- /.table1_progress2Bar -->
+                                </div>
+                                <!-- /.table1_progress2 -->
+                                </td><tr><td class="tei1">62.5%</td><td class="tei1">0.13</td><td class="tei1">2.80</td></tr>
+                                    <tr><td colspan="6" style="height:1px; padding:0;"></td></tr><tr><th rowspan="2" class="waku2">2</th><td colspan="3" class="progress"><div class="table1_progress2"><div class="table1_progress2Bar"><span class="is-progress" style="width: 0.0%">
+                                    <span class="is-progress1" style="width:100%">0</span>
+                                    </span><span class="is-progress" style="width: 20.0%">
+                                    <span class="is-progress2" style="width:100%">20</span>
+                                    </span><span class="is-progress" style="width: 20.0%">
+                                    <span class="is-progress3" style="width:100%">20</span>
+                                    </span><span class="is-progress" style="width: 60%">
+                                    <span class="is-progress4" style="width:100%">60</span>
+                                    </span></div>
+                                <!-- /.table1_progress2Bar -->
+                                </div>
+                                <!-- /.table1_progress2 -->
+                                </td><tr><td class="tei2">40.0%</td><td class="tei2">0.19</td><td class="tei2">4.10</td></tr>
+                                    <tr><td colspan="6" style="height:1px; padding:0;"></td></tr><tr><th rowspan="2" class="waku3">3</th><td colspan="3" class="progress"><div class="table1_progress2"><div class="table1_progress2Bar"><span class="is-progress" style="width: 0.0%">
+                                    <span class="is-progress1" style="width:100%">0</span>
+                                    </span><span class="is-progress" style="width: 26.7%">
+                                    <span class="is-progress2" style="width:100%">26</span>
+                                    </span><span class="is-progress" style="width: 6.7%">
+                                    <span class="is-progress3" style="width:100%">6</span>
+                                    </span><span class="is-progress" style="width: 66.6%">
+                                    <span class="is-progress4" style="width:100%">66</span>
+                                    </span></div>
+                                <!-- /.table1_progress2Bar -->
+                                </div>
+                                <!-- /.table1_progress2 -->
+                                </td><tr><td class="tei3">33.3%</td><td class="tei3">0.13</td><td class="tei3">2.90</td></tr>
+                                    <tr><td colspan="6" style="height:1px; padding:0;"></td></tr><tr><th rowspan="2" class="waku4">4</th><td colspan="3" class="progress"><div class="table1_progress2"><div class="table1_progress2Bar"><span class="is-progress" style="width: 6.7%">
+                                    <span class="is-progress1" style="width:100%">6</span>
+                                    </span><span class="is-progress" style="width: 26.7%">
+                                    <span class="is-progress2" style="width:100%">26</span>
+                                    </span><span class="is-progress" style="width: 13.3%">
+                                    <span class="is-progress3" style="width:100%">13</span>
+                                    </span><span class="is-progress" style="width: 53.3%">
+                                    <span class="is-progress4" style="width:100%">53</span>
+                                    </span></div>
+                                <!-- /.table1_progress2Bar -->
+                                </div>
+                                <!-- /.table1_progress2 -->
+                                </td><tr><td class="tei4">46.7%</td><td class="tei4">0.18</td><td class="tei4">3.30</td></tr>
+                                    <tr><td colspan="6" style="height:1px; padding:0;"></td></tr><tr><th rowspan="2" class="waku5">5</th><td colspan="3" class="progress"><div class="table1_progress2"><div class="table1_progress2Bar"><span class="is-progress" style="width: 0.0%">
+                                    <span class="is-progress1" style="width:100%">0</span>
+                                    </span><span class="is-progress" style="width: 5.6%">
+                                    <span class="is-progress2" style="width:100%">5</span>
+                                    </span><span class="is-progress" style="width: 33.3%">
+                                    <span class="is-progress3" style="width:100%">33</span>
+                                    </span><span class="is-progress" style="width: 61.1%">
+                                    <span class="is-progress4" style="width:100%">61</span>
+                                    </span></div>
+                                <!-- /.table1_progress2Bar -->
+                                </div>
+                                <!-- /.table1_progress2 -->
+                                </td><tr><td class="tei5">38.9%</td><td class="tei5">0.18</td><td class="tei5">3.30</td></tr>
+                                    <tr><td colspan="6" style="height:1px; padding:0;"></td></tr><tr><th rowspan="2" class="waku6">6</th><td colspan="3" class="progress"><div class="table1_progress2"><div class="table1_progress2Bar"><span class="is-progress" style="width: 0.0%">
+                                    <span class="is-progress1" style="width:100%">0</span>
+                                    </span><span class="is-progress" style="width: 8.3%">
+                                    <span class="is-progress2" style="width:100%">8</span>
+                                    </span><span class="is-progress" style="width: 8.3%">
+                                    <span class="is-progress3" style="width:100%">8</span>
+                                    </span><span class="is-progress" style="width: 83.4%">
+                                    <span class="is-progress4" style="width:100%">83</span>
+                                    </span></div>
+                                <!-- /.table1_progress2Bar -->
+                                </div>
+                                <!-- /.table1_progress2 -->
+                                </td><tr><td class="tei6">16.7%</td><td class="tei6">0.20</td><td class="tei6">4.20</td></tr>
+                                    <tr><td colspan="6" style="height:1px; padding:0;"></td></tr></table><table border='0' cellpadding='0' cellspacing='0' class='data tblteicolor tblcenter' id='tblcomment'><tr><td class='waku1 waku'>1</td><td class='waku1 name'>森雄利</td><td class='waku2 waku'>2</td><td class='waku2 name'>宮内由紀英</td><td class='waku3 waku'>3</td><td class='waku3 name'>浦野海</td></tr><tr><td class='waku4 waku'>4</td><td class='waku4 name'>松田竜馬</td><td class='waku5 waku'>5</td><td class='waku5 name'>近藤稔也</td><td class='waku6 waku'>6</td><td class='waku6 name'>山本浩輔</td></tr></table><p>※上記の値は2025年11月1日～2026年4月30日の値<br>※1着率、2着率、3着率、その他は小数部分を四捨五入した値<br>※コース別３連率、コース別平均ST、コース別平均ST順位はそれぞれの枠番における値</p>                    </div>
+<!-- wakuban -->
+
+<!-- wakuban10 -->
+                                        <div class="bkcolor_1"> 
+                        <!-- 枠番別過去10走成績 -->
+                        <h1 id='course_score'>枠番別過去10走データ</h1>
+                        <div class="waku_seiseki">
+                            
+<table border="0" cellpadding="0" cellspacing="0" id="result10" class="data tblteicolor tblcenter" id="tblcomment">
+    <tbody>
+        <tr>
+            <th nowrap="nowrap">枠番</th>
+            <th nowrap="nowrap">選手名</th>
+            <th class="sou is_sp_hdn"></th>
+            <th class="sou">10走</th>
+            <th class="sou">9走</th>
+            <th class="sou">8走</th>
+            <th class="sou">7走</th>
+            <th class="sou">6走</th>
+            <th class="sou">5走</th>
+            <th class="sou">4走</th>
+            <th class="sou">3走</th>
+            <th class="sou">2走</th>
+            <th class="sou">1走</th>
+            <th nowrap="nowrap">枠番<br>勝率</th>
+            <th nowrap="nowrap">枠番<br>平均ST</th>
+        </tr>
+
+        <tr >
+            <th class="tei1" rowspan="3">1</th>
+            <td class="tei1 PlayerNameTD" nowrap="nowrap" rowspan="3"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=5309" target="_blank">森 雄利</a></td>
+            <td class="tei t_name is_sp_hdn" style="">コース</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" style="">&nbsp;</td>
+            <td class="tei1" nowrap="nowrap" rowspan="3">5.70</td>
+            <td class="tei1" nowrap="nowrap" rowspan="3">.15</td>
+        </tr>
+        <tr >
+            <td class="t_name is_sp_hdn" style="">着順</td>
+            <td class="chaku7" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">２</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">３</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">１</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">２</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">１</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">１</span></td>
+        </tr>
+        <tr>
+            <td class="t_name is_sp_hdn" style="">ST</td>
+            <td class="" style=""><span class="st_txt">13</span></td>
+            <td class="" style=""><span class="st_txt">06</span></td>
+            <td class="" style=""><span class="st_txt">12</span></td>
+            <td class="" style=""><span class="st_txt">20</span></td>
+            <td class="" style=""><span class="st_txt">09</span></td>
+            <td class="" style=""><span class="st_txt">38</span></td>
+            <td class="" style=""><span class="st_txt">17</span></td>
+            <td class="" style=""><span class="st_txt">19</span></td>
+            <td class="" style=""><span class="st_txt">09</span></td>
+            <td class="" style=""><span class="st_txt">10</span></td>
+        </tr>
+
+        <tr >
+            <th class="tei2" rowspan="3">2</th>
+            <td class="tei2 PlayerNameTD" nowrap="nowrap" rowspan="3"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=3293" target="_blank">宮内 由紀英</a></td>
+            <td class="tei t_name is_sp_hdn" style="">コース</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" style="">&nbsp;</td>
+            <td class="tei2" nowrap="nowrap" rowspan="3">4.30</td>
+            <td class="tei2" nowrap="nowrap" rowspan="3">.21</td>
+        </tr>
+        <tr >
+            <td class="t_name is_sp_hdn" style="">着順</td>
+            <td class="chaku4" style=""><span class="chaku_txt">２</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">３</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">２</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">３</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+        </tr>
+        <tr>
+            <td class="t_name is_sp_hdn" style="">ST</td>
+            <td class="" style=""><span class="st_txt">11</span></td>
+            <td class="" style=""><span class="st_txt">31</span></td>
+            <td class="" style=""><span class="st_txt">26</span></td>
+            <td class="" style=""><span class="st_txt">20</span></td>
+            <td class="" style=""><span class="st_txt">23</span></td>
+            <td class="" style=""><span class="st_txt">22</span></td>
+            <td class="" style=""><span class="st_txt">24</span></td>
+            <td class="" style=""><span class="st_txt">17</span></td>
+            <td class="" style=""><span class="st_txt">19</span></td>
+            <td class="" style=""><span class="st_txt">20</span></td>
+        </tr>
+
+        <tr >
+            <th class="tei3" rowspan="3">3</th>
+            <td class="tei3 PlayerNameTD" nowrap="nowrap" rowspan="3"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=5093" target="_blank">浦野 海</a></td>
+            <td class="tei t_name is_sp_hdn" style="">コース</td>
+            <td class="tei3" style="">&nbsp;</td>
+            <td class="tei3" style="">&nbsp;</td>
+            <td class="tei3" style="">&nbsp;</td>
+            <td class="tei3" style=""><span class="waku_txt">5</span></td>
+            <td class="tei3" style="">&nbsp;</td>
+            <td class="tei3" style="">&nbsp;</td>
+            <td class="tei3" style="">&nbsp;</td>
+            <td class="tei3" style=""><span class="waku_txt">6</span></td>
+            <td class="tei3" style="">&nbsp;</td>
+            <td class="tei3" style="">&nbsp;</td>
+            <td class="tei3" nowrap="nowrap" rowspan="3">3.40</td>
+            <td class="tei3" nowrap="nowrap" rowspan="3">.20</td>
+        </tr>
+        <tr >
+            <td class="t_name is_sp_hdn" style="">着順</td>
+            <td class="chaku4" style=""><span class="chaku_txt">３</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g chaku_sp2">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">３</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">３</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+        </tr>
+        <tr>
+            <td class="t_name is_sp_hdn" style="">ST</td>
+            <td class="" style=""><span class="st_txt">20</span></td>
+            <td class="" style=""><span class="st_txt">29</span></td>
+            <td class="" style=""><span class="st_txt">21</span></td>
+            <td class="" style=""><span class="st_txt">08</span></td>
+            <td class="" style=""><span class="st_txt">17</span></td>
+            <td class="" style=""><span class="st_txt">18</span></td>
+            <td class="" style=""><span class="st_txt">16</span></td>
+            <td class="" style=""><span class="st_txt">28</span></td>
+            <td class="" style=""><span class="st_txt">25</span></td>
+            <td class="" style=""><span class="st_txt">19</span></td>
+        </tr>
+
+        <tr >
+            <th class="tei4" rowspan="3">4</th>
+            <td class="tei4 PlayerNameTD" nowrap="nowrap" rowspan="3"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=4336" target="_blank">松田 竜馬</a></td>
+            <td class="tei t_name is_sp_hdn" style="">コース</td>
+            <td class="tei4" style="">&nbsp;</td>
+            <td class="tei4" style="">&nbsp;</td>
+            <td class="tei4" style="">&nbsp;</td>
+            <td class="tei4" style="">&nbsp;</td>
+            <td class="tei4" style="">&nbsp;</td>
+            <td class="tei4" style="">&nbsp;</td>
+            <td class="tei4" style=""><span class="waku_txt">5</span></td>
+            <td class="tei4" style="">&nbsp;</td>
+            <td class="tei4" style="">&nbsp;</td>
+            <td class="tei4" style="">&nbsp;</td>
+            <td class="tei4" nowrap="nowrap" rowspan="3">4.30</td>
+            <td class="tei4" nowrap="nowrap" rowspan="3">.16</td>
+        </tr>
+        <tr >
+            <td class="t_name is_sp_hdn" style="">着順</td>
+            <td class="chaku4" style=""><span class="chaku_txt">３</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g chaku_sp2">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">３</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">２</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+        </tr>
+        <tr>
+            <td class="t_name is_sp_hdn" style="">ST</td>
+            <td class="" style=""><span class="st_txt">15</span></td>
+            <td class="" style=""><span class="st_txt">16</span></td>
+            <td class="" style=""><span class="st_txt">17</span></td>
+            <td class="" style=""><span class="st_txt">21</span></td>
+            <td class="" style=""><span class="st_txt">09</span></td>
+            <td class="" style=""><span class="st_txt">18</span></td>
+            <td class="" style=""><span class="st_txt">15</span></td>
+            <td class="" style=""><span class="st_txt">16</span></td>
+            <td class="" style=""><span class="st_txt">14</span></td>
+            <td class="" style=""><span class="st_txt">15</span></td>
+        </tr>
+
+        <tr >
+            <th class="tei5" rowspan="3">5</th>
+            <td class="tei5 PlayerNameTD" nowrap="nowrap" rowspan="3"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=3477" target="_blank">近藤 稔也</a></td>
+            <td class="tei t_name is_sp_hdn" style="">コース</td>
+            <td class="tei5" style="">&nbsp;</td>
+            <td class="tei5" style="">&nbsp;</td>
+            <td class="tei5" style="">&nbsp;</td>
+            <td class="tei5" style="">&nbsp;</td>
+            <td class="tei5" style="">&nbsp;</td>
+            <td class="tei5" style="">&nbsp;</td>
+            <td class="tei5" style="">&nbsp;</td>
+            <td class="tei5" style="">&nbsp;</td>
+            <td class="tei5" style="">&nbsp;</td>
+            <td class="tei5" style=""><span class="waku_txt">4</span></td>
+            <td class="tei5" nowrap="nowrap" rowspan="3">2.80</td>
+            <td class="tei5" nowrap="nowrap" rowspan="3">.19</td>
+        </tr>
+        <tr >
+            <td class="t_name is_sp_hdn" style="">着順</td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">２</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku11" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+        </tr>
+        <tr>
+            <td class="t_name is_sp_hdn" style="">ST</td>
+            <td class="" style=""><span class="st_txt">13</span></td>
+            <td class="" style=""><span class="st_txt">24</span></td>
+            <td class="" style=""><span class="st_txt">22</span></td>
+            <td class="" style=""><span class="st_txt">23</span></td>
+            <td class="" style=""><span class="st_txt">16</span></td>
+            <td class="" style=""><span class="st_txt">24</span></td>
+            <td class="" style=""><span class="st_txt">14</span></td>
+            <td class="" style=""><span class="st_txt">14</span></td>
+            <td class="" style=""><span class="st_txt">21</span></td>
+            <td class="" style=""><span class="st_txt">21</span></td>
+        </tr>
+
+        <tr >
+            <th class="tei6" rowspan="3">6</th>
+            <td class="tei6 PlayerNameTD" nowrap="nowrap" rowspan="3"><a href="https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=4004" target="_blank">山本 浩輔</a></td>
+            <td class="tei t_name is_sp_hdn" style="">コース</td>
+            <td class="tei6" style="">&nbsp;</td>
+            <td class="tei6" style="">&nbsp;</td>
+            <td class="tei6" style="">&nbsp;</td>
+            <td class="tei6" style="">&nbsp;</td>
+            <td class="tei6" style=""><span class="waku_txt">4</span></td>
+            <td class="tei6" style="">&nbsp;</td>
+            <td class="tei6" style=""><span class="waku_txt">5</span></td>
+            <td class="tei6" style="">&nbsp;</td>
+            <td class="tei6" style="">&nbsp;</td>
+            <td class="tei6" style="">&nbsp;</td>
+            <td class="tei6" nowrap="nowrap" rowspan="3">3.40</td>
+            <td class="tei6" nowrap="nowrap" rowspan="3">.19</td>
+        </tr>
+        <tr >
+            <td class="t_name is_sp_hdn" style="">着順</td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g chaku_sp2">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g chaku_sp2">６</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">３</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt">２</span></td>
+            <td class="chaku11" style=""><span class="chaku_txt chaku_g">５</span></td>
+            <td class="chaku4" style=""><span class="chaku_txt chaku_g">４</span></td>
+        </tr>
+        <tr>
+            <td class="t_name is_sp_hdn" style="">ST</td>
+            <td class="" style=""><span class="st_txt">20</span></td>
+            <td class="" style=""><span class="st_txt">16</span></td>
+            <td class="" style=""><span class="st_txt">17</span></td>
+            <td class="" style=""><span class="st_txt">27</span></td>
+            <td class="" style=""><span class="st_txt">32</span></td>
+            <td class="" style=""><span class="st_txt">18</span></td>
+            <td class="" style=""><span class="st_txt">20</span></td>
+            <td class="" style=""><span class="st_txt">10</span></td>
+            <td class="" style=""><span class="st_txt">14</span></td>
+            <td class="" style=""><span class="st_txt">11</span></td>
+        </tr>
+
+</tbody></table>
+<div class="result10text">★上記は2023年11月01日～2026年12月06日までの集計データです。<br>
+    上から、コース·着順·STです。
+</div> 
+
+			    <div class="result10waku"><div class="result10item"><span class="waku_3 waku_txt">1</span>→コース(数字非表示は枠どおり)<br><span class="chaku_bg chaku_txt">1</span>→着順<span class="chaku_bg chaku_txt chaku_sp1">1</span>→優勝戦<span class="chaku_bg chaku_txt chaku_sp2">1</span>→準優勝戦<br><span class="waku_grade chaku_txt waku_txt">1</span>→G2以上は紫マス</div><div class="result10text">※枠番別勝率についての計算ルールは以下の通りです。<br><p style="padding-left:1rem;">F・転・落・エ・失・妨　→　出走回数に含める<br>欠・L・不・沈　→　出走回数に含めない</p>※選責、選外は加味しておりません。</div></div>                        </div>
+                    </div>
+<!-- wakuban10 -->
+
+<!-- odds -->
+                    <div class="bkcolor_2">
+                        <h1 id="odds">オッズ</h1>
+                        <div class="lblracebody">
+                            						<div id="rece_link" style="margin:10px 0;">
+							<div data-role="controlgroup" data-type="horizontal">
+								<form method="post" action="./" >
+								<a href="./?day=20261207&amp;race=01&odds=1#odds" data-role="button" data-icon="arrow-l">前ﾚｰｽ</a>
+								<select name="race" data-inline="true" onchange="Jump(this)"><option value="1">1R</option><option value="2" selected>2R</option><option value="3">3R</option><option value="4">4R</option><option value="5">5R</option><option value="6">6R</option><option value="7">7R</option><option value="8">8R</option><option value="9">9R</option><option value="10">10R</option><option value="11">11R</option><option value="12">12R</option><input type="hidden" name="day" value="20261207"></select>
+								<a href="./?day=20261207&amp;race=03&odds=1#odds" data-role="button" data-icon="arrow-r">次ﾚｰｽ</a>
+								</form>
+							</div>
+						</div>
+
+						<div id="vote_link" class="linkspbtn">
+							<div class='time'>締切時間<br><span class="simekirijikan">15:40</span></div>　 <a href="./?day=20261207&id=16&odds=1#odds">更新</a> 
+						</div>
+
+
+                        </div>
+
+                        [3連単] [<a href='./?day=20261207&race=02&odds=2#odds' data-ajax='false'>2連単･複</a>] [<a href='./?day=20261207&race=02&odds=3#odds' data-ajax='false'>3連複･拡連複･単･複</a>]                        <p class="lastdate">最終更新日：15:27</p>
+
+<div id="tbloddsrt3">
+	<p class="lblname">3連単</p>
+		<table cellpadding="0" cellspacing="0" class="tblodds_full" style="margin-bottom:10px;">
+		<tr>
+<td>
+<table cellpadding="0" cellspacing="0">
+	<tr>
+		<td class="tei1" style="vertical-align:middle;height:30px;">1</td>
+		<!--<td class="tei1 playercell" colspan="2" style="vertical-align:middle;height:30px;">森雄利</td>-->
+		<td class="tei1 playercell" colspan="2" style="vertical-align:middle;height:30px;">
+                    <span class="odds_text5">森雄利</span></td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei2">2</td>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">15.9</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">28.2</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">53.0</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">23.1</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei3">3</td>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">23.3</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">16.1</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">38.1</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">20.3</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei4">4</td>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">27.7</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">25.9</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">35.7</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">16.8</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei5">5</td>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">96.4</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">72.3</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">77.6</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">52.5</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei6">6</td>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">34.7</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">31.6</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">19.2</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">63.0</td>
+	</tr>
+
+</table>
+</td>
+<td>
+<table cellpadding="0" cellspacing="0">
+	<tr>
+		<td class="tei2" style="vertical-align:middle;height:30px;">2</td>
+		<!--<td class="tei2 playercell" colspan="2" style="vertical-align:middle;height:30px;">宮内由紀英</td>-->
+		<td class="tei2 playercell" colspan="2" style="vertical-align:middle;height:30px;">
+                    <span class="odds_text5">宮内由紀英</span></td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei1">1</td>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">64.9</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">60.0</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">76.6</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">42.7</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei3">3</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">82.6</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">144.6</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">176.7</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">303.0</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei4">4</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">113.6</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">219.4</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">67.6</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">235.6</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei5">5</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">244.7</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">424.2</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">212.1</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">374.3</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei6">6</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">181.8</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">424.2</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">227.2</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">219.4</td>
+	</tr>
+
+</table>
+</td>
+<td>
+<table cellpadding="0" cellspacing="0">
+	<tr>
+		<td class="tei3" style="vertical-align:middle;height:30px;">3</td>
+		<!--<td class="tei3 playercell" colspan="2" style="vertical-align:middle;height:30px;">浦野海</td>-->
+		<td class="tei3 playercell" colspan="2" style="vertical-align:middle;height:30px;">
+                    <span class="odds_text5">浦野海</span></td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei1">1</td>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">48.9</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">31.0</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">68.4</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">44.8</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei2">2</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">83.7</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">163.1</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">227.2</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">276.6</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei4">4</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">113.6</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">163.1</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">167.4</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">135.3</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei5">5</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">265.1</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">454.5</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">205.2</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">353.5</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei6">6</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">127.2</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">265.1</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">122.3</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">374.3</td>
+	</tr>
+
+</table>
+</td>
+		</tr>
+</table>
+	<table cellpadding="0" cellspacing="0" class="tblodds_full" style="margin-bottom:10px;">
+		<tr>
+<td>
+<table cellpadding="0" cellspacing="0">
+	<tr>
+		<td class="tei4" style="vertical-align:middle;height:30px;">4</td>
+		<!--<td class="tei4 playercell" colspan="2" style="vertical-align:middle;height:30px;">松田竜馬</td>-->
+		<td class="tei4 playercell" colspan="2" style="vertical-align:middle;height:30px;">
+                    <span class="odds_text5">松田竜馬</span></td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei1">1</td>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">113.6</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">90.9</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">106.0</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">68.4</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei2">2</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">176.7</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">122.3</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">155.2</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">107.8</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei3">3</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">147.9</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">254.5</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">289.2</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">124.7</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei5">5</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">151.5</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">187.1</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">212.1</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">135.3</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei6">6</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">61.1</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">176.7</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">122.3</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">163.1</td>
+	</tr>
+
+</table>
+</td>
+<td>
+<table cellpadding="0" cellspacing="0">
+	<tr>
+		<td class="tei5" style="vertical-align:middle;height:30px;">5</td>
+		<!--<td class="tei5 playercell" colspan="2" style="vertical-align:middle;height:30px;">近藤稔也</td>-->
+		<td class="tei5 playercell" colspan="2" style="vertical-align:middle;height:30px;">
+                    <span class="odds_text5">近藤稔也</span></td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei1">1</td>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">244.7</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">235.6</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">289.2</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">151.5</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei2">2</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">636.3</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">530.3</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">254.5</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">636.3</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei3">3</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">707.0</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">530.3</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">303.0</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">530.3</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei4">4</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">424.2</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">353.5</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">318.1</td>
+	</tr>
+	<tr>
+		<td class="tei6">6</td>
+		<td class="oddsitem usuiline">289.2</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei6">6</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">219.4</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">909.1</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">530.3</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">578.5</td>
+	</tr>
+
+</table>
+</td>
+<td>
+<table cellpadding="0" cellspacing="0">
+	<tr>
+		<td class="tei6" style="vertical-align:middle;height:30px;">6</td>
+		<!--<td class="tei6 playercell" colspan="2" style="vertical-align:middle;height:30px;">山本浩輔</td>-->
+		<td class="tei6 playercell" colspan="2" style="vertical-align:middle;height:30px;">
+                    <span class="odds_text5">山本浩輔</span></td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei1">1</td>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">97.9</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">65.6</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">106.0</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">198.8</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei2">2</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">155.2</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">374.3</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">353.5</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">374.3</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei3">3</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">187.1</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">454.5</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">198.8</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">454.5</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei4">4</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">147.9</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">254.5</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">227.2</td>
+	</tr>
+	<tr>
+		<td class="tei5">5</td>
+		<td class="oddsitem usuiline">289.2</td>
+	</tr>
+	<tr>
+		<td rowspan="4" class="tei5">5</td>
+		<td class="tei1">1</td>
+		<td class="oddsitem usuiline">530.3</td>
+	</tr>
+	<tr>
+		<td class="tei2">2</td>
+		<td class="oddsitem usuiline">707.0</td>
+	</tr>
+	<tr>
+		<td class="tei3">3</td>
+		<td class="oddsitem usuiline">636.3</td>
+	</tr>
+	<tr>
+		<td class="tei4">4</td>
+		<td class="oddsitem usuiline">578.5</td>
+	</tr>
+
+</table>
+</td>
+		</tr>
+</table>
+
+</div>
+<div class="alertmoji">
+※締切時オッズは、発売票数の集計が完了した時点でのオッズを表示しています。<br />
+<span style="color:red;">レース開始後の返還欠場等によるオッズの変動は反映されません。</span> 
+</div>
+                    </div>
+
+<!-- odds -->
+
+
+				<!-- <div class="tinymce">
+									</div>-->
+										<!-- 全国枠番別成績 -->
+                    <!-- <h2 class="lbl_yosou" style="padding:5px 0;">全国コース別成績</h2>-->
+					
+					
+							</div>
+		</div>
+		<div class="return_top"><a href="index.php">上へ戻る</a><a href="../../../">トップページへ戻る</a></div>
+	</div>
+		<!-- footer -->
+<!--<style>
+	#footer{
+		margin: 0;
+	}
+	.footer_nav{
+		width: 150px;
+		margin: 10px auto;
+	}
+	.footer_nav ul{
+		list-style: none;
+	}
+	.footer_nav ul li{
+		display: block;
+	}
+	.footer_nav ul li a{
+		color: white;
+		text-decoration: none;
+		display: block;
+		width: 100%;
+		height: 40px;
+		background-color: black;
+		font-size: 14px;
+		text-align: center;
+	}
+	.footer_nav ul li a p{
+		display: flex;
+  		text-align: center;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+		height: 100%;
+	}
+	#address{
+		background-color: black;
+		padding: 10px;
+	}
+</style>
+	<div id="footer">
+		<div class="footer_nav">
+			<ul>
+			<li><a href="/sp/" data-role="none"><p>トップページへ戻る</p></a></li>
+			<!--<li><a href="/" data-ajax="false">パソコン版</a></li>-->
+			<!--</ul>
+		</div>
+		<p id="address">
+			Copyright &copy; BoatRace Omura. All Rights Reserved. <br />
+						大村市ボートレース企業局：大村市玖島1-15-1<br />TEL:0957-54-4111<br />
+		</p>
+	</div>-->
+	<!-- フッター専用CSS -->
+	<link href="/css/common_footer.css?v3" rel="stylesheet" type="text/css">
+<!--　サイトマップ-->
+    <div class="footer_sitemap">
+        <div class="footer_sitemap_box">
+            <div class="footer_sitemap_item">
+
+                <div id="footersitemap">
+                    <div class="footer_item_group">
+                        <p class="title"><span>レース</span>関連</p>
+                        <ul>
+                                <li><a href="/data/motor.php">モーター・ボートの参考資料</a></li>
+                                <!--<li><a href="/special/nighter/race/" target="_blank">企画レースG&#8546;以下</a></li>-->
+                                <li><a href="/rank/">今節のベスト10</a></li>
+                                <!--<li><a href="/time/">締切時間</a></li>-->
+                                <li><a href="/np/">スポーツ新聞出走表掲載</a></li>
+                                <li><a href="/conveni/">コンビニ無料出走表</a></li>
+                                <li><a href="/fax/">FAX無料出走表</a></li>
+                                <li><a href="/telephone/">テレホンガイド</a></li>
+                                <li><a href="/etsuran/">過去の競走成績閲覧(出走表)</a></li>
+                                <li><a href="/view/">レース展望</a></li>
+                        </ul>
+					</div>
+					<div class="footer_item_group">
+
+                        <p class="title"><span>映像</span>関連</p>
+                        <ul>
+                                <!--<li><a href="/yosou/replay/">過去のレース映像</a></li>-->
+                                <!--<li><a href="https://www.youtube.com/user/OmuraKyotei?hl=ja&gl=JP" target="_blank">ボートレース大村チャンネル</a></li>-->
+                                <!--<li><a href="/rank/bangumi.php">選手インタビュー</a></li>-->
+                                <li><a href="https://www.youtube.com/playlist?list=PLq2ZO6bqW0i_fL-5nObNqASa1x7RqC60g" target="_blank">選手インタビュー</a></li>
+                                <li><a href="https://www.youtube.com/playlist?list=PLq2ZO6bqW0i8DnpMrbhF3DsSaUpc--vgP" target="_blank">CMギャラリー</a></li>
+                                <!--<li><a href="https://www.youtube.com/playlist?list=PLA02B0392B84DC06F" target="_blank">ターンマーク坊やTV</a></li>-->
+                                <li><a href="https://www.youtube.com/playlist?list=PLq2ZO6bqW0i_vaiRu8iSILphDdNIIZ8jQ" target="_blank">Omu☆トーク</a></li>
+                        </ul>
+<!-- 20250404 いったん削除
+                        <p class="title"><span>マイルクラブ</span>大村24</p>
+                        <ul>
+                                <li><a href="/mile/increase/">マイル倍率</a></li>
+                        </ul>
+-->
+                        <p class="title"><span>本場</span>関連</p>
+                        <ul>
+                                <!--<li><a href="/event/">イベント・ファンサービス情報</a></li>-->
+                                <!--<li><a href="/orica/">キャッシュレス・ポイントサービス（ORICA）</a></li>-->
+                                <li><a href="/suimen/">競走水面</a></li>
+                                <!--202606よりguideに変更 <li><a href="/facilities/">施設情報</a></li>-->
+                                <li><a href="/guide/">施設情報</a></li>
+                                <li><a href="/orica/">キャッシュレスサービスORICA</a></li>
+                                <!--202606よりguideに変更 <li><a href="/gourmet/">フードコート情報</a></li>-->
+                                <li><a href="/guide/#food">フードコート情報</a></li>
+                                <!--<li><a href="/club/">サポーターズクラブ</a></li>-->
+                                <!--<li><a href="/hiyori/">大村ボート日和</a></li>-->
+                                <!-- 20261022 del <li><a href="/news/upload/player_banners.pdf?v=1" target="_blank">選手応援用横断幕</a></li>-->
+                                <!--<li><a href="/access/">交通アクセス</a></li>-->
+                        </ul>
+					</div>
+					<div class="footer_item_group">
+                            <p class="title"><span>Web</span>関連</p>
+                            <ul>
+                                <!--<li><a href="/news/appli/">ボートレース公式アプリ</a></li>-->
+                                <!--<li><a href="/blogomura/">ブログ</a></li>--><!--20260319 del -->
+                                <li><a href="/info/howto/movie/">映像利用について</a></li>
+                                <!--<li><a href="/news/line/">LINEボートレース大村公式サイト</a></li>
+                                <li><a href="/news/twitter/">Twitterボートレース大村公式サイト</a></li>
+                                <li><a href="https://www.facebook.com/boatrace.omura.jp" target="_blank">フェイスブック大村公式サイト</a></li>-->
+                            </ul>
+					</div>
+						<div class="footer_item_group">
+                            <p class="title"><span>その</span>他</p>
+
+                                <ul>
+                                    <!-- 20241220 del <li><a href="/jyougai/">場外発売場案内</a></li> -->
+                                    <!-- 20250603 del<li><a href="/card/">ポイントカード(時津・五島・島原・長洲・鹿島・佐々・松浦・由布)</a></li>-->
+                                    <!--<li><a href="http://www.br-special.jp/bosyu/guideline/pc/employment.html" target="_blank">ボートレーサー募集</a></li>-->
+                                    <li><a href="/customer/">お客様の声</a></li>
+                                    <li><a href="/iken/">お客様との意見交換会</a></li>
+                                    <!--<li><a href="/tv/">テレビ（Fun! Fun! ボートレース）</a></li>-->
+                                    <!--<li><a href="/special/2013dendo/">ボートレース殿堂　マイスター</a></li>-->
+                                    <li><a href="/news/info0907/">ボートレースをよりお楽しみいただくために</a></li>
+                                    <li><a href="/club/">サポーターズクラブ</a></li>
+                                    <li><a href="/ilove/">I &#9825; 長崎支部</a></li>
+                                    <!--20250331 del <li><a href="/special/">過去の人気サイト</a></li> -->
+                                    <!--<li><a href="/info/">お知らせ・ご案内</a></li>-->
+                                    <li><a href="/link/">リンク集</a></li>
+                                    <li><a href="https://krs.bz/kyotei/m?f=1572" target="_blank">お問合せ</a></li>
+                                    <li><a href="/sitemap/">サイトマップ</a></li>
+                                    <li><a href="/privacy/">プライバシーポリシー</a></li>
+                                    <!--<li><a href="/bbs/">掲示板</a></li>-->
+                                    <li><a href="/blogomura/profile.php">ピットリポータープロフィール</a></li>
+                                    <li><a href="/news/info0926/">インボイス制度について</a></li>
+                                    <li><a href="/news/info1001/">カスタマーハラスメント対応基本方針</a></li>
+                                    <!-- 20261022 del <li><a href="https://boatrace.jp/owpc/pc/site/pr_info/2016/09/95/" target="_blank">ボートレーサーへのプレゼントについて</a></li>-->
+                                </ul>
+						 </div>
+                </div>                    
+            </div>
+
+        </div>
+    </div>
+
+<!--　関連リンク-->
+    <hr>
+    <div class="footer_banner_4">
+        <div class="footer_banner_box">
+            <label for="menu" class="kanren_link">関連リンク一覧</label>
+            <input type="checkbox" id="menu" class="kanren_link">
+            <div class="footer_banner_item">
+                
+                    
+                    <!-- 殿堂・マイスター 20251023 del-->
+                    <!--<a href="http://omurakyotei.jp/special/2013dendo/"><img alt="ボートレース殿堂・殿堂マイスター特設サイト" src="/images/banner/bn_2013dendo.jpg"></a>-->
+
+                    <!-- W賞金王出場選手 キャッチフレーズ募集 -->
+                                        <a target="_blank" href="http://www.boatrace.jp/bosyu/?utm_source=link&utm_medium=tb24&utm_campaign=tbnew"><img alt="会員募集中" src="/images/banner/banner_teleboat2019.jpg"></a>
+                                <!-- ボートレースデビュー応援キャンペーン -->
+                            <a target="_blank" href="https://www.boatrace.jp/yamato/pc/extra/bosyu/index.html"><img alt="ボートレーサー募集要項" src="/images/banner/bosyu121.jpg"></a>
+
+                    <!-- 5場一括入会 -->
+			                    <!-- サポーターズクラブ -->			
+                            <a href="/club/"><img src="/images/banner/bn_club.gif" alt="サポーターズクラブ"></a>				
+                    <!-- ボートレース広報 -->
+                            <a href="https://www.facebook.com/boatracePR" target="_blank"><img src="/images/banner/bn_boatracePR.jpg" alt="ボートレース広報"></a>
+                            <a href="https://tb-yosou.jp/" target="_blank"><img src="/images/banner/bn_tb-yosou.jpg?v=202411141" alt="" /></a>
+                            <a href="http://www.nippon-foundation.or.jp/" target="_blank"><img src="/images/banner/200_60_NF_logo.jpg" alt="日本財団" /></a>
+                            <!--
+			<a href="http://www.nikkansports.com/public_race/boat/nikkan/2019/" target="_blank"><img src="/images/banner/nikkan2019.jpg" alt="日刊スポーツ" /></a>
+		-->
+                    <!-- ナイター７場リンク集 -->
+                            <a href="http://www.kiryu-kyotei.com/modules/info/?storyid=384" target="_blank"><img src="/images/banner/7NightGame.jpg" alt="ナイター７場リンク集" /></a>
+                            
+                    
+                    <!-- 常滑 PG1第6回BBCトーナメント 特設サイト -->
+                    
+                    <!-- 津 G1第70回東海地区選手権競走特設サイト 特設サイト -->
+                    
+                    <!-- 丸亀 G1四国地区選手権競走 特設サイト -->
+                                        
+                    <!-- 江戸川ヴィーナスシリーズ・Yes！銀座高須クリニック杯 特設サイト -->
+                    
+                    <!-- 浜名湖 PG1スピードクイーンメモリアル 特設サイト -->
+                                        
+                    <!-- 浜名湖 PG1第1回スピードクイーンメモリアル 特設サイト -->
+                    
+                    <!-- ボートレースからつ G1全日本王者決定戦（開設71周年記念） 特設サイト -->
+                                        
+                    <!-- ボートレースとこなめ 開設71周年記念競走GⅠトコタンキング決定戦 特設サイト -->
+                    
+                    <!-- ボートレース若松 ボートレース若松 SG第60回ボートレースクラシック 特設サイト -->
+                                        
+                    <!-- ボートレース徳山 G2モーターボート大賞スター候補チャレンジマッチ 特設サイト -->
+                                        
+                    <!-- ボートレース住之江 ＧⅠ太閤賞競走開設６９周年記念 特設サイト -->
+                                        
+                    <!-- ボートレースからつ G1全日本王者決定戦（開設72周年記念） 特設サイト -->
+                    
+                    <!-- ボートレース浜名湖 G3オールレディース 特設サイト -->
+                    
+                    <!-- ボートレース浜名湖 PG1レディースチャンピオン 特設サイト -->
+                    
+                    <!-- ボートレース住之江 ヴィーナスシリーズ第7戦 特設サイト -->
+                    
+                    <!-- ボートレース芦屋・多摩川 G3第12回イースタンヤング・ウェスタンヤング 特設サイト -->
+                    
+                    <!-- ボートレース津 SG第72回ボートレースダービー 特設サイト -->
+                    
+                    <!-- ボートレース住之江 G3オールレディース大阪スポーツ賞第36回アクアクイーンカップ 特設サイト -->
+                    
+                    <!-- ボートレース多摩川 第16回ボートレースレディースVSルーキーズバトル 特設サイト -->
+                                        <!-- ボートレース浜名湖 G1浜名湖賞開設72周年記念 特設サイト -->
+                                        <!-- ボートレース徳山 G1徳山クラウン争奪戦開設72周年記念競走 特設サイト -->
+                                        <!-- ボートレースとこなめ 開設72周年記念競走GⅠトコタンキング決定戦 特設サイト -->
+                                        <!-- ボートレース芦屋 読売新聞社G1全日本王座決定戦開設73周年記念 特設サイト -->
+                                        <!-- ボートレース下関 GI第69回中国地区選手権競走 特設サイト -->
+                                        <!-- ボートレースからつ G1第72回九州地区選手権 特設サイト -->
+                                        <!-- ボートレース鳴門 G1第69回四国地区選手権競走 特設サイト -->
+                                        <!-- ボートレース多摩川 GI第71回関東地区選手権 特設サイト -->
+                                        <!-- ボートレース若松 読売新聞社杯GI全日本覇者決定戦 特設サイト -->
+                                        <!-- ボートレース児島 キングカップ開設７３周年記念競走 特設サイト -->
+                    
+                    <!-- ボートレース芦屋 読売新聞社杯 GI全日本王座決定戦 開設74周年記念 特設サイト -->
+                    
+                    <!-- ボートレース浜名湖 SG第53回ボートレースオールスター 特設サイト -->
+                    
+                    <!-- ボートレース常滑 開設73周年記念競走G1トコタンキング決定戦 特設サイト -->
+                    
+                    <!-- ボートレース鳴門 SG第36回グランドチャンピオン 特設サイト -->
+                    
+                    <!-- ボートレース津 GⅢイースタンウエスタン　特設サイト -->
+                    
+                    <!-- ボートレース若松 プレミアムGI第13回ヤングダービー　特設サイト -->
+                    
+                    <!-- ボートレース常滑 レディースチャレンジカップ　特設サイト -->
+                    
+
+                    <!-- midnight official -->
+                                            <a href="https://www.boatrace.jp/extent/common/midnightboatrace/index.php" target="_blank">
+                        <img src="/images/banner/bn_mn_official2026.png" alt="ミッドナイトボートレースオフィシャルサイト" /></a>
+                                        <!-- ニッカンコム杯-->
+                    
+                    <!-- BOATCAST -->
+                    
+		    <!-- boatracespirits --> 
+                    <a href="https://www.bs-tvtokyo.co.jp/boatracespirits/" target="_blank">
+                        <img src="/images/banner/bn_2025boatracespirits.jpg" alt="boatracespirits" /></a>
+
+                    <!-- ボートレース公式映像配信 JLCレジャーチャンネル -->
+                    <a href="https://www.youtube.com/playlist?list=PLyj-kBSldixXqOOB22eZPMHAd4jXgptBT" target="_blank">
+                        <img src="/images/banner/bn_2025boatboy.jpg" alt="" /></a>
+
+                    <!-- 有料席予約 -->
+                                            <a href="https://www.web-reservation.com/omura/pre-reserve" target="_blank">
+                        <img src="/images/banner/bn_reserve.png" alt="有料席予約" /></a>
+                    
+                    <!-- gruun -->
+                        <a href="https://gruun-omura.jp/" target="_blank">
+                        <img src="/images/banner/bn_gruun.jpg" alt="gruun" /></a>
+
+                    <!-- テレボート入会 20251023 del-->
+                    <!--<a href="https://www.boatrace.jp/bosyu/" target="_blank">
+                        <img src="/images/banner/bn_teleboat_bosyu.jpg" alt="テレボート入会" /></a>
+		    -->
+
+                    <!-- 選手名鑑202401  **20250729画像差し替え -->
+                    <a href="https://br-racers.jp" target="_blank">
+                        <img src="/images/banner/bn_official_racerlist_2025.png" alt="ボートレーサー名鑑" /></a>
+
+                    <!-- セルフチェックバナー -->
+                    <a href="https://gamble-shindan.com/?utm_source=sitelink&utm_medium=banner&utm_campaign=boatrace202203" target="_blank">
+                        <img src="/images/banner/bn_selfcheck.gif" alt="セルフチェック" /></a>
+		    
+
+                    <!-- ギャンブル等依存症問題啓発週間 -->
+                    
+
+                    <!-- ボートレースをよりお楽しみいただくために バナー -->
+                    <a href="/news/info0907/" target="_blank">
+                        <img src="/images/banner/bn_boatrace_guide202303.png" alt="ボートレースをよりお楽しみいただくために" /></a>
+                    
+
+                    <!-- 長崎空港ビルディング株式会社 -->
+                            <a href="https://apshop.jp/" target="_blank"><img src="/images/banner/bn_apshop.jpg" alt="長崎空港ビルディング株式会社" /></a>
+
+                    <!-- ライフジャケットレンタルステーション -->
+                    <a href="/info/rentalstation/" target="_blank">
+			<img src="/images/banner/bn_rentalstation.jpg" alt="ライフジャケットレンタルステーション" />
+		    </a>
+                    <!-- 振興会csrサイト -->
+                    <a href="https://www.boatrace.jp/extent/common/csr/index.html" target="_blank">
+			<img src="/images/banner/bn_boatrace_csr_160_40.jpg" alt="" />
+		    </a>
+                            
+            </div>
+        </div>
+    </div>
+	
+    <div id="common_footer" class="common_footer_col_change">
+    	<div>
+	    <div class="footer_item footer_copy">Copyright &copy; BoatRace Omura.All Rights Reserved.
+                <div class="footer_text">※舟券の購入は20歳になってから、余裕を持ってお楽しみください。</div>
+	    </div>
+    	</div>
+    	<div class="footer_item">大村市ボートレース企業局<br/>大村市玖島1-15-1　TEL：0957-54-4111　FAX：0957-54-1001<br/><span>※大村非開催日の土日祝日は、電話受付しておりません。</span></div>
+        <div class="footer_text_sp">※舟券の購入は20歳になってから、余裕を持ってお楽しみください。</div>
+    </div>
+        
+        <p id="page-top"><a href="#wrapper"><img src="/images/common_img/pagetop.png"></a></p>
+        
+	<!--</footer>-->
+        
+        
+<script type="text/javascript">
+  (function () {
+    var tagjs = document.createElement("script");
+    var s = document.getElementsByTagName("script")[0];
+    tagjs.async = true;
+    tagjs.src = "//s.yjtag.jp/tag.js#site=STZIcNR";
+    s.parentNode.insertBefore(tagjs, s);
+  }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=STZIcNR" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+
+	</div>
+	<script>
+		$(document).ready(function() {
+			$("a:not([data-rel=dialog])").attr({ "data-ajax":"false" });
+		});
+
+		$(document).bind("pageshow",function(e){
+			var elem;
+			elem = $(location.hash);
+			if(elem.length){
+				$(document).bind("silentscroll",function(e,data) {
+					$(this).unbind(e);
+					window.scrollTo(0, elem.offset().top);
+				});
+			}
+
+			$(".smoothScroll").click(function(){
+				var speed = 500;
+				var target = $(this).attr("href");
+				var position = $(target).offset().top;
+				$("html, body").animate({scrollTop:position}, speed, "swing");
+				return false;
+			});
+
+		});
+	</script>
+</body>
+</html>
+
