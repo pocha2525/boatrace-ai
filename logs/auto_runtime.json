@@ -388,17 +388,17 @@
     },
     "analysis-20261208": {
       "status": "ok",
-      "finished_at": "2026-12-08T10:26:29.816024+09:00",
+      "finished_at": "2026-12-08T10:31:20.883092+09:00",
       "consecutive_failures": 0
     },
     "predict-20261208": {
       "status": "ok",
-      "started_at": "2026-12-08T10:23:19.712413+09:00",
-      "finished_at": "2026-12-08T10:26:29.770919+09:00",
+      "started_at": "2026-12-08T10:28:12.732956+09:00",
+      "finished_at": "2026-12-08T10:31:20.850693+09:00",
       "consecutive_failures": 0,
       "metrics": {
         "venues": 11,
-        "targets": 3,
+        "targets": 0,
         "results": {
           "attempted": 0,
           "saved": 0,
@@ -420,7 +420,7 @@
       "metrics": null
     }
   },
-  "updated_at": "2026-12-08T10:26:29.770935+09:00",
+  "updated_at": "2026-12-08T10:31:20.850718+09:00",
   "live_stats": {
     "status": "ok",
     "day": "20261208",
@@ -434,7 +434,7 @@
     "version": "daily-fast-analysis-v1",
     "hd": "20261208",
     "inputs_id": "2c81235a59d53cf4b95b919ff4ae3d45bd55f66f924d477ae6fade020a69db90",
-    "same_input": false,
+    "same_input": true,
     "created_at": "2026-12-08T01:26:29.813208+00:00",
     "market_rows": 14,
     "first_market_races": 14,
@@ -443,14 +443,14 @@
     "verified_rule_races": 14,
     "profile_count": 51,
     "latest_observed": "2026-12-08T10:26:08.242452+09:00",
-    "new_input_count": 3,
-    "new_market_count": 3,
+    "new_input_count": 0,
+    "new_market_count": 0,
     "new_outcome_count": 0,
-    "reused_count": 561,
+    "reused_count": 714,
     "selection_reused_count": 561,
     "new_selection_count": 153,
     "new_settlement_count": 15,
-    "elapsed_seconds": 0.019821,
+    "elapsed_seconds": 0.004873,
     "audit_sha256": "558505ac48cdc1fd676a44c3f679cd37eb50264a4555485ff0614ebbfd27cfdb",
     "rule_sha256": "54b83a65dd39e2f34d853fc3a46463f955fea44faff98d55c6d2cebbe7f67aed",
     "model_manifest_hash": "1f1041a16b6ae7ce3606535ab9477abdbb97b9a685680590e5f6bca39523b451",
@@ -459,7 +459,7 @@
     "scope": "Daily exploratory audit only. No forecast generation, fitting, adoption or notification. Historical policy/allocations may be post hoc."
   },
   "last_run": {
-    "at": "2026-12-08T10:26:29.816068+09:00",
+    "at": "2026-12-08T10:31:20.883110+09:00",
     "ran": [
       "predict"
     ],
@@ -468,7 +468,7 @@
   },
   "judged_history": {
     "status": "ok",
-    "updated": true,
+    "updated": false,
     "days": [
       "20261207",
       "20261208"
