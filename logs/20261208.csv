@@ -50,3 +50,5 @@ hd,jcd,venue,rno,deadline,pick,prob,odds,ev,run_at,policy
 20261208,3,江戸川,5,12:47,1-3-6,0.139,8.5,1.18,12:38,consensus-anchor-cover-v1
 20261208,3,江戸川,5,12:47,1-2-6,0.0708,10.0,0.71,12:38,consensus-anchor-cover-v1
 20261208,22,福岡,5,12:52,,,,,12:38,consensus-anchor-cover-v1
+20261208,13,尼崎,6,12:56,1-2-4,0.1471,7.0,1.03,12:43,consensus-anchor-cover-v1
+20261208,13,尼崎,6,12:56,1-4-2,0.1752,4.7,0.82,12:43,consensus-anchor-cover-v1
