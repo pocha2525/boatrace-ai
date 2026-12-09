@@ -30,3 +30,6 @@ hd,jcd,venue,rno,deadline,pick,prob,odds,ev,run_at,policy
 20261209,8,常滑,4,11:42,1-2-4,0.1507,7.1,1.07,11:28,consensus-anchor-cover-v1
 20261209,8,常滑,4,11:42,1-4-2,0.0979,10.3,1.01,11:28,consensus-anchor-cover-v1
 20261209,14,鳴門,8,11:48,,,,,11:33,consensus-anchor-cover-v1
+20261209,22,福岡,3,11:45,,,,,11:43,
+20261209,5,多摩川,4,11:55,,,,,11:43,consensus-anchor-cover-v1
+20261209,13,尼崎,4,11:57,,,,,11:43,consensus-anchor-cover-v1
