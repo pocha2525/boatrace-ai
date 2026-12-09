@@ -432,25 +432,11 @@
       "consecutive_failures": 0
     },
     "predict-20261209": {
-      "status": "ok",
-      "started_at": "2026-12-09T23:23:15.103562+09:00",
-      "finished_at": "2026-12-09T23:23:58.318471+09:00",
-      "consecutive_failures": 0,
-      "metrics": {
-        "venues": 10,
-        "targets": 0,
-        "results": {
-          "attempted": 0,
-          "saved": 0,
-          "settled": 0,
-          "pending": 0,
-          "due": 0,
-          "errors": 0,
-          "fetched": 0,
-          "backoff": 0,
-          "budget_exhausted": 0
-        }
-      }
+      "status": "error",
+      "started_at": "2026-12-09T23:28:17.087002+09:00",
+      "finished_at": "2026-12-09T23:29:45.478540+09:00",
+      "error_type": "RuntimeError",
+      "consecutive_failures": 1
     },
     "report-20261208": {
       "status": "ok",
@@ -460,7 +446,7 @@
       "metrics": null
     }
   },
-  "updated_at": "2026-12-09T23:23:58.318500+09:00",
+  "updated_at": "2026-12-09T23:29:45.488571+09:00",
   "live_stats": {
     "status": "ok",
     "day": "20261209",
@@ -499,11 +485,14 @@
     "scope": "Daily exploratory audit only. No forecast generation, fitting, adoption or notification. Historical policy/allocations may be post hoc."
   },
   "last_run": {
-    "at": "2026-12-09T23:23:58.353307+09:00",
-    "ran": [
-      "predict"
+    "at": "2026-12-09T23:29:45.489483+09:00",
+    "ran": [],
+    "errors": [
+      {
+        "phase": "predict",
+        "error_type": "RuntimeError"
+      }
     ],
-    "errors": [],
     "retraining": false
   },
   "judged_history": {
