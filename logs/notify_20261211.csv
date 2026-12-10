@@ -1,0 +1,2 @@
+notify_id,hd,jcd,venue,rno,deadline,run_start,decided_at,remain_decided,send_start,send_end,remain_send,status,http,ntfy_id,error,picks,probs,odds,evs,reason,morning,notice,policy
+20261211-23-01,20261211,23,唐津,1,08:35,08:23:16,08:25:31,9.48,,,,条件未達,,,,1-2-6 1-2-5,0.1324 0.1162,10.5 4.1,1.39 0.48,本命の共通基準（確率12%・EV1.0以上）または根拠のある押さえがそろわない,○,通知停止（記録だけ）,consensus-anchor-cover-v1
