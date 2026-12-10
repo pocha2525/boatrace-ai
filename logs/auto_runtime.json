@@ -508,11 +508,32 @@
     },
     "analysis-20261211": {
       "status": "ok",
-      "finished_at": "2026-12-11T07:47:20.755641+09:00",
+      "finished_at": "2026-12-11T08:04:10.012908+09:00",
       "consecutive_failures": 0
+    },
+    "predict-20261211": {
+      "status": "ok",
+      "started_at": "2026-12-11T08:03:18.890505+09:00",
+      "finished_at": "2026-12-11T08:04:09.977233+09:00",
+      "consecutive_failures": 0,
+      "metrics": {
+        "venues": 13,
+        "targets": 0,
+        "results": {
+          "attempted": 0,
+          "saved": 0,
+          "settled": 0,
+          "pending": 0,
+          "due": 0,
+          "errors": 0,
+          "fetched": 0,
+          "backoff": 0,
+          "budget_exhausted": 0
+        }
+      }
     }
   },
-  "updated_at": "2026-12-11T07:47:20.730416+09:00",
+  "updated_at": "2026-12-11T08:04:09.977260+09:00",
   "live_stats": {
     "status": "pending"
   },
@@ -520,7 +541,7 @@
     "version": "daily-fast-analysis-v1",
     "hd": "20261211",
     "inputs_id": "70b3f322cb2ba75f1394da454eefa10089d77d7cc863cdc621d5ab062cc734e7",
-    "same_input": false,
+    "same_input": true,
     "created_at": "2026-12-10T22:47:20.754559+00:00",
     "market_rows": 0,
     "first_market_races": 0,
@@ -536,7 +557,7 @@
     "selection_reused_count": 0,
     "new_selection_count": 0,
     "new_settlement_count": 0,
-    "elapsed_seconds": 0.002974,
+    "elapsed_seconds": 0.004059,
     "audit_sha256": "558505ac48cdc1fd676a44c3f679cd37eb50264a4555485ff0614ebbfd27cfdb",
     "rule_sha256": "54b83a65dd39e2f34d853fc3a46463f955fea44faff98d55c6d2cebbe7f67aed",
     "model_manifest_hash": "1f1041a16b6ae7ce3606535ab9477abdbb97b9a685680590e5f6bca39523b451",
@@ -545,9 +566,9 @@
     "scope": "Daily exploratory audit only. No forecast generation, fitting, adoption or notification. Historical policy/allocations may be post hoc."
   },
   "last_run": {
-    "at": "2026-12-11T07:47:20.755655+09:00",
+    "at": "2026-12-11T08:04:10.012927+09:00",
     "ran": [
-      "morning"
+      "predict"
     ],
     "errors": [],
     "retraining": false
