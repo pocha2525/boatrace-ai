@@ -1,0 +1,2 @@
+notify_id,hd,jcd,venue,rno,deadline,run_start,decided_at,remain_decided,send_start,send_end,remain_send,status,http,ntfy_id,error,picks,probs,odds,evs,reason,morning,notice,policy
+20261214-23-01,20261214,23,唐津,1,08:35,08:23:18,08:25:29,9.51,,,9.51,通知停止（記録だけ）,,,,1-2-5 1-2-4,0.1203 0.1748,9.9 3.8,1.19 0.66,チャッピーだけ通知する設定のため送らない,○,,consensus-anchor-cover-v1
