@@ -748,7 +748,7 @@
     },
     "analysis-20261217": {
       "status": "ok",
-      "finished_at": "2026-12-17T16:35:10.867000+09:00",
+      "finished_at": "2026-12-17T16:39:23.891657+09:00",
       "consecutive_failures": 0
     },
     "report-20261216": {
@@ -760,8 +760,8 @@
     },
     "predict-20261217": {
       "status": "ok",
-      "started_at": "2026-12-17T16:33:20.063242+09:00",
-      "finished_at": "2026-12-17T16:35:10.629699+09:00",
+      "started_at": "2026-12-17T16:38:20.746104+09:00",
+      "finished_at": "2026-12-17T16:39:23.664299+09:00",
       "consecutive_failures": 0,
       "metrics": {
         "venues": 13,
@@ -780,7 +780,7 @@
       }
     }
   },
-  "updated_at": "2026-12-17T16:35:10.629732+09:00",
+  "updated_at": "2026-12-17T16:39:23.664329+09:00",
   "live_stats": {
     "status": "ok",
     "day": "20261217",
@@ -793,9 +793,9 @@
   "analysis": {
     "version": "daily-fast-analysis-v1",
     "hd": "20261217",
-    "inputs_id": "57c243477f31ee55a812a8a1f2081ce437446593244dab666e6892d697222403",
+    "inputs_id": "c2d13cf3c4c4fd316c8891bf66420b811188f7242cb13c4c864fe6bf82250029",
     "same_input": false,
-    "created_at": "2026-12-17T07:35:10.849529+00:00",
+    "created_at": "2026-12-17T07:39:23.875294+00:00",
     "market_rows": 130,
     "first_market_races": 130,
     "verified_baseline_races": 130,
@@ -810,7 +810,7 @@
     "selection_reused_count": 6630,
     "new_selection_count": 0,
     "new_settlement_count": 5,
-    "elapsed_seconds": 0.180092,
+    "elapsed_seconds": 0.172572,
     "audit_sha256": "558505ac48cdc1fd676a44c3f679cd37eb50264a4555485ff0614ebbfd27cfdb",
     "rule_sha256": "54b83a65dd39e2f34d853fc3a46463f955fea44faff98d55c6d2cebbe7f67aed",
     "model_manifest_hash": "1f1041a16b6ae7ce3606535ab9477abdbb97b9a685680590e5f6bca39523b451",
@@ -819,7 +819,7 @@
     "scope": "Daily exploratory audit only. No forecast generation, fitting, adoption or notification. Historical policy/allocations may be post hoc."
   },
   "last_run": {
-    "at": "2026-12-17T16:35:10.867088+09:00",
+    "at": "2026-12-17T16:39:23.891716+09:00",
     "ran": [
       "predict"
     ],
