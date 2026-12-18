@@ -1,0 +1,2 @@
+notify_id,hd,jcd,venue,rno,deadline,run_start,decided_at,remain_decided,send_start,send_end,remain_send,status,http,ntfy_id,error,picks,probs,odds,evs,reason,morning,notice,policy
+20261219-14-01,20261219,14,鳴門,1,08:35,08:23:49,08:26:09,8.84,,,,条件未達,,,,1-5-6 1-5-2,0.0433 0.0331,13.4 22.0,0.58 0.73,本命の共通基準（確率12%・EV1.0以上）または根拠のある押さえがそろわない,,,consensus-anchor-cover-v1
