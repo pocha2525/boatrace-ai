@@ -979,10 +979,8 @@
     "scope": "Daily exploratory audit only. No forecast generation, fitting, adoption or notification. Historical policy/allocations may be post hoc."
   },
   "last_run": {
-    "at": "2026-12-21T10:38:50.600000+09:00",
-    "ran": [
-      "predict"
-    ],
+    "at": "2026-12-21T10:39:39.460248+09:00",
+    "ran": [],
     "errors": [],
     "retraining": false
   },
