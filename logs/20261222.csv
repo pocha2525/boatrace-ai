@@ -136,3 +136,5 @@ hd,jcd,venue,rno,deadline,pick,prob,odds,ev,run_at,policy
 20261222,20,若松,6,19:56,,,,,19:43,consensus-anchor-cover-v1
 20261222,7,蒲郡,11,20:01,,,,,19:48,consensus-anchor-cover-v1
 20261222,19,下関,11,20:10,,,,,19:58,consensus-anchor-cover-v1
+20261222,1,桐生,11,20:17,1-2-6,0.1224,11.1,1.36,20:03,consensus-anchor-cover-v1
+20261222,1,桐生,11,20:17,1-2-3,0.1036,6.2,0.64,20:03,consensus-anchor-cover-v1
