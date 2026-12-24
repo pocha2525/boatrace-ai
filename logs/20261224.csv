@@ -141,3 +141,5 @@ hd,jcd,venue,rno,deadline,pick,prob,odds,ev,run_at,policy
 20261224,24,大村,7,18:15,1-2-4,0.1293,6.2,0.8,18:03,consensus-anchor-cover-v1
 20261224,19,下関,8,18:22,,,,,18:08,consensus-anchor-cover-v1
 20261224,15,丸亀,8,18:28,,,,,18:13,consensus-anchor-cover-v1
+20261224,20,若松,3,18:34,1-2-5,0.1265,8.9,1.13,18:23,consensus-anchor-cover-v1
+20261224,20,若松,3,18:34,1-5-2,0.0443,22.2,0.98,18:23,consensus-anchor-cover-v1
