@@ -909,10 +909,10 @@
       "status": "settled"
     },
     "24-5": {
-      "attempts": 3,
-      "last_attempt_at": "2026-12-25T18:00:24.459721+09:00",
-      "next_attempt_at": "2026-12-25T18:20:24.459721+09:00",
-      "status": "pending"
+      "attempts": 4,
+      "last_attempt_at": "2026-12-25T18:24:22.582678+09:00",
+      "next_attempt_at": "2026-12-25T19:04:22.582678+09:00",
+      "status": "settled"
     },
     "7-6": {
       "attempts": 1,
@@ -943,7 +943,19 @@
       "last_attempt_at": "2026-12-25T18:20:02.861140+09:00",
       "next_attempt_at": "2026-12-25T18:25:02.861140+09:00",
       "status": "settled"
+    },
+    "15-7": {
+      "attempts": 1,
+      "last_attempt_at": "2026-12-25T18:24:22.582678+09:00",
+      "next_attempt_at": "2026-12-25T18:29:22.582678+09:00",
+      "status": "settled"
+    },
+    "24-6": {
+      "attempts": 1,
+      "last_attempt_at": "2026-12-25T18:24:22.582678+09:00",
+      "next_attempt_at": "2026-12-25T18:29:22.582678+09:00",
+      "status": "settled"
     }
   },
-  "updated_at": "2026-12-25T18:20:02.861140+09:00"
+  "updated_at": "2026-12-25T18:24:22.582678+09:00"
 }
