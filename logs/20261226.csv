@@ -107,3 +107,5 @@ hd,jcd,venue,rno,deadline,pick,prob,odds,ev,run_at,policy
 20261226,13,尼崎,12,16:05,,,,,15:53,consensus-anchor-cover-v1
 20261226,4,平和島,12,16:06,,,,,15:53,consensus-anchor-cover-v1
 20261226,3,江戸川,12,16:07,,,,,15:53,consensus-anchor-cover-v1
+20261226,7,蒲郡,3,16:09,1-3-6,0.1387,9.6,1.33,15:58,consensus-anchor-cover-v1
+20261226,7,蒲郡,3,16:09,1-6-3,0.0622,13.3,0.83,15:58,consensus-anchor-cover-v1
