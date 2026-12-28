@@ -1188,13 +1188,13 @@
     },
     "analysis-20261228": {
       "status": "ok",
-      "finished_at": "2026-12-28T09:25:10.677125+09:00",
+      "finished_at": "2026-12-28T09:31:20.290146+09:00",
       "consecutive_failures": 0
     },
     "predict-20261228": {
       "status": "ok",
-      "started_at": "2026-12-28T09:23:23.961985+09:00",
-      "finished_at": "2026-12-28T09:25:10.626407+09:00",
+      "started_at": "2026-12-28T09:28:27.456158+09:00",
+      "finished_at": "2026-12-28T09:31:20.239552+09:00",
       "consecutive_failures": 0,
       "metrics": {
         "venues": 15,
@@ -1220,7 +1220,7 @@
       "metrics": null
     }
   },
-  "updated_at": "2026-12-28T09:25:10.626430+09:00",
+  "updated_at": "2026-12-28T09:31:20.239569+09:00",
   "live_stats": {
     "status": "ok",
     "day": "20261228",
@@ -1233,21 +1233,21 @@
   "analysis": {
     "version": "daily-fast-analysis-v1",
     "hd": "20261228",
-    "inputs_id": "f4f51973bd7669cbef2c1d5b6eae7ad4189fd5e4c72df707455fdb904d8c7033",
+    "inputs_id": "0b1777edd091fceaed4e720cc87260bdcb25b48d42214d2d5a8e4d7e528f039b",
     "same_input": false,
-    "created_at": "2026-12-28T00:25:10.674841+00:00",
-    "market_rows": 8,
-    "first_market_races": 8,
-    "verified_baseline_races": 8,
-    "verified_candidate_races": 8,
-    "verified_rule_races": 8,
+    "created_at": "2026-12-28T00:31:20.287946+00:00",
+    "market_rows": 9,
+    "first_market_races": 9,
+    "verified_baseline_races": 9,
+    "verified_candidate_races": 9,
+    "verified_rule_races": 9,
     "profile_count": 51,
-    "latest_observed": "2026-12-28T09:24:49.334185+09:00",
+    "latest_observed": "2026-12-28T09:29:52.215734+09:00",
     "new_input_count": 2,
     "new_market_count": 1,
     "new_outcome_count": 1,
-    "reused_count": 352,
-    "selection_reused_count": 357,
+    "reused_count": 403,
+    "selection_reused_count": 408,
     "new_selection_count": 51,
     "new_settlement_count": 10,
     "elapsed_seconds": 0.010631,
@@ -1259,7 +1259,7 @@
     "scope": "Daily exploratory audit only. No forecast generation, fitting, adoption or notification. Historical policy/allocations may be post hoc."
   },
   "last_run": {
-    "at": "2026-12-28T09:25:10.677143+09:00",
+    "at": "2026-12-28T09:31:20.290161+09:00",
     "ran": [
       "predict"
     ],
@@ -1273,7 +1273,7 @@
       "20261227",
       "20261228"
     ],
-    "rows": 5252
+    "rows": 5253
   },
   "result_fail_streak": 0
 }
