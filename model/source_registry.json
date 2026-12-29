@@ -18,7 +18,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019094+09:00",
+    "checked_at": "2026-12-30T05:03:59.899995+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -34,7 +34,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019112+09:00",
+    "checked_at": "2026-12-30T05:03:59.900012+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -55,7 +55,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019117+09:00",
+    "checked_at": "2026-12-30T05:03:59.900017+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "未設定",
     "comment_sample_boats": 6,
@@ -91,7 +91,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019121+09:00",
+    "checked_at": "2026-12-30T05:03:59.900021+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 0,
@@ -106,7 +106,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019124+09:00",
+    "checked_at": "2026-12-30T05:03:59.900026+09:00",
     "comment_adapter": "公開の選手別コメント表を未特定",
     "original_adapter": "実装済",
     "comment_sample_boats": 0,
@@ -118,7 +118,7 @@
     ],
     "checked": [
       {
-        "url": "https://www.boatrace-hamanako.jp/modules/yosou/group-syussou.php?day=20261229&race=1",
+        "url": "https://www.boatrace-hamanako.jp/modules/yosou/group-syussou.php?day=20261230&race=1",
         "state": "読取成功",
         "boats": 6
       },
@@ -128,7 +128,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019128+09:00",
+    "checked_at": "2026-12-30T05:03:59.900030+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 0,
@@ -146,24 +146,9 @@
         "url": "https://www.gamagori-kyotei.com/asp/gamagori/kyogi/kyogihtml/index.htm",
         "state": "対応表なし",
         "boats": 0
-      },
-      {
-        "url": "https://www.gamagori-kyotei.com/asp/gamagori/kyogi/kyogihtml/index.htm?page=midokoro&yd=20261229",
-        "state": "対応表なし",
-        "boats": 0
-      },
-      {
-        "url": "https://www.gamagori-kyotei.com/asp/gamagori/kyogi/kyogihtml/index.htm?p=2",
-        "state": "対応表なし",
-        "boats": 0
-      },
-      {
-        "url": "https://www.gamagori-kyotei.com/asp/gamagori/kyogi/kyogihtml/index.htm?p=3",
-        "state": "対応表なし",
-        "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019131+09:00",
+    "checked_at": "2026-12-30T05:03:59.900033+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -179,7 +164,7 @@
     "comment_urls": [],
     "checked": [
       {
-        "url": "https://www.boatrace-tokoname.jp/modules/yosou/group-syussou.php?day=20261229&race=1",
+        "url": "https://www.boatrace-tokoname.jp/modules/yosou/group-syussou.php?day=20261230&race=1",
         "state": "対応表なし",
         "boats": 0
       },
@@ -189,7 +174,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019138+09:00",
+    "checked_at": "2026-12-30T05:03:59.900041+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 0,
@@ -204,7 +189,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019141+09:00",
+    "checked_at": "2026-12-30T05:03:59.900046+09:00",
     "comment_adapter": "公開の選手別コメント表を未特定",
     "original_adapter": "未設定",
     "comment_sample_boats": 0,
@@ -216,9 +201,9 @@
     ],
     "checked": [
       {
-        "url": "https://www.boatrace-mikuni.jp/modules/yosou/group-syussou.php?day=20261229&race=1",
-        "state": "読取成功",
-        "boats": 6
+        "url": "https://www.boatrace-mikuni.jp/modules/yosou/group-syussou.php?day=20261230&race=1",
+        "state": "対応表なし",
+        "boats": 0
       },
       {
         "url": "https://www.boatrace-mikuni.jp/",
@@ -226,7 +211,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019145+09:00",
+    "checked_at": "2026-12-30T05:03:59.900050+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -247,7 +232,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019148+09:00",
+    "checked_at": "2026-12-30T05:03:59.900054+09:00",
     "comment_adapter": "公開の選手別コメント表を未特定",
     "original_adapter": "実装済",
     "comment_sample_boats": 0,
@@ -272,7 +257,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019151+09:00",
+    "checked_at": "2026-12-30T05:03:59.900058+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 0,
@@ -284,7 +269,7 @@
     ],
     "checked": [
       {
-        "url": "https://boatrace-amagasaki.jp/modules/yosou/group-syussou.php?day=20261229&race=1",
+        "url": "https://boatrace-amagasaki.jp/modules/yosou/group-syussou.php?day=20261230&race=1",
         "state": "対応表なし",
         "boats": 0
       },
@@ -294,7 +279,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019154+09:00",
+    "checked_at": "2026-12-30T05:03:59.900061+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -312,7 +297,7 @@
     ],
     "checked": [
       {
-        "url": "https://www.n14.jp/modules/yosou/group-syussou.php?day=20261229&race=1",
+        "url": "https://www.n14.jp/modules/yosou/group-syussou.php?day=20261230&race=1",
         "state": "読取成功",
         "boats": 6
       },
@@ -322,7 +307,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019157+09:00",
+    "checked_at": "2026-12-30T05:03:59.900064+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -343,7 +328,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019160+09:00",
+    "checked_at": "2026-12-30T05:03:59.900068+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -369,7 +354,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019163+09:00",
+    "checked_at": "2026-12-30T05:03:59.900071+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 0,
@@ -384,7 +369,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019166+09:00",
+    "checked_at": "2026-12-30T05:03:59.900075+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -402,7 +387,7 @@
     ],
     "checked": [
       {
-        "url": "https://www.boatrace-tokuyama.jp/modules/yosou/syussou.php?day=20261229&race=1",
+        "url": "https://www.boatrace-tokuyama.jp/modules/yosou/syussou.php?day=20261230&race=1",
         "state": "対応表なし",
         "boats": 0
       },
@@ -412,7 +397,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019169+09:00",
+    "checked_at": "2026-12-30T05:03:59.900079+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -430,7 +415,7 @@
     ],
     "checked": [
       {
-        "url": "https://www.boatrace-shimonoseki.jp/modules/yosou/group-cyokuzen.php?day=20261229&race=1&kind=3",
+        "url": "https://www.boatrace-shimonoseki.jp/modules/yosou/group-cyokuzen.php?day=20261230&race=1&kind=3",
         "state": "読取成功",
         "boats": 6
       },
@@ -440,7 +425,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019172+09:00",
+    "checked_at": "2026-12-30T05:03:59.900082+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 0,
@@ -452,7 +437,7 @@
     ],
     "checked": [
       {
-        "url": "https://www.wmb.jp/modules/yosou/group-syussou.php?day=20261229&race=1",
+        "url": "https://www.wmb.jp/modules/yosou/group-syussou.php?day=20261230&race=1",
         "state": "読取成功",
         "boats": 6
       },
@@ -462,7 +447,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019175+09:00",
+    "checked_at": "2026-12-30T05:03:59.900085+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -481,7 +466,7 @@
     ],
     "checked": [
       {
-        "url": "https://www.boatrace-ashiya.com/modules/yosou/group-syussou.php?day=20261229&race=1",
+        "url": "https://www.boatrace-ashiya.com/modules/yosou/group-syussou.php?day=20261230&race=1",
         "state": "読取成功",
         "boats": 6
       },
@@ -491,22 +476,22 @@
         "boats": 0
       },
       {
-        "url": "https://www.boatrace-ashiya.com/modules/yosou/group-syussou.php?day=20261229&race=1&if=0&kind=0",
+        "url": "https://www.boatrace-ashiya.com/modules/yosou/group-syussou.php?day=20261230&race=1&if=0&kind=0",
         "state": "読取成功",
         "boats": 6
       },
       {
-        "url": "https://www.boatrace-ashiya.com/modules/yosou/group-syussou.php?day=20261229&race=1&if=0&kind=1",
+        "url": "https://www.boatrace-ashiya.com/modules/yosou/group-syussou.php?day=20261230&race=1&if=0&kind=1",
         "state": "対応表なし",
         "boats": 0
       },
       {
-        "url": "https://www.boatrace-ashiya.com/modules/yosou/group-syussou.php?day=20261229&race=1&if=0&kind=2",
+        "url": "https://www.boatrace-ashiya.com/modules/yosou/group-syussou.php?day=20261230&race=1&if=0&kind=2",
         "state": "対応表なし",
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019177+09:00",
+    "checked_at": "2026-12-30T05:03:59.900089+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -524,7 +509,7 @@
     ],
     "checked": [
       {
-        "url": "https://www.boatrace-fukuoka.com/modules/yosou/syussou.php?day=20261229&race=1",
+        "url": "https://www.boatrace-fukuoka.com/modules/yosou/syussou.php?day=20261230&race=1",
         "state": "読取成功",
         "boats": 6
       },
@@ -544,7 +529,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019181+09:00",
+    "checked_at": "2026-12-30T05:03:59.900092+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
@@ -562,7 +547,7 @@
     ],
     "checked": [
       {
-        "url": "https://www.boatrace-karatsu.jp/modules/yosou/group-cyokuzen.php?day=20261229&race=1&kind=3",
+        "url": "https://www.boatrace-karatsu.jp/modules/yosou/group-cyokuzen.php?day=20261230&race=1&kind=3",
         "state": "読取成功",
         "boats": 6
       },
@@ -572,22 +557,22 @@
         "boats": 0
       },
       {
-        "url": "https://www.boatrace-karatsu.jp/modules/yosou/group-cyokuzen.php?day=20261229&race=1&if=0&kind=0",
+        "url": "https://www.boatrace-karatsu.jp/modules/yosou/group-cyokuzen.php?day=20261230&race=1&if=0&kind=0",
         "state": "対応表なし",
         "boats": 0
       },
       {
-        "url": "https://www.boatrace-karatsu.jp/modules/yosou/group-cyokuzen.php?day=20261229&race=1&if=0&kind=1",
+        "url": "https://www.boatrace-karatsu.jp/modules/yosou/group-cyokuzen.php?day=20261230&race=1&if=0&kind=1",
         "state": "対応表なし",
         "boats": 0
       },
       {
-        "url": "https://www.boatrace-karatsu.jp/modules/yosou/group-cyokuzen.php?day=20261229&race=1&if=0&kind=2",
+        "url": "https://www.boatrace-karatsu.jp/modules/yosou/group-cyokuzen.php?day=20261230&race=1&if=0&kind=2",
         "state": "対応表なし",
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019184+09:00",
+    "checked_at": "2026-12-30T05:03:59.900096+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 0,
@@ -622,7 +607,7 @@
         "boats": 0
       }
     ],
-    "checked_at": "2026-12-29T05:04:09.019187+09:00",
+    "checked_at": "2026-12-30T05:03:59.900100+09:00",
     "comment_adapter": "実装済",
     "original_adapter": "実装済",
     "comment_sample_boats": 6,
